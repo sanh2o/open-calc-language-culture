@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Book Translation Asymmetry Map</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #281 · Knowledge Flows · Derivative (GLOBAL/IN)</div><h1>Which languages export ten times more books than they translate in?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Export ÷ Import translation ratio (1.0 = balanced)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Language flow ledger (thousands of titles)</h3><a class="small" href="calculator.html">Simulate export growth →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Translation Flow Ratio', brandSub: 'UNESCO Index Translationum', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { translationMetrics } from './js/model.js';
+const data = await (await fetch('./data/translations.json')).json();
+const rows = data.langs.map(l => translationMetrics(l));
+document.getElementById('thesis').innerHTML = `English acts as a global hub: <strong>${rows[0].ratio.toFixed(1)}× export-to-import ratio</strong> (${rows[0].export_k.toLocaleString()}k out vs ${rows[0].import_k}k in), while Spanish (${rows[3].ratio.toFixed(2)}×) and Hindi (${rows[4].ratio.toFixed(2)}×) overwhelmingly import.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${rows[0].ratio.toFixed(1)}×</b><span>English out / in</span></div><div class="kpi good"><b>${rows[1].ratio.toFixed(2)}×</b><span>French (balanced)</span></div><div class="kpi"><b>${rows[4].ratio.toFixed(2)}×</b><span>Hindi out / in</span></div><div class="kpi"><b>${rows[5].ratio.toFixed(2)}×</b><span>Tamil out / in</span></div>`;
+const W=680,H=240,sx=scale(0,8.5,120,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(1),x2:sx(1),y1:10,y2:H-15,stroke:COL.muted,'stroke-dasharray':'3,3'},g);
+rows.forEach((r,i)=>{const y=18+i*36;text(g,112,y+16,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:120,y:y+3,width:Math.max(3,sx(r.ratio)-120),height:20,rx:3,fill:r.ratio>2?COL.terra:r.ratio>=0.8?COL.teal:COL.indigo},g);text(g,sx(r.ratio)+6,y+17,`${r.ratio.toFixed(2)}×`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Language</th><th class="num">Export (k)</th><th class="num">Import (k)</th><th class="num">Out/In</th><th>Role</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.exp.toFixed(1)}</td><td class="num">${r.imp.toFixed(1)}</td><td class="num">${r.ratio.toFixed(2)}×</td><td>${r.role}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

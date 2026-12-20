@@ -1,0 +1,7 @@
+case,overs_left,wickets_lost,resource_pct
+"50 ov left, 0 lost",50,0,100.0
+"50 ov left, 3 lost",50,3,82.0
+"30 ov left, 2 lost",30,2,72.3
+"20 ov left, 5 lost",20,5,43.7
+"10 ov left, 0 lost",10,0,35.7
+"10 ov left, 7 lost",10,7,21.1

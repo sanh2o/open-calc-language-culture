@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Museum Storage Iceberg Ratio</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #289 · Cultural Infrastructure · Original (GLOBAL/IN)</div><h1>What share of a great museum’s collection is actually on display?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Share of catalogued holdings currently on display (%)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Display vs. vault breakdown</h3><a class="small" href="calculator.html">Simulate rotation years →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Display vs. Vault Holdings', brandSub: 'Major World Museums', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { vaultMetrics } from './js/model.js';
+const data = await (await fetch('./data/museums.json')).json();
+const rows = data.museums.map(m => vaultMetrics(m));
+document.getElementById('thesis').innerHTML = `Every great museum is an iceberg: <strong>93%–99%</strong> of holdings stay in vaults—from <strong>${rows[0].dispPct.toFixed(1)}% displayed at the British Museum</strong> to <strong>${rows[2].dispPct.toFixed(1)}% at the Louvre</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${rows[0].dispPct.toFixed(1)}%</b><span>British Museum</span></div><div class="kpi warn"><b>${rows[1].dispPct.toFixed(1)}%</b><span>Smithsonian</span></div><div class="kpi"><b>${rows[3].dispPct.toFixed(1)}%</b><span>Met Museum</span></div><div class="kpi good"><b>${rows[2].dispPct.toFixed(1)}%</b><span>Louvre</span></div>`;
+const W=680,H=200,sx=scale(0,10,185,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*36;text(g,176,y+16,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:185,y:y+2,width:Math.max(3,sx(r.dispPct)-185),height:20,rx:3,fill:r.dispPct<2?COL.terra:COL.teal},g);text(g,sx(r.dispPct)+6,y+16,`${r.dispPct.toFixed(1)}% (${r.vaultPct.toFixed(1)}% vaulted)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Museum</th><th class="num">Total (M)</th><th class="num">On display (k)</th><th class="num">Vault %</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.total_m}</td><td class="num">${r.display_k}</td><td class="num">${r.vaultPct.toFixed(1)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

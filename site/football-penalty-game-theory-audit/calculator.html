@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Football Penalty Game Theory</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">3×3 Penalty Matrix Lab</div><h1>Adjust kicker centre-shot share (0%–50%)</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Keeper stays centre (%) <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="2" max="45" step="1" value="6"></div>
+<div class="ctl"><label>Kicker shoots centre (%) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="5" max="50" step="1" value="17"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Expected scoring probability: Centre vs. Side</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Penalty Kick Nash Math', brandSub: 'Left / Centre / Right Audit', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { penaltyEV } from './js/model.js';
+const rk=document.getElementById('r-k'),rc=document.getElementById('r-c');
+function render(){const k=+rk.value,c=+rc.value,r=penaltyEV({centreShare:c,keepStay:k});document.getElementById('l-k').textContent=`${k}%`;document.getElementById('l-c').textContent=`${c}%`;
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>${r.evCentrePct.toFixed(1)}%</b><span>Centre EV</span></div><div class="kpi"><b>${r.evSidePct.toFixed(1)}%</b><span>Side EV</span></div><div class="kpi ${r.edgePp>0?'good':'warn'}"><b>${r.edgePp>=0?'+':''}${r.edgePp.toFixed(1)} pp</b><span>Centre edge</span></div><div class="kpi"><b>${r.blendedPct.toFixed(1)}%</b><span>Blended score %</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=110,sx=scale(50,100,115,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Centre EV',r.evCentrePct,COL.teal],['Side EV',r.evSidePct,COL.indigo]].forEach(([lbl,v,col],i)=>{const y=20+i*42;text(g,107,y+17,lbl,{'text-anchor':'end','font-size':12});svg('rect',{x:115,y:y+2,width:Math.max(3,sx(v)-115),height:24,rx:3,fill:col},g);text(g,sx(v)+6,y+19,`${v.toFixed(1)}%`,{class:'lbl'});});}
+[rk,rc].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

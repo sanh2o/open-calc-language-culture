@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AM Radio Silence Audit</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #194 · Broadcast Physics (r²)</div><h1>Who loses radio when medium-wave AM shuts down?</h1><p class="thesis" id="thesis-am">Comparing ground-wave AM footprint against VHF FM towers...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Daytime coverage footprint (km², π·r²)</h3><div id="chart-am"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">FM towers needed per shuttered AM transmitter</h3><a class="small" href="calculator.html">Simulate FM range &amp; overlap →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeTiers } from './js/model.js';
+renderChrome({ brandMain: 'AM Radio Silence', brandSub: 'Ground-wave vs. FM r² gap', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Tower Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative propagation radii</span><span>MIT License</span>' });
+const data = await (await fetch('./data/radio.json')).json();
+const rows = summarizeTiers(data.tx_tiers);
+document.getElementById('thesis-am').innerHTML = `Coverage area scales with <strong>r²</strong>: switching off one <strong>300 kW AM tower (${Math.round(rows[0].amKm2).toLocaleString()} km²)</strong> takes <strong>${rows[0].fmTowersNeeded} overlapping 10 kW FM towers</strong> to replace across flat rural terrain — before even counting AM’s night-time skywave.`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi"><b>${Math.round(rows[0].amKm2).toLocaleString()} km²</b><span>300 kW AM footprint</span></div><div class="kpi bad"><b>${rows[0].fmTowersNeeded} FM</b><span>Towers to replace 1×300 kW</span></div><div class="kpi warn"><b>${rows[1].fmTowersNeeded} FM</b><span>To replace 1×100 kW</span></div><div class="kpi good"><b>${Math.round(rows[3].amKm2).toLocaleString()} km²</b><span>10 kW FM line-of-sight</span></div>`;
+const W = 680, H = 195, sx = scale(0, 92000, 200, W-65), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-am'));
+rows.forEach((r, i) => { const y = 20 + i*40; text(g, 192, y+18, r.name, {'text-anchor':'end','font-size':11}); const b = svg('rect',{x:200,y:y+4,width:sx(r.amKm2)-200,height:21,rx:3,fill:r.type==='AM'?COL.terra:COL.sage},g); text(g, sx(r.amKm2)+6, y+18, `${Math.round(r.amKm2).toLocaleString()} km² (${r.fmTowersNeeded} FM)`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>Radius: ${r.radius_km} km`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Transmitter</th><th class="num">Radius</th><th class="num">Area km²</th><th class="num">vs. FM</th><th class="num">FM Eq.</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.radius_km} km</td><td class="num">${Math.round(r.amKm2).toLocaleString()}</td><td class="num">${r.areaRatio.toFixed(1)}×</td><td class="num">${r.fmTowersNeeded}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

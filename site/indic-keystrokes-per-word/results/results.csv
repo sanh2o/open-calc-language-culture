@@ -1,0 +1,14 @@
+code,name,script,words,codepoints_per_word,inscript_keys_per_word,phonetic_keys_per_word,shift_ratio,shift_vs_en,virama_per_word
+en,"English (translations baseline)",Latin,1755,6.464,6.895,6.895,0.0666,1.00,0
+ta,"Tamil",Tamil,75,5.413,6.16,6.12,0.1379,2.07,0.827
+sa,"Sanskrit",Devanagari,106,5.16,6.057,7.057,0.1737,2.61,0.547
+ml,"Malayalam",Malayalam,57,5.14,5.912,6.982,0.1502,2.26,0.596
+bn,"Bengali",Bengali,88,4.761,5.636,6.477,0.1838,2.76,0.375
+te,"Telugu",Telugu,62,4.532,5.258,6.258,0.1601,2.40,0.258
+kn,"Kannada",Kannada,67,4.582,5.239,6.164,0.1433,2.15,0.403
+as,"Assamese",Assamese,74,4.243,5.041,5.703,0.1879,2.82,0.338
+or,"Odia",Odia,56,4.143,4.982,5.643,0.2026,3.04,0.357
+gu,"Gujarati",Gujarati,65,4.185,4.8,5.831,0.1471,2.21,0.2
+mr,"Marathi",Devanagari,192,4.057,4.609,5.328,0.1361,2.04,0.167
+hi,"Hindi",Devanagari,138,3.804,4.478,5.319,0.1771,2.66,0.167
+pa,"Punjabi",Gurmukhi,66,3.697,4.348,5.379,0.1762,2.65,0.015

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Placename Spelling Variants</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #193 · Romanization &amp; Data Joins</div><h1>How many ways is one Indian city spelled in English?</h1><p class="thesis" id="thesis-ps">Measuring Levenshtein edit distances across curated spelling clusters...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Active English spelling variants per curated city</h3><div id="chart-ps"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Edit-distance breakdown</h3><a class="small" href="calculator.html">Test fuzzy-match edit threshold →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { analyzePlaces } from './js/model.js';
+renderChrome({ brandMain: 'Placename Variants', brandSub: '8 Indian cities · edit distance', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Fuzzy Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Curated romanization examples</span><span>MIT License</span>' });
+const data = await (await fetch('./data/places.json')).json();
+const rows = analyzePlaces(data.places);
+const tot = rows.reduce((a, r) => a + r.variantCount, 0);
+document.getElementById('thesis-ps').innerHTML = `Just 8 major Indian cities generate <strong>${tot} distinct English spellings</strong> — led by <strong>${rows[0].canonical}</strong> and <strong>${rows[1].canonical} (6 variants each)</strong>. Exact SQL string joins fail on every single alias.`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi warn"><b>${tot}</b><span>Spellings across 8 cities</span></div><div class="kpi bad"><b>6</b><span>Max variants / city</span></div><div class="kpi bad"><b>${Math.max(...rows.map((r)=>r.maxEdit))} edits</b><span>Widest Levenshtein gap</span></div><div class="kpi"><b>0</b><span>Matched by exact join</span></div>`;
+const W = 680, H = 260, sx = scale(0, 7.5, 165, W-60), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-ps'));
+rows.forEach((r, i) => { const y = 14 + i*30; text(g, 158, y+16, r.canonical, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:165,y:y+3,width:sx(r.variantCount)-165,height:19,rx:3,fill:r.variantCount>=5?COL.terra:COL.indigo},g); text(g, sx(r.variantCount)+6, y+16, `${r.variantCount} variants (avg ${r.avgEdit.toFixed(1)} edits)`, {class:'lbl'}); hover(b, `<b>${r.canonical}</b><br>${r.variants.join(', ')}`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Canonical</th><th class="num">Variants</th><th class="num">Max Edit</th><th>Cause</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.canonical}</td><td class="num">${r.variantCount}</td><td class="num">${r.maxEdit}</td><td>${r.cause}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

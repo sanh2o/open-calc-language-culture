@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Museum Storage Iceberg Ratio</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Vault Rotation Clock</div><h1>Adjust gallery turnover rate (%/year)</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Museum</label><select id="r-m"><option value="0">British Museum</option><option value="1">Smithsonian</option><option value="3">Met Museum</option><option value="4">National Museum IN</option><option value="2">Louvre</option></select></div>
+<div class="ctl"><label>Annual gallery turnover (%/yr) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="1" max="25" step="1" value="5"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Display vs. Vault share</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Display vs. Vault Holdings', brandSub: 'Major World Museums', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { vaultMetrics } from './js/model.js';
+const rm=document.getElementById('r-m'),rr=document.getElementById('r-r');
+function render(){const m=data.museums[+rm.value],rot=+rr.value,r=vaultMetrics(m,{rotationPctYr:rot});document.getElementById('l-r').textContent=`${rot}%/yr`;
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>${r.dispPct.toFixed(1)}%</b><span>On display</span></div><div class="kpi warn"><b>${r.vaultPct.toFixed(1)}%</b><span>In vault</span></div><div class="kpi"><b>${Math.round(r.yearsToRotate).toLocaleString()} yr</b><span>Full vault cycle</span></div><div class="kpi"><b>${m.total_m}M</b><span>Total objects</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=70,g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+const wd=(r.dispPct/100)*(W-40);svg('rect',{x:20,y:20,width:Math.max(3,wd),height:28,fill:COL.teal},g);svg('rect',{x:20+wd,y:20,width:Math.max(3,W-40-wd),height:28,fill:COL.ochre},g);text(g,W/2,38,`Vaulted: ${r.vaultPct.toFixed(1)}%`,{'text-anchor':'middle',fill:'#fff','font-size':12});}
+const data = await (await fetch('./data/museums.json')).json();
+[rm,rr].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

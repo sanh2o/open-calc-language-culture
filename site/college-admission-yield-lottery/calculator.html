@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · College Admission Yield Lottery</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Selectivity Feedback Loop</div><h1>Adjust applications per student &amp; yield rate</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Apps per student <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="1" max="20" step="1" value="11"></div>
+<div class="ctl"><label>Yield rate (%) <span class="v" id="l-y"></span></label><input id="r-y" type="range" min="30" max="95" step="5" value="80"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Posted acceptance rate vs. real 16% cohort odds</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Selectivity Inflation Math', brandSub: 'Seats vs. Applications-per-Student', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { admissionOdds } from './js/model.js';
+const ra=document.getElementById('r-a'),ry=document.getElementById('r-y');
+function render(){const a=+ra.value,y=+ry.value,r=admissionOdds({appsEach:a,yieldPct:y});document.getElementById('l-a').textContent=`${a}`;document.getElementById('l-y').textContent=`${y}%`;
+document.getElementById('ck').innerHTML=`<div class="kpi warn"><b>${r.postedRatePct.toFixed(2)}%</b><span>Posted rate</span></div><div class="kpi good"><b>${r.realCohortOddsPct.toFixed(1)}%</b><span>Real cohort odds</span></div><div class="kpi"><b>${r.opticalRatio.toFixed(1)}×</b><span>Optical illusion</span></div><div class="kpi"><b>${Math.round(r.totalApps/1000)}k</b><span>Total apps filed</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=110,sx=scale(0,20,120,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Real odds',r.realCohortOddsPct,COL.teal],['Posted rate',r.postedRatePct,COL.terra]].forEach(([lbl,v,c],i)=>{const yy=20+i*42;text(g,112,yy+17,lbl,{'text-anchor':'end','font-size':12});svg('rect',{x:120,y:yy+2,width:Math.max(3,sx(v)-120),height:24,rx:3,fill:c},g);text(g,sx(v)+6,yy+19,`${v.toFixed(2)}%`,{class:'lbl'});});}
+[ra,ry].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

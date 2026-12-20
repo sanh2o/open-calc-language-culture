@@ -1,0 +1,1 @@
+{"schema":"phacking-fwer-v1","sources":{"basis":"Exact family-wise error rate FWER = 1 - (1 - alpha)^m for independent null tests"},"alpha":0.05,"tests_m":[1,5,10,20,30,50]}

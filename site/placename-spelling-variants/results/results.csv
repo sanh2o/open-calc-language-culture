@@ -1,0 +1,9 @@
+canonical,variant_count,avg_edit_dist,max_edit_dist,cause
+Tiruchirappalli,6,4.6,11,"Geminate pp + th/t + colonial"
+Visakhapatnam,6,3.6,10,"Aspirated kh/k + colonial truncation"
+Thiruvananthapuram,5,5.8,11,"th/t dental + vowel drop + colonial"
+Varanasi,5,4.0,6,"Historical + s/sh + a/e vowel drift"
+Mysuru,4,2.3,3,"Diphthong ai/y + rename"
+Bengaluru,4,2.0,3,"Official rename + e/a vowel shift"
+Jabalpur,3,3.5,5,"Colonial vowel + -pur/-pore"
+Kochi,3,1.5,2,"Colonial + geminate translit."

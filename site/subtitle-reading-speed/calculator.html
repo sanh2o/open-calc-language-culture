@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Speed Test · Subtitle Reading Speed</title><link rel="stylesheet" href="css/site.css"></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Reading-Speed Calculator</div><h1>How much of a film passes too fast for your reading speed?</h1></section>
+    <div class="calc">
+      <aside class="card side">
+        <div class="ctl"><label for="sel-lang">Subtitle language</label><select id="sel-lang"></select></div>
+        <div class="ctl"><label>Your reading speed <span class="v" id="lbl-cps"></span></label><input id="rng-cps" type="range" min="10" max="30" step="1" value="17"><div class="src">Netflix adult English guideline: 17 CPS.</div></div>
+        <div class="ctl"><label>Script-density adjustment <span class="v" id="lbl-fac"></span></label><input id="rng-fac" type="range" min="0.60" max="1.00" step="0.05" value="1.00"><div class="src">Lower for abugida scripts (matras + viramas share one syllable).</div></div>
+      </aside>
+      <section>
+        <div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div>
+        <div class="card panel"><h3>CPS distribution vs. your comfort ceiling</h3><div id="chart-hist"></div></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, fmt, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+    import { exceedanceFromHist, minutesTooFast } from './js/model.js';
+    renderChrome({ brandMain: 'Subtitle Reading Speed', brandSub: '966k Cues', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Speed Test'], ['meth', 'methods.html', 'Methods']], active: 'calc', footerHtml: '<span>Aggregate timing only</span><span>MIT License</span>' });
+    const data = await (await fetch('./data/reading_speed.json')).json();
+    const selL = document.getElementById('sel-lang');
+    const rngC = document.getElementById('rng-cps');
+    const rngF = document.getElementById('rng-fac');
+    data.languages.forEach((l) => { const o = document.createElement('option'); o.value = l.code; o.textContent = `${l.name} (median ${l.cps_p50.toFixed(1)} CPS)`; selL.appendChild(o); });
+    function render() {
+      const lang = data.languages.find((l) => l.code === selL.value) || data.languages[0];
+      const cps = +rngC.value;
+      const fac = +rngF.value;
+      const effThresh = cps / fac;
+      document.getElementById('lbl-cps').textContent = `${cps} CPS`;
+      document.getElementById('lbl-fac').textContent = `${fac.toFixed(2)}×`;
+      history.replaceState(null, '', `?${new URLSearchParams({ lang: lang.code, cps: String(cps), fac: String(fac) })}`);
+      const ex = exceedanceFromHist(lang.hist_2cps, data.bin_edges_cps, effThresh);
+      const mins = minutesTooFast(ex, 110);
+      document.getElementById('calc-kpis').innerHTML = `
+        <div class="kpi bad"><b>${(ex * 100).toFixed(1)}%</b><span>Cues faster than ${effThresh.toFixed(1)} raw CPS</span></div>
+        <div class="kpi warn"><b>${mins.toFixed(0)} min</b><span>Too fast in 110-min dialogue film</span></div>
+        <div class="kpi"><b>${(lang.cps_p50 * fac).toFixed(1)}</b><span>Effective median CPS</span></div>
+        <div class="kpi good"><b>${lang.dur_mean_s.toFixed(2)} s</b><span>Avg cue duration</span></div>
+      `;
+      const host = clear(document.getElementById('chart-hist'));
+      const W = 580, H = 230;
+      const mx = Math.max(...lang.hist_2cps) * 1.15;
+      const sx = scale(0, lang.hist_2cps.length, 40, W - 16);
+      const sy = scale(0, mx, H - 30, 16);
+      const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+      lang.hist_2cps.forEach((cnt, i) => {
+        const lo = data.bin_edges_cps[i];
+        const b = svg('rect', { x: sx(i) + 1, y: sy(cnt), width: Math.max(2, sx(i + 1) - sx(i) - 2), height: H - 30 - sy(cnt), rx: 2, fill: lo >= effThresh ? COL.terra : COL.teal }, s);
+        hover(b, `<b>${lo}–${lo + 2} raw CPS</b><br>${fmt.n(cnt)} cues`);
+        if (i % 3 === 0) text(s, sx(i), H - 10, String(lo), { 'text-anchor': 'middle', class: 'lbl' });
+      });
+      const tx = Math.min(W - 20, Math.max(40, sx(effThresh / 2)));
+      svg('line', { x1: tx, x2: tx, y1: 12, y2: H - 30, stroke: COL.slate, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, s);
+    }
+    [selL, rngC, rngF].forEach((el) => el.addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

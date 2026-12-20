@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Film Title Length Across Decades (1930–2026)</title>
+  <meta property="og:title" content="Are Hindi Film Titles Getting Shorter?">
+  <meta property="og:image" content="og-card.png">
+  <link rel="stylesheet" href="css/site.css">
+  <style>.split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}@media(max-width:900px){.split-grid{grid-template-columns:1fr}}</style>
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Tier 3 Audit · #185 · 39,444 Indian Films</div>
+      <h1>Are Hindi film titles really getting shorter?</h1>
+      <p class="thesis">No straight line: Hindi titles were <strong>shortest in the 1940s (1.86 words, 52% one-word)</strong>, ballooned to a <strong>2.63-word peak in the 2000s</strong>, and trimmed back to <strong>2.27 words in the 2020s</strong>.</p>
+    </section>
+    <div class="kpis" id="hero-kpis"></div>
+    <div class="split-grid">
+      <div class="card panel">
+        <h3>Mean words per title by decade</h3>
+        <p class="sub">Hindi (plum) vs. all-catalogue average (teal) across 10 decades (1930s–2020s).</p>
+        <div id="chart-words"></div>
+      </div>
+      <div class="card panel">
+        <h3>One-word vs. 4+ word title share (Hindi)</h3>
+        <p class="sub">Classic one-word titles dominated the 1940s–50s, dipped in the 2000s–10s, and are inching back in the 2020s.</p>
+        <div id="chart-mix"></div>
+      </div>
+    </div>
+    <div class="card panel" style="margin-top:16px">
+      <div class="sec-h"><h3 style="margin:0">Cross-language comparison (all decades vs. 2020s)</h3><a class="small" href="calculator.html">Explore any language &amp; decade →</a></div>
+      <div class="tbl"><table id="tbl-langs"></table></div>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, fmt, svg, text, scale, hover, renderChrome } from './js/kit.js';
+    import { compareLanguages } from './js/model.js';
+    renderChrome({
+      brandMain: 'Film Title Length', brandSub: '1930–2026',
+      repo: 'https://github.com/sanh2o/open-calc-language-culture',
+      tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Language Explorer'], ['meth', 'methods.html', 'Methods']],
+      active: 'home', footerHtml: '<span>Aggregate catalogue metrics (39,444 films) · Zero title dumps</span><span>MIT License</span>',
+    });
+    const data = await (await fetch('./data/titles.json')).json();
+    const hi = data.languages.find((l) => l.code === 'hi');
+    const r40 = hi.decades.find((d) => d.decade === 1940);
+    const r00 = hi.decades.find((d) => d.decade === 2000);
+    const r20 = hi.decades.find((d) => d.decade === 2020);
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi"><b>${fmt.n(data.total_movies)}</b><span>Indian films analysed (1930–2026)</span></div>
+      <div class="kpi good"><b>${r40.words_mean.toFixed(2)} w</b><span>Hindi 1940s (${(r40.one_word_pct * 100).toFixed(0)}% one-word)</span></div>
+      <div class="kpi bad"><b>${r00.words_mean.toFixed(2)} w</b><span>Hindi 2000s peak</span></div>
+      <div class="kpi warn"><b>${r20.words_mean.toFixed(2)} w</b><span>Hindi 2020s (${(r20.one_word_pct * 100).toFixed(0)}% one-word)</span></div>
+    `;
+    const W = 500, H = 240, m = { l: 42, r: 16, t: 16, b: 30 };
+    const sx = scale(1930, 2020, m.l, W - m.r);
+    const sy = scale(1.5, 3.0, H - m.b, m.t);
+    const sw = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-words'));
+    [1.5, 2.0, 2.5, 3.0].forEach((v) => {
+      svg('line', { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v), stroke: COL.line, 'stroke-dasharray': '2,2' }, sw);
+      text(sw, m.l - 6, sy(v) + 4, v.toFixed(1), { 'text-anchor': 'end', class: 'lbl' });
+    });
+    const pathFor = (arr, col) => {
+      const p = arr.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.decade).toFixed(1)},${sy(r.words_mean).toFixed(1)}`).join(' ');
+      svg('path', { d: p, fill: 'none', stroke: col, 'stroke-width': 2.5 }, sw);
+      arr.forEach((r) => {
+        const c = svg('circle', { cx: sx(r.decade), cy: sy(r.words_mean), r: 4, fill: col }, sw);
+        hover(c, `<b>${r.label}</b><br>${r.words_mean.toFixed(2)} words (${r.chars_mean.toFixed(1)} chars)<br>n = ${fmt.n(r.n)}`);
+      });
+    };
+    pathFor(data.overall, COL.teal);
+    pathFor(hi.decades, '#7A425D');
+    data.overall.forEach((r, i) => { if (i % 2 === 0 || i === 9) text(sw, sx(r.decade), H - 10, r.label, { 'text-anchor': 'middle', class: 'lbl' }); });
+
+    const sm = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-mix'));
+    const sym = scale(0, 0.6, H - m.b, m.t);
+    [0, 0.2, 0.4, 0.6].forEach((v) => {
+      svg('line', { x1: m.l, x2: W - m.r, y1: sym(v), y2: sym(v), stroke: COL.line, 'stroke-dasharray': '2,2' }, sm);
+      text(sm, m.l - 6, sym(v) + 4, `${Math.round(v * 100)}%`, { 'text-anchor': 'end', class: 'lbl' });
+    });
+    svg('path', { d: hi.decades.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.decade)},${sym(r.one_word_pct)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, sm);
+    svg('path', { d: hi.decades.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.decade)},${sym(r.four_plus_pct)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.2 }, sm);
+    hi.decades.forEach((r, i) => {
+      const c1 = svg('circle', { cx: sx(r.decade), cy: sym(r.one_word_pct), r: 3.5, fill: COL.teal }, sm);
+      hover(c1, `<b>${r.label} 1-word</b><br>${(r.one_word_pct * 100).toFixed(1)}% of ${fmt.n(r.n)} films`);
+      if (i % 2 === 0 || i === 9) text(sm, sx(r.decade), H - 10, r.label, { 'text-anchor': 'middle', class: 'lbl' });
+    });
+
+    const rows20 = compareLanguages(data.languages, 2020);
+    document.getElementById('tbl-langs').innerHTML = `<thead><tr><th>Language</th><th class="num">2020s Films</th><th class="num">Mean Words</th><th class="num">Mean Chars</th><th class="num">1-Word %</th><th class="num">4+ Words %</th></tr></thead><tbody>` +
+      rows20.map((r) => `<tr><td><b>${r.name}</b></td><td class="num">${fmt.n(r.n)}</td><td class="num">${r.words_mean.toFixed(2)}</td><td class="num">${r.chars_mean.toFixed(1)}</td><td class="num">${(r.one_word_pct * 100).toFixed(1)}%</td><td class="num">${(r.four_plus_pct * 100).toFixed(1)}%</td></tr>`).join('') + `</tbody>`;
+  </script>
+</body>
+</html>

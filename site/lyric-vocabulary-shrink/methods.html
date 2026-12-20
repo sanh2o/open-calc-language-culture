@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Methods &amp; Copyright · Lyric Vocabulary Audit</title><link rel="stylesheet" href="css/site.css"></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero"><div class="kicker">Methodology, Copyright Guard &amp; Limits</div><h1>Pure aggregate statistics—zero lyrics published</h1></section>
+    <div class="card panel" style="margin-bottom:16px"><h3>Copyright guard</h3><p>Not a single lyric line, phrase, song title, or vocabulary word leaves the local database. Only decade-by-language summary numbers are exported and verified by automated QA.</p></div>
+    <div class="card panel" style="margin-bottom:16px"><h3>Why MATTR beats raw Type–Token Ratio (TTR)</h3><p>Raw TTR (<code>unique / total</code>) automatically rises when songs get shorter. Moving-Average TTR (<strong>MATTR-50</strong>) averages TTR over every sliding 50-token window, eliminating song-length distortion.</p></div>
+    <div class="card panel"><h3>What this calculation cannot say</h3><ul><li><strong>Spelling noise &amp; code-switching:</strong> Transliterated Hindi/Urdu lyrics with variant spellings or English words inflate unique-token counts in newer songs.</li><li><strong>Chorus transcription:</strong> Some sources write out repeated choruses fully; others write "×2", shifting raw token counts and repetition ratios.</li></ul></div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { renderChrome } from './js/kit.js';
+    renderChrome({ brandMain: 'Lyric Vocabulary Audit', brandSub: '1940–2026', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Metric Explorer'], ['meth', 'methods.html', 'Methods & copyright']], active: 'meth', footerHtml: '<span>MIT License</span><span>Aggregate stats only</span>' });
+  </script>
+</body>
+</html>

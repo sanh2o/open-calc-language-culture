@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expansion Lab · JEE Seat Odds</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Seat-Expansion Simulator</div><h1>Add new IIT seats and watch 2025 odds shift</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Extra IIT seats (%) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="0" max="200" step="10" value="50"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>2025 acceptance rate vs. base (%)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { seatOdds } from './js/model.js';
+renderChrome({ brandMain: 'JEE → IIT Seat Odds', brandSub: '2015–2025 · NTA/JoSAA scale', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Expansion Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/jee.json')).json();
+const re = document.getElementById('r-e');
+function render() {
+  const e = +re.value / 100, base = seatOdds(data.years)[5], sim = seatOdds(data.years, { extraSeatsPct: e })[5];
+  document.getElementById('l-e').textContent = `+${re.value}%`;
+  history.replaceState(null, '', `?${new URLSearchParams({ extra: re.value })}`);
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi"><b>${base.pct.toFixed(2)}%</b><span>2025 actual odds</span></div><div class="kpi good"><b>${sim.pct.toFixed(2)}%</b><span>Simulated odds</span></div><div class="kpi warn"><b>1 in ${Math.round(sim.oneIn)}</b><span>New selectivity</span></div><div class="kpi"><b>${sim.seats.toLocaleString()}</b><span>Total IIT seats</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 120, sx = scale(0, Math.max(4.0, sim.pct)*1.15, 135, W-55);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['2025 actual', base.pct, COL.terra], ['Expanded', sim.pct, COL.sage]].forEach(([lbl, v, col], i) => { const y = 18 + i*42; text(g, 128, y+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:135,y:y+4,width:sx(v)-135,height:22,rx:3,fill:col},g); text(g, sx(v)+6, y+19, `${v.toFixed(2)}%`, {class:'lbl'}); });
+}
+re.addEventListener('input', render);
+render();
+</script></body></html>

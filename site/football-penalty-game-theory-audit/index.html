@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Football Penalty Game Theory</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #287 · Game Theory &amp; Sports · Original (GLOBAL)</div><h1>Do football penalty takers and keepers actually play Nash equilibrium?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Observed kicker vs. goalkeeper share (%) by zone</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Zone conversion audit</h3><a class="small" href="calculator.html">Test keeper stay rate →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Penalty Kick Nash Math', brandSub: 'Left / Centre / Right Audit', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+const data = await (await fetch('./data/penalties.json')).json();
+document.getElementById('thesis').innerHTML = `Centre kicks score highest (<strong>${data.zones[1].score_pct}%</strong>) because keepers stay middle only <strong>${data.zones[1].keep_pct}%</strong> of the time—yet kickers use the middle just <strong>${data.zones[1].kick_pct}%</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${data.zones[1].score_pct}%</b><span>Centre score %</span></div><div class="kpi warn"><b>${data.zones[1].keep_pct}%</b><span>Keeper stays middle</span></div><div class="kpi"><b>${data.zones[1].kick_pct}%</b><span>Kicker shoots middle</span></div><div class="kpi"><b>${data.zones[0].score_pct}%</b><span>Left score %</span></div>`;
+const W=680,H=165,sx=scale(0,55,140,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+data.zones.forEach((z,i)=>{const y=18+i*44;text(g,132,y+18,z.label,{'text-anchor':'end','font-size':11.5});
+svg('rect',{x:140,y:y+2,width:Math.max(3,sx(z.kick_pct)-140),height:12,rx:2,fill:COL.teal},g);text(g,sx(z.kick_pct)+5,y+12,`Kick ${z.kick_pct}%`,{'font-size':10,fill:COL.teal});
+svg('rect',{x:140,y:y+17,width:Math.max(3,sx(z.keep_pct)-140),height:12,rx:2,fill:COL.ochre},g);text(g,sx(z.keep_pct)+5,y+27,`Keep ${z.keep_pct}%`,{'font-size':10,fill:COL.ochre});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Zone</th><th class="num">Kick %</th><th class="num">Keep %</th><th class="num">Score %</th></tr></thead><tbody>`+data.zones.map(z=>`<tr><td>${z.label}</td><td class="num">${z.kick_pct}%</td><td class="num">${z.keep_pct}%</td><td class="num">${z.score_pct}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

@@ -1,0 +1,5 @@
+tier,radius_km,area_km2,area_vs_fm,fm_towers_needed
+"AM MW 300 kW (High-power)",160,80425,14.5,19
+"AM MW 100 kW (Regional)",105,34636,6.2,8
+"AM MW 20 kW (Local)",58,10568,1.9,3
+"FM VHF 10 kW (Replacement)",42,5542,1.0,2

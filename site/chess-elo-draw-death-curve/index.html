@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chess Elo Draw-Death Curve</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #286 · Game Theory &amp; Skill · Original (GLOBAL)</div><h1>At what Elo rating does classic chess become mostly draws?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Expected draw rate (%) between equal-Elo classical opponents</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Win / Draw / Loss split by Elo</h3><a class="small" href="calculator.html">Slide Elo &amp; time control →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Draw Rate vs. Rating', brandSub: 'Equal-Opponent Precision Curve', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { drawRate } from './js/model.js';
+const data = await (await fetch('./data/chess.json')).json();
+const rows = data.tiers.map(e => drawRate(e));
+document.getElementById('thesis').innerHTML = `Classic chess precision pushes equal-Elo draws from <strong>${rows[0].drawPct.toFixed(1)}% (1000)</strong> to <strong>${rows[4].drawPct.toFixed(1)}% (2800 super-GM)</strong> and <strong>${rows[6].drawPct.toFixed(1)}% (3500 engine)</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].drawPct.toFixed(1)}%</b><span>1000 Elo</span></div><div class="kpi"><b>${rows[3].drawPct.toFixed(1)}%</b><span>2500 GM</span></div><div class="kpi warn"><b>${rows[4].drawPct.toFixed(1)}%</b><span>2800 super-GM</span></div><div class="kpi warn"><b>${rows[6].drawPct.toFixed(1)}%</b><span>3500 engine</span></div>`;
+const W=680,H=240,sx=scale(0,100,95,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*31;text(g,86,y+16,`Elo ${r.elo}`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:95,y:y+2,width:Math.max(3,sx(r.drawPct)-95),height:19,rx:3,fill:r.drawPct>60?COL.terra:r.drawPct>40?COL.ochre:COL.teal},g);text(g,sx(r.drawPct)+6,y+16,`${r.drawPct.toFixed(1)}%`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th class="num">Elo</th><th class="num">Draw %</th><th class="num">Win each %</th></tr></thead><tbody>`+rows.map(r=>`<tr><td class="num">${r.elo}</td><td class="num">${r.drawPct.toFixed(1)}%</td><td class="num">${r.winPct.toFixed(1)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

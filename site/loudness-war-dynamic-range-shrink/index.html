@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loudness War Dynamic Range Shrink</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #284 · Audio Engineering · Derivative (GLOBAL)</div><h1>How much quieter-to-louder contrast vanished from pop music between 1970 and 2020?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Average Dynamic Range (dB DR) by decade</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Decadal loudness &amp; −14 LUFS penalty</h3><a class="small" href="calculator.html">Simulate streaming penalty →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Pop Mastering DR Audit', brandSub: 'Crest Factor vs −14 LUFS Cap', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { streamLoudness } from './js/model.js';
+const data = await (await fetch('./data/loudness.json')).json();
+const rows = data.decades.map(d => ({ ...d, ...streamLoudness(d.lufs, d.dr_db, { targetLufs: data.target_lufs }) }));
+document.getElementById('thesis').innerHTML = `Pop dynamic range compressed by <strong>${(rows[0].dr_db - rows[3].dr_db).toFixed(1)} dB</strong> from the 1970s (DR ${rows[0].dr_db}) to the 2000s (DR ${rows[3].dr_db}). Streaming <strong>−14 LUFS caps</strong> now turn crushed −8.2 LUFS masters down by <strong>${rows[3].penaltyDb.toFixed(1)} dB</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>DR ${rows[0].dr_db}</b><span>1970s average</span></div><div class="kpi warn"><b>DR ${rows[3].dr_db}</b><span>2000s trough</span></div><div class="kpi"><b>DR ${rows[5].dr_db}</b><span>2020s rebound</span></div><div class="kpi warn"><b>−${rows[3].penaltyDb.toFixed(1)} dB</b><span>2000s stream penalty</span></div>`;
+const W=680,H=225,sx=scale(0,16,95,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*34;text(g,86,y+16,r.decade,{'text-anchor':'end','font-size':11.5});svg('rect',{x:95,y:y+2,width:Math.max(3,sx(r.dr_db)-95),height:20,rx:3,fill:r.dr_db<8?COL.terra:r.dr_db<11?COL.ochre:COL.teal},g);text(g,sx(r.dr_db)+6,y+16,`DR ${r.dr_db} (${r.lufs} LUFS)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Decade</th><th class="num">DR (dB)</th><th class="num">Master LUFS</th><th class="num">−14 LUFS cut</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.decade}</td><td class="num">${r.dr_db}</td><td class="num">${r.lufs}</td><td class="num">−${r.penaltyDb.toFixed(1)} dB</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

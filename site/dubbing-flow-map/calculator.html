@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flow Explorer · Dubbing Flow Map</title><link rel="stylesheet" href="css/site.css"></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Era &amp; Bridge Mode Explorer</div><h1>Compare pre-2015 vs. 2015–2026 cross-language cinema flows</h1></section>
+    <div class="calc">
+      <aside class="card side">
+        <div class="ctl"><label for="sel-mode">Signal source</label>
+          <select id="sel-mode">
+            <option value="subtitle">Subtitle bridges (n = 16,144)</option>
+            <option value="dub">YouTube dubbed tags (n = 90)</option>
+          </select>
+        </div>
+        <div class="ctl"><label for="sel-era">Release era</label>
+          <select id="sel-era">
+            <option value="all">All years</option>
+            <option value="pre_2015">Pre-2015</option>
+            <option value="2015_2026">2015–2026 (streaming era)</option>
+          </select>
+        </div>
+        <div class="ctl"><label>Top pairs shown <span class="v" id="lbl-top"></span></label><input id="rng-top" type="range" min="5" max="15" step="1" value="10"></div>
+      </aside>
+      <section>
+        <div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div>
+        <div class="card panel"><h3 id="c-title">Top flows</h3><div id="chart-flow"></div></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, fmt, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+    import { filterByEra, southToHindiSummary } from './js/model.js';
+    renderChrome({ brandMain: 'Dubbing Flow Map', brandSub: 'Indian Cinema', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Flow Explorer'], ['meth', 'methods.html', 'Methods']], active: 'calc', footerHtml: '<span>Aggregate counts</span><span>MIT License</span>' });
+    const data = await (await fetch('./data/flows.json')).json();
+    const selM = document.getElementById('sel-mode');
+    const selE = document.getElementById('sel-era');
+    const rngT = document.getElementById('rng-top');
+    function render() {
+      const mode = selM.value;
+      const era = selE.value;
+      const topN = +rngT.value;
+      document.getElementById('lbl-top').textContent = String(topN);
+      history.replaceState(null, '', `?${new URLSearchParams({ mode, era, top: String(topN) })}`);
+      const base = mode === 'dub' ? data.dub_flows : data.subtitle_flows;
+      const rows = filterByEra(base, era).map((r) => ({ ...r, count: r.activeCount }));
+      const sum = rows.reduce((a, r) => a + r.count, 0);
+      const s2h = southToHindiSummary(rows);
+      document.getElementById('calc-kpis').innerHTML = `
+        <div class="kpi"><b>${fmt.n(sum)}</b><span>Total flows in view</span></div>
+        <div class="kpi bad"><b>${fmt.n(s2h.southToHindi)}</b><span>South → Hindi</span></div>
+        <div class="kpi good"><b>${fmt.n(s2h.hindiToSouth)}</b><span>Hindi → South</span></div>
+        <div class="kpi warn"><b>${s2h.ratio.toFixed(2)}×</b><span>S→H asymmetry</span></div>
+      `;
+      document.getElementById('c-title').textContent = `${mode === 'dub' ? 'YouTube Dubbing' : 'Subtitle Bridge'} Flows (${era})`;
+      const host = clear(document.getElementById('chart-flow'));
+      const slice = rows.slice(0, topN);
+      const W = 580, H = slice.length * 28 + 14;
+      const mx = Math.max(1, slice[0]?.count || 1) * 1.15;
+      const sx = scale(0, mx, 150, W - 50);
+      const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+      slice.forEach((f, i) => {
+        const y = 6 + i * 28;
+        text(s, 142, y + 16, `${f.src_name} → ${f.dst_name}`, { 'text-anchor': 'end', 'font-size': 11.5 });
+        const b = svg('rect', { x: 150, y: y + 4, width: Math.max(3, sx(f.count) - 150), height: 18, rx: 3, fill: mode === 'dub' ? COL.indigo : COL.teal }, s);
+        text(s, sx(f.count) + 5, y + 17, fmt.n(f.count), { class: 'lbl' });
+        hover(b, `<b>${f.src_name} → ${f.dst_name}</b><br>${fmt.n(f.count)}`);
+      });
+    }
+    [selM, selE, rngT].forEach((el) => el.addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

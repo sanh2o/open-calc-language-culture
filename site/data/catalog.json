@@ -1,0 +1,509 @@
+{
+  "schema": "open-calc-theme-v1",
+  "repo": "sanh2o/open-calc-language-culture",
+  "theme": "Language, education & media",
+  "title": "Language, Education & Media Studies (20)",
+  "count": 20,
+  "studies": [
+    {
+      "num": 185,
+      "slug": "film-title-length-decades",
+      "chunk": 1,
+      "section": "H",
+      "section_name": "Language, education & media",
+      "title": "Film Title Length Across Decades",
+      "question": "Are Hindi film titles getting shorter?",
+      "hook": "Peaked at 2.63 words in 2000s, now 2.27",
+      "key_stat": "39,444 films: Hindi peaked at 2.63 words (2000s) → 2.27 (2020s); 1940s was 52% one-word",
+      "blurb": "Aggregate word- and character-length trends across 10 decades and 8 Indian cinema languages with zero title dumps.",
+      "parent": "IndianCinemaArchive",
+      "places": [
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Language Explorer",
+        "Methods"
+      ]
+    },
+    {
+      "num": 186,
+      "slug": "lyric-vocabulary-shrink",
+      "chunk": 1,
+      "section": "H",
+      "section_name": "Language, education & media",
+      "title": "Lyric Vocabulary Audit (1940–2026)",
+      "question": "Is Hindi film lyric vocabulary shrinking?",
+      "hook": "MATTR-50 rose 0.436 → 0.600 (length trap exposed)",
+      "key_stat": "55,235 songs (18.5M tokens): MATTR-50 rose 0.436 (1950s) → 0.600 (2010s) → 0.573 (2020s)",
+      "blurb": "Length-normalized lexical diversity (MATTR-50/100) vs raw TTR across 8 languages. Zero lyric text or word lists exported.",
+      "parent": "IndianCinemaArchive",
+      "places": [
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Metric Explorer",
+        "Methods"
+      ]
+    },
+    {
+      "num": 187,
+      "slug": "subtitle-reading-speed",
+      "chunk": 1,
+      "section": "H",
+      "section_name": "Language, education & media",
+      "title": "Subtitle Reading Speed Audit",
+      "question": "Can anyone read Indian film subtitles at their speed?",
+      "hook": "32% EN & 47% HI cues exceed 17 CPS",
+      "key_stat": "631 SRTs (966k cues): EN 31.7% >17 CPS · HI 47.2% >17 CPS · TA raw 65.0% >17 CPS",
+      "blurb": "Stratified cue-timing CPS histograms across 8 subtitle languages vs Netflix/EBU ceilings. Zero dialogue exported.",
+      "parent": "IndianCinemaArchive",
+      "places": [
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Speed Test",
+        "Methods"
+      ]
+    },
+    {
+      "num": 188,
+      "slug": "indic-keystrokes-per-word",
+      "chunk": 1,
+      "section": "H",
+      "section_name": "Language, education & media",
+      "title": "Indic Keystrokes per Word",
+      "question": "How many keystrokes does a word cost in InScript vs phonetic typing?",
+      "hook": "Indic InScript forces 2×–3× English Shift presses",
+      "key_stat": "13 languages: EN 6.7% Shift vs Odia 20.3%, Hindi 17.7%; Tamil pulli 0.83/word",
+      "blurb": "BIS InScript (IS 13194) vs phonetic Roman typing across 12 Indian languages and English from BharataBhashaAtlas.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Typing Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 189,
+      "slug": "board-marks-33-spike",
+      "chunk": 9,
+      "section": "H",
+      "section_name": "Language, education & media",
+      "title": "Board Marks 33-Spike Audit",
+      "question": "Why do board-exam marks pile up exactly at the pass mark?",
+      "hook": "A neutral 5-mark grace/moderation band (lifting 28–32 → 33) on a synthetic N=100,000 cohort move",
+      "key_stat": "A neutral 5-mark grace/moderation band (lifting 28–32 → 33) on a synthetic N=100,000 cohort moves 3,678 students over the line — creating a 4.9× spike at exactly 33 and lifting the pass rate from 91.7% → 95.3% (+3.7 pp).",
+      "blurb": "Mark distribution heaping at 33 and its implied moderation · Sources: Published state board result data.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 190,
+      "slug": "jee-seat-odds",
+      "chunk": 8,
+      "section": "H",
+      "section_name": "Language, education & media",
+      "title": "JEE → IIT Seat Odds",
+      "question": "How have the odds of an IIT seat changed?",
+      "hook": "IIT seats expanded +81% from 10,006 → 18,160, lifting odds from 0",
+      "key_stat": "IIT seats expanded +81% from 10,006 → 18,160, lifting odds from 0.77% (1 in 130) in 2015 to a 2021 high of 1.73% — before surging applicants pulled 2025 back to 1.23% (1 in 81).",
+      "blurb": "JEE applicants ÷ IIT seats over time · Sources: NTA / JoSAA reports.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 191,
+      "slug": "dubbing-flow-map",
+      "chunk": 1,
+      "section": "H",
+      "section_name": "Language, education & media",
+      "title": "Indian Cinema Dubbing Flow Map",
+      "question": "Which languages dub into which?",
+      "hook": "South→Hindi dubs lead 2.75× (44 vs 16)",
+      "key_stat": "90 cross-lang dubs (44 South→HI vs 16 HI→South) + 16,144 subtitle bridges (EN hub)",
+      "blurb": "Directed cross-language dubbing and subtitle bridge matrix comparing pre-2015 vs 2015–2026 streaming eras.",
+      "parent": "IndianCinemaArchive",
+      "places": [
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Flow Explorer",
+        "Methods"
+      ]
+    },
+    {
+      "num": 192,
+      "slug": "newspaper-per-speaker",
+      "chunk": 9,
+      "section": "H",
+      "section_name": "Language, education & media",
+      "title": "Newspapers per Speaker",
+      "question": "Which Indian languages read the most newspapers per speaker?",
+      "hook": "Malayalam leads decisively at 184 copies per 1,000 speakers — 3",
+      "key_stat": "Malayalam leads decisively at 184 copies per 1,000 speakers — 3.6× higher than Bengali (50/1k). Hindi tops total volume (36.5M/day) yet ranks mid-pack per speaker (69/1k).",
+      "blurb": "Circulation ÷ speakers by language · Sources: RNI / ABC data, Census language tables.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 193,
+      "slug": "placename-spelling-variants",
+      "chunk": 9,
+      "section": "H",
+      "section_name": "Language, education & media",
+      "title": "Placename Spelling Variants",
+      "question": "How many ways is one Indian town spelled?",
+      "hook": "Across 8 major cities alone, there are 36 widely used English spellings — with Tiruchirappalli &",
+      "key_stat": "Across 8 major cities alone, there are 36 widely used English spellings — with Tiruchirappalli & Visakhapatnam carrying 6 variants each and edit distances up to 11 characters. Exact-match SQL joins silently drop records whenever colonial names, th/t, or pp/p collide.",
+      "blurb": "Variant clusters per place across OSM, GeoNames and Census · Sources: OSM, GeoNames, Census directories.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 194,
+      "slug": "am-radio-silence",
+      "chunk": 9,
+      "section": "H",
+      "section_name": "Language, education & media",
+      "title": "AM Radio Silence Audit",
+      "question": "Who lost radio when All India Radio shut medium-wave transmitters?",
+      "hook": "Because area scales with r², shutting one 300 kW AM transmitter (160 km → 80,425 km²) removes th",
+      "key_stat": "Because area scales with r², shutting one 300 kW AM transmitter (160 km → 80,425 km²) removes the footprint of 19 overlapping 10 kW FM towers (42 km line-of-sight). A 100 kW regional AM equals 8 FM towers.",
+      "blurb": "Coverage footprints before and after × population · Sources: AIR transmitter lists, WorldPop.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 281,
+      "slug": "book-translation-asymmetry-map",
+      "chunk": 19,
+      "section": "I",
+      "section_name": "Language, education & media",
+      "title": "Book Translation Asymmetry Map",
+      "question": "Which languages export ten times more books than they translate in?",
+      "hook": "In UNESCO Index Translationum aggregates, English exports 7",
+      "key_stat": "In UNESCO Index Translationum aggregates, English exports 7.7× more books than it translates in (1,266k out vs 165k in). By contrast, Spanish sits at 0.24×, Hindi at 0.32×, and Tamil at 0.34×.",
+      "blurb": "[Derivative] Source → target translation matrix (out-degree vs in-degree ratio) across major world languages · Sources: UNESCO Index Translationum aggregate summaries.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 282,
+      "slug": "multilingual-sms-character-tax",
+      "chunk": 19,
+      "section": "I",
+      "section_name": "Language, education & media",
+      "title": "Multilingual SMS Character Tax",
+      "question": "Why does one Hindi, Arabic, or Japanese SMS cost up to 2.3× as many segments?",
+      "hook": "Because legacy GSM-7 packs 160 characters (153 concatenated) while UCS-2/UTF-16 packs 70 (67 con",
+      "key_stat": "Because legacy GSM-7 packs 160 characters (153 concatenated) while UCS-2/UTF-16 packs 70 (67 concatenated), a 160-character alert takes 1 English segment vs. 3 Hindi/Arabic/Japanese segments (3.0×). For long messages, the structural multiplier converges on 2.27× (153 ÷ 67).",
+      "blurb": "[Derivative] GSM-7 (160 chars) vs UCS-2/UTF-16 (70 chars) concatenation overhead (153 vs 67/segment) on parallel text · Sources: GSM 03.38 / Unicode specs, parallel sentence corpus.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "IN",
+        "JP",
+        "SA",
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 283,
+      "slug": "p-hacking-sample-power-trap",
+      "chunk": 19,
+      "section": "I",
+      "section_name": "Language, education & media",
+      "title": "P-Hacking & Sample Power Trap",
+      "question": "How easily can testing 20 hypotheses turn pure noise into a \"significant\" paper?",
+      "hook": "At α = 0",
+      "key_stat": "At α = 0.05, running 20 independent null tests produces at least one “statistically significant” hit 64.2% of the time (expected false positives: 1.0). Bonferroni correction tightens α to 0.0025, while lowering the field standard to α = 0.005 pulls m=20 down to 9.5%.",
+      "blurb": "[Derivative] Multiple-testing false-positive rate ($1 - 0.95^m$), Winner's Curse inflation & Bonferroni/power sim · Sources: Exact statistical power & FWER equations.",
+      "parent": "ris-india",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 284,
+      "slug": "loudness-war-dynamic-range-shrink",
+      "chunk": 19,
+      "section": "I",
+      "section_name": "Language, education & media",
+      "title": "Loudness War Dynamic Range Shrink",
+      "question": "How much quieter-to-louder contrast vanished from pop music between 1970 and 2020?",
+      "hook": "Average pop mastering dynamic range fell 7",
+      "key_stat": "Average pop mastering dynamic range fell 7.3 dB from 13.5 dB DR (1970s) to 6.2 dB DR (2000s) before rebounding modestly to 7.8 dB DR (2020s). Under −14 LUFS streaming normalization, a typical 2000s master gets turned down 5.8 dB, erasing the loudness payoff of heavy limiting.",
+      "blurb": "[Derivative] Dynamic Range (dB DR / LUFS loudness) decadal curve vs streaming normalization (−14 LUFS) · Sources: Published DR database aggregate summaries.",
+      "parent": "IndianCinemaArchive",
+      "places": [
+        "US",
+        "GB",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 285,
+      "slug": "college-admission-yield-lottery",
+      "chunk": 19,
+      "section": "I",
+      "section_name": "Language, education & media",
+      "title": "College Admission Yield Lottery",
+      "question": "Why did US/CA elite acceptance rates drop below 5% without fewer seats?",
+      "hook": "Holding 1,600 seats and 10,000 students constant (16",
+      "key_stat": "Holding 1,600 seats and 10,000 students constant (16.0% real cohort odds), rising applications per student (3 → 11) plus higher yield (65% → 82%) cut the posted acceptance rate from 8.21% to 1.77%—an 9.0× optical illusion.",
+      "blurb": "[Derivative] Applications-per-student inflation × yield-rate feedback loop (same seats, 3–5× applications) · Sources: Common Data Set aggregate stats (US) & university reports.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "US",
+        "CA"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 286,
+      "slug": "chess-elo-draw-death-curve",
+      "chunk": 19,
+      "section": "I",
+      "section_name": "Language, education & media",
+      "title": "Chess Elo Draw-Death Curve",
+      "question": "At what Elo rating does classic chess become mostly draws?",
+      "hook": "Between equally matched classical players, draws climb from 7",
+      "key_stat": "Between equally matched classical players, draws climb from 7.1% at 1000 Elo to 46.4% at 2500 GM, 61.7% at 2800 super-GM, and 84.7% at 3500 engine strength.",
+      "blurb": "[Original] Win/draw/loss probability vs Elo (1000–3500) & draw-rate curve comparing humans vs engines · Sources: Published FIDE / Lichess rating-tier aggregate stats.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 287,
+      "slug": "football-penalty-game-theory-audit",
+      "chunk": 19,
+      "section": "I",
+      "section_name": "Language, education & media",
+      "title": "Football Penalty Game Theory",
+      "question": "Do football penalty takers and keepers actually play Nash equilibrium?",
+      "hook": "Keepers stay in the centre only 6% of the time, yet kickers aim down the middle just 17% of the",
+      "key_stat": "Keepers stay in the centre only 6% of the time, yet kickers aim down the middle just 17% of the time—even though centre kicks record 85.2% conversion vs. 76.5% left and 77.8% right. In the 3×3 payoff model, aiming centre holds a +13.5 pp edge until keepers stay closer to ~33%.",
+      "blurb": "[Original] 3×3 payoff matrix (left/centre/right) vs observed shot shares, keeper dive rates & conversion % · Sources: Published Chiappori–Levitt–Groseclose / World Cup stats.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "EU",
+        "BR",
+        "AR",
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 288,
+      "slug": "cricket-duckworth-lewis-resource-curve",
+      "chunk": 19,
+      "section": "I",
+      "section_name": "Language, education & media",
+      "title": "Cricket Duckworth–Lewis Curve",
+      "question": "Why does losing 1 wicket early cost far more than losing 10 overs late?",
+      "hook": "Because batting teams accelerate late when wickets stay in hand, 10 overs with 0 wickets lost st",
+      "key_stat": "Because batting teams accelerate late when wickets stay in hand, 10 overs with 0 wickets lost still holds 35.7% of an ODI’s scoring resource, whereas 10 overs with 7 wickets lost drops to 21.1%. Early wickets hurt disproportionately by capping future acceleration.",
+      "blurb": "[Original] DLS resource-remaining curve $Z(u,w)$ (50 overs & T20) marginal value of wickets vs balls · Sources: Published ICC/DLS resource table formulas.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "IN",
+        "AU",
+        "GB",
+        "ZA",
+        "NZ"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 289,
+      "slug": "museum-storage-iceberg-ratio",
+      "chunk": 19,
+      "section": "I",
+      "section_name": "Language, education & media",
+      "title": "Museum Storage Iceberg Ratio",
+      "question": "What share of a great museum's collection is actually on display?",
+      "hook": "Across 5 major world museums, 93%–99% of catalogued holdings sit in storage vaults",
+      "key_stat": "Across 5 major world museums, 93%–99% of catalogued holdings sit in storage vaults. The British Museum and Smithsonian exhibit roughly 1.0%, the Met 3.0%, National Museum India 5.0%, and the Louvre 7.0%.",
+      "blurb": "[Original] Exhibited objects ÷ total catalogued holdings across British Museum, Louvre, Met, Smithsonian, National Museum IN · Sources: Published museum annual reports & fact sheets.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GB",
+        "FR",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 290,
+      "slug": "concert-ticket-resale-surplus-split",
+      "chunk": 19,
+      "section": "I",
+      "section_name": "Language, education & media",
+      "title": "Concert Ticket Resale Surplus",
+      "question": "Who captures the gap between face value and resale price for a sold-out show?",
+      "hook": "On a 50,000-seat stadium priced at $180 face that clears resale at $540 ($27",
+      "key_stat": "On a 50,000-seat stadium priced at $180 face that clears resale at $540 ($27.0M gross), the artist/venue face price captures 33.3%, while intermediaries capture the remaining 66.7%: $234 reseller margin, $90 resale fees, and $36 primary fees per ticket.",
+      "blurb": "[Original] Fixed-capacity demand curve vs face price, primary fees, resale markup & artist share · Sources: Published ticketing-fee studies & arena capacities.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "US",
+        "GB",
+        "IN",
+        "CA"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    }
+  ]
+}

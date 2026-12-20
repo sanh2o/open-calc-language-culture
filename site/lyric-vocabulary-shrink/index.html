@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lyric Vocabulary Audit (1940–2026) · Aggregate Only</title>
+  <meta property="og:title" content="Is Hindi Film Lyric Vocabulary Shrinking?">
+  <meta property="og:image" content="og-card.png">
+  <link rel="stylesheet" href="css/site.css">
+  <style>.split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}@media(max-width:900px){.split-grid{grid-template-columns:1fr}}</style>
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Tier 3 Audit · #186 · 55,235 Songs · Zero Lyric Text Published</div>
+      <h1>Is Hindi film lyric vocabulary actually shrinking?</h1>
+      <p class="thesis">Across <strong>18.5 million tokens</strong>, the raw answer is <strong>no</strong>: Hindi <strong>MATTR-50</strong> rose from <strong>0.436 (1950s) to 0.600 (2010s)</strong> before dipping to <strong>0.573 (2020s)</strong>. Meanwhile <strong>raw TTR jumped +84%</strong> — inflated 2.2× by shorter songs (407 → 287 tokens).</p>
+    </section>
+    <div class="kpis" id="hero-kpis"></div>
+    <div class="split-grid">
+      <div class="card panel"><h3>MATTR-50 vs. raw TTR (Hindi, 1940s–2020s)</h3><p class="sub">Teal: MATTR-50 (length-normalized). Terra: raw TTR (distorted by shrinking song length).</p><div id="chart-div"></div></div>
+      <div class="card panel"><h3>Average tokens per song (Hindi)</h3><p class="sub">Song length peaked in the 1980s (407 tokens) and dropped 30% by the 2010s (287 tokens).</p><div id="chart-len"></div></div>
+    </div>
+    <div class="callout warn" id="hero-callout"></div>
+    <div class="card panel" style="margin-top:16px">
+      <div class="sec-h"><h3 style="margin:0">8 Indian film industries (all decades combined)</h3><a class="small" href="calculator.html">Compare languages &amp; metrics →</a></div>
+      <div class="tbl"><table id="tbl-langs"></table></div>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, fmt, svg, text, scale, hover, renderChrome } from './js/kit.js';
+    import { rankLanguagesByDiversity } from './js/model.js';
+    renderChrome({
+      brandMain: 'Lyric Vocabulary Audit', brandSub: '1940–2026',
+      repo: 'https://github.com/sanh2o/open-calc-language-culture',
+      tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Metric Explorer'], ['meth', 'methods.html', 'Methods & copyright']],
+      active: 'home', footerHtml: '<span>Aggregate numeric stats only · ZERO lyric text exported</span><span>MIT License</span>',
+    });
+    const data = await (await fetch('./data/lyrics_stats.json')).json();
+    const hd = data.hindi_decades;
+    const r50 = hd.find((d) => d.decade === 1950);
+    const r10 = hd.find((d) => d.decade === 2010);
+    const r20 = hd.find((d) => d.decade === 2020);
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi"><b>${fmt.n(data.summary.total_songs)}</b><span>Songs analysed (${fmt.n(data.summary.total_tokens / 1e6, 1)}M tokens)</span></div>
+      <div class="kpi good"><b>${r50.mattr50_mean.toFixed(3)} → ${r10.mattr50_mean.toFixed(3)}</b><span>Hindi MATTR-50 (1950s → 2010s)</span></div>
+      <div class="kpi bad"><b>${r50.raw_ttr_mean.toFixed(3)} → ${r10.raw_ttr_mean.toFixed(3)}</b><span>Raw TTR (+84%, length-biased)</span></div>
+      <div class="kpi warn"><b>${r20.mattr50_mean.toFixed(3)}</b><span>Hindi 2020s MATTR-50</span></div>
+    `;
+    document.getElementById('hero-callout').innerHTML = `<b>Important confound:</b> Higher modern token diversity does <b>not</b> automatically mean richer poetry. Shorter songs, Hinglish/English code-switching, and inconsistent romanized spellings all raise unique-token counts without adding literary vocabulary.`;
+
+    const W = 500, H = 240, m = { l: 46, r: 16, t: 16, b: 30 };
+    const sx = scale(1940, 2020, m.l, W - m.r);
+    const sy = scale(0.1, 0.7, H - m.b, m.t);
+    const sd = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-div'));
+    [0.2, 0.4, 0.6].forEach((v) => { svg('line', { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v), stroke: COL.line, 'stroke-dasharray': '2,2' }, sd); text(sd, m.l - 6, sy(v) + 4, v.toFixed(1), { 'text-anchor': 'end', class: 'lbl' }); });
+    svg('path', { d: hd.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.decade)},${sy(r.mattr50_mean)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, sd);
+    svg('path', { d: hd.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.decade)},${sy(r.raw_ttr_mean)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.2 }, sd);
+    hd.forEach((r, i) => {
+      const c = svg('circle', { cx: sx(r.decade), cy: sy(r.mattr50_mean), r: 3.5, fill: COL.teal }, sd);
+      hover(c, `<b>${r.label}</b><br>MATTR-50: ${r.mattr50_mean.toFixed(3)}<br>Raw TTR: ${r.raw_ttr_mean.toFixed(3)}<br>n = ${fmt.n(r.n)}`);
+      if (i % 2 === 0) text(sd, sx(r.decade), H - 10, r.label, { 'text-anchor': 'middle', class: 'lbl' });
+    });
+
+    const sl = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-len'));
+    const sxl = scale(0, hd.length, m.l, W - m.r);
+    const syl = scale(0, 460, H - m.b, m.t);
+    hd.forEach((r, i) => {
+      const cx = sxl(i + 0.5);
+      const b = svg('rect', { x: cx - 16, y: syl(r.tokens_mean), width: 32, height: H - m.b - syl(r.tokens_mean), rx: 3, fill: r.decade === 1980 ? COL.ochre : COL.indigo }, sl);
+      text(sl, cx, H - 10, r.label, { 'text-anchor': 'middle', class: 'lbl' });
+      hover(b, `<b>${r.label}</b><br>Mean: ${r.tokens_mean.toFixed(0)} tokens (median ${r.tokens_median.toFixed(0)})`);
+    });
+
+    const ranked = rankLanguagesByDiversity(data.languages, 'mattr50_mean');
+    document.getElementById('tbl-langs').innerHTML = `<thead><tr><th>Language</th><th class="num">Songs</th><th class="num">Avg Tokens</th><th class="num">Raw TTR</th><th class="num">MATTR-50</th><th class="num">Hapax %</th><th class="num">Line Repeat %</th></tr></thead><tbody>` +
+      ranked.map((l) => `<tr><td><b>${l.name}</b></td><td class="num">${fmt.n(l.total.n)}</td><td class="num">${l.total.tokens_mean.toFixed(0)}</td><td class="num">${l.total.raw_ttr_mean.toFixed(3)}</td><td class="num">${l.total.mattr50_mean.toFixed(3)}</td><td class="num">${(l.total.hapax_mean * 100).toFixed(1)}%</td><td class="num">${(l.total.line_rep_mean * 100).toFixed(1)}%</td></tr>`).join('') + `</tbody>`;
+  </script>
+</body>
+</html>

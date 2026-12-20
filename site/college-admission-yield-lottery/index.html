@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>College Admission Yield Lottery</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #285 · Education Systems · Derivative (US/CA/IN)</div><h1>Why did elite acceptance rates drop below 5% without shrinking the freshman class?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Posted acceptance rate (%) at FIXED 1,600 seats / 10,000 students</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Era breakdown</h3><a class="small" href="calculator.html">Slide apps/student &amp; yield →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Selectivity Inflation Math', brandSub: 'Seats vs. Applications-per-Student', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { admissionOdds } from './js/model.js';
+const data = await (await fetch('./data/admissions.json')).json();
+const rows = data.apps_per_student_series.map(e => ({ ...e, ...admissionOdds({ seats: data.seats, applicants: data.applicants, appsEach: e.apps_each, yieldPct: e.yield_pct }) }));
+document.getElementById('thesis').innerHTML = `With <strong>zero fewer seats</strong> and the exact same 10,000-student cohort (<strong>16% real odds</strong>), common-app inflation drops posted acceptance from <strong>${rows[0].postedRatePct.toFixed(2)}%</strong> to <strong>${rows[3].postedRatePct.toFixed(2)}%</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>16.0%</b><span>Real cohort odds</span></div><div class="kpi"><b>${rows[0].postedRatePct.toFixed(2)}%</b><span>1990 posted rate</span></div><div class="kpi warn"><b>${rows[3].postedRatePct.toFixed(2)}%</b><span>2024 posted rate</span></div><div class="kpi warn"><b>${rows[3].opticalRatio.toFixed(1)}×</b><span>Optical compression</span></div>`;
+const W=680,H=195,sx=scale(0,10,95,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=18+i*42;text(g,86,y+17,r.era,{'text-anchor':'end','font-size':12});svg('rect',{x:95,y:y+3,width:Math.max(3,sx(r.postedRatePct)-95),height:22,rx:3,fill:r.postedRatePct<3?COL.terra:COL.teal},g);text(g,sx(r.postedRatePct)+6,y+18,`${r.postedRatePct.toFixed(2)}% (${r.apps_each} apps/student)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Era</th><th class="num">Apps/student</th><th class="num">Yield</th><th class="num">Posted rate</th><th class="num">Real odds</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.era}</td><td class="num">${r.apps_each}</td><td class="num">${r.yield_pct}%</td><td class="num">${r.postedRatePct.toFixed(2)}%</td><td class="num">16.0%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tower Lab · AM Radio Silence</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Coverage Math</div><h1>Adjust FM horizon radius and hexagonal overlap</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>FM radius (km) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="25" max="75" step="5" value="42"></div>
+<div class="ctl"><label>Overlap factor <span class="v" id="l-o"></span></label><input id="r-o" type="range" min="1.0" max="1.6" step="0.05" value="1.25"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>FM towers needed to replace each AM class</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { summarizeTiers } from './js/model.js';
+renderChrome({ brandMain: 'AM Radio Silence', brandSub: 'Ground-wave vs. FM r² gap', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Tower Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/radio.json')).json();
+const rr = document.getElementById('r-r'), ro = document.getElementById('r-o');
+function render() {
+  const fmR = +rr.value, ov = +ro.value;
+  document.getElementById('l-r').textContent = `${fmR} km`; document.getElementById('l-o').textContent = `${ov.toFixed(2)}×`;
+  history.replaceState(null, '', `?${new URLSearchParams({ fmR: String(fmR), ov: String(ov) })}`);
+  const rows = summarizeTiers(data.tx_tiers.slice(0, 3), { fmRadiusKm: fmR, overlapFactor: ov });
+  document.getElementById('calc-kpis').innerHTML = rows.map((r) => `<div class="kpi bad"><b>${r.fmTowersNeeded} FM</b><span>For 1×${r.name.split(' ')[2]} kW AM</span></div>`).join('');
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 155, sx = scale(0, Math.max(25, rows[0].fmTowersNeeded)*1.15, 165, W-50);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const y = 16 + i*40; text(g, 158, y+18, r.name.split(' (')[0], {'text-anchor':'end','font-size':11.5}); svg('rect',{x:165,y:y+4,width:sx(r.fmTowersNeeded)-165,height:22,rx:3,fill:COL.terra},g); text(g, sx(r.fmTowersNeeded)+5, y+19, `${r.fmTowersNeeded} towers`, {class:'lbl'}); });
+}
+[rr, ro].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

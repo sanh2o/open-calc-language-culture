@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Methods · Indic Keystrokes</title><link rel="stylesheet" href="css/site.css"></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero"><div class="kicker">Methodology &amp; Limits</div><h1>BIS InScript vs. phonetic typing rules</h1></section>
+    <div class="card panel" style="margin-bottom:16px"><h3>Keystroke model</h3><p>Unicode NFC text across 12 Indian languages from BharataBhashaAtlas (literary excerpts, dialect phrases, and phoneme examples) is scored under BIS InScript (IS 13194) shifted/unshifted keymaps and ITRANS-style Roman phonetic transliteration. Spacebar (+1 key/word) and Shift-chord/mobile-layer penalty are adjustable in the calculator.</p></div>
+    <div class="card panel"><h3>What this calculation cannot say</h3><ul><li><strong>Per-word ≠ per-sentence:</strong> Agglutinative Dravidian words pack more meaning per word than English words; parallel-sentence corpora would measure equal-meaning typing effort.</li><li>Autocomplete, predictive swipe, and word-suggestion bars on smartphones cut real-world keystrokes below raw unassisted counts.</li></ul></div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { renderChrome } from './js/kit.js';
+    renderChrome({ brandMain: 'Indic Keystrokes', brandSub: 'InScript vs. Phonetic', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Typing Calculator'], ['meth', 'methods.html', 'Methods']], active: 'meth', footerHtml: '<span>MIT License</span><span>Zero-LLM deterministic model</span>' });
+  </script>
+</body>
+</html>

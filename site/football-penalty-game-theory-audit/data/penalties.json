@@ -1,0 +1,1 @@
+{"schema":"penalty-nash-v1","sources":{"basis":"Published Chiappori-Levitt-Groseclose / elite league penalty benchmark aggregates"},"zones":[{"id":"left","label":"Left (natural)","kick_pct":44,"keep_pct":47,"score_pct":76.5},{"id":"centre","label":"Centre","kick_pct":17,"keep_pct":6,"score_pct":85.2},{"id":"right","label":"Right","kick_pct":39,"keep_pct":47,"score_pct":77.8}]}

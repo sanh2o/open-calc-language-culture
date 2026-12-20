@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Cricket Duckworth–Lewis Curve</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">DLS Resource Explorer</div><h1>Adjust overs remaining &amp; wickets lost</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Overs remaining <span class="v" id="l-u"></span></label><input id="r-u" type="range" min="1" max="50" step="1" value="20"></div>
+<div class="ctl"><label>Wickets lost <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="0" max="9" step="1" value="3"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Resource remaining vs. full 50-over innings</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'DLS Resource Remaining', brandSub: 'Overs × Wickets Nonlinearity', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { dlsResource } from './js/model.js';
+const ru=document.getElementById('r-u'),rw=document.getElementById('r-w');
+function render(){const u=+ru.value,w=+rw.value,res=dlsResource(u,w),nxt=dlsResource(u,w+1);document.getElementById('l-u').textContent=`${u} ov`;document.getElementById('l-w').textContent=`${w} lost`;
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>${res.toFixed(1)}%</b><span>Resource left</span></div><div class="kpi warn"><b>−${(res-nxt).toFixed(1)} pp</b><span>Next wicket cost</span></div><div class="kpi"><b>${(res*3.0).toFixed(0)}</b><span>Par runs (if 300)</span></div><div class="kpi"><b>${10-w}</b><span>Wickets in hand</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,100,115,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+text(g,107,48,'Remaining',{'text-anchor':'end','font-size':12});svg('rect',{x:115,y:32,width:Math.max(3,sx(res)-115),height:24,rx:3,fill:COL.teal},g);text(g,sx(res)+6,49,`${res.toFixed(1)}%`,{class:'lbl'});}
+[ru,rw].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

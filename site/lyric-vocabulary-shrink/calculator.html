@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metric Explorer · Lyric Vocabulary Audit</title><link rel="stylesheet" href="css/site.css"></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Metric &amp; Language Comparison</div><h1>Compare length-normalized vs. raw lexical diversity</h1></section>
+    <div class="calc">
+      <aside class="card side">
+        <div class="ctl"><label for="sel-lang">Language</label><select id="sel-lang"></select></div>
+        <div class="ctl"><label for="sel-metric">Metric</label>
+          <select id="sel-metric">
+            <option value="mattr50_mean">MATTR-50 (length-normalized)</option>
+            <option value="mattr100_mean">MATTR-100</option>
+            <option value="raw_ttr_mean">Raw TTR (length-biased)</option>
+            <option value="hapax_mean">Hapax share (used once)</option>
+            <option value="line_rep_mean">Repeated-line share</option>
+            <option value="tokens_mean">Mean song length (tokens)</option>
+          </select>
+        </div>
+        <div class="ctl"><label>Reference decade <span class="v" id="lbl-ref"></span></label><input id="rng-ref" type="range" min="1950" max="2010" step="10" value="1960"></div>
+      </aside>
+      <section>
+        <div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div>
+        <div class="card panel"><h3 id="c-title">Trend</h3><div id="chart-main"></div></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, fmt, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+    import { peakRow } from './js/model.js';
+    renderChrome({
+      brandMain: 'Lyric Vocabulary Audit', brandSub: '1940–2026',
+      repo: 'https://github.com/sanh2o/open-calc-language-culture',
+      tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Metric Explorer'], ['meth', 'methods.html', 'Methods & copyright']],
+      active: 'calc', footerHtml: '<span>Zero lyric text exported</span><span>MIT License</span>',
+    });
+    const data = await (await fetch('./data/lyrics_stats.json')).json();
+    const selL = document.getElementById('sel-lang');
+    const selM = document.getElementById('sel-metric');
+    const rngR = document.getElementById('rng-ref');
+    data.languages.forEach((l) => { const o = document.createElement('option'); o.value = l.code; o.textContent = `${l.name} (${fmt.n(l.total.n)})`; selL.appendChild(o); });
+    const fmtV = (m, v) => m === 'tokens_mean' ? `${v.toFixed(0)}` : m.endsWith('_mean') && (m.includes('hapax') || m.includes('rep')) ? `${(v * 100).toFixed(1)}%` : v.toFixed(3);
+    function render() {
+      const lang = data.languages.find((l) => l.code === selL.value) || data.languages[0];
+      const metric = selM.value;
+      const refD = +rngR.value;
+      document.getElementById('lbl-ref').textContent = `${refD}s`;
+      history.replaceState(null, '', `?${new URLSearchParams({ lang: lang.code, metric, ref: String(refD) })}`);
+      const refRow = lang.decades.find((d) => d.decade === refD) || lang.decades[0];
+      const last = lang.decades[lang.decades.length - 1];
+      const pk = peakRow(lang.decades, metric);
+      document.getElementById('calc-kpis').innerHTML = `
+        <div class="kpi"><b>${fmt.n(lang.total.n)}</b><span>${lang.name} songs</span></div>
+        <div class="kpi"><b>${fmtV(metric, refRow[metric])}</b><span>${refRow.label}</span></div>
+        <div class="kpi warn"><b>${fmtV(metric, pk[metric])}</b><span>Peak (${pk.label})</span></div>
+        <div class="kpi good"><b>${fmtV(metric, last[metric])}</b><span>Latest (${last.label})</span></div>
+      `;
+      document.getElementById('c-title').textContent = `${lang.name}: ${selM.options[selM.selectedIndex].text}`;
+      const host = clear(document.getElementById('chart-main'));
+      const W = 580, H = 230, m = { l: 50, r: 16, t: 18, b: 30 };
+      const mx = Math.max(...lang.decades.map((d) => d[metric])) * 1.18 || 1;
+      const sx = scale(0, lang.decades.length, m.l, W - m.r);
+      const sy = scale(0, mx, H - m.b, m.t);
+      const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+      svg('line', { x1: m.l, x2: W - m.r, y1: sy(refRow[metric]), y2: sy(refRow[metric]), stroke: COL.ochre, 'stroke-dasharray': '4,3' }, s);
+      lang.decades.forEach((d, i) => {
+        const cx = sx(i + 0.5);
+        const bw = Math.min(34, ((W - m.l - m.r) / lang.decades.length) * 0.6);
+        const b = svg('rect', { x: cx - bw / 2, y: sy(d[metric]), width: bw, height: H - m.b - sy(d[metric]), rx: 3, fill: d.decade === refD ? COL.ochre : COL.teal }, s);
+        text(s, cx, H - 10, d.label, { 'text-anchor': 'middle', class: 'lbl' });
+        hover(b, `<b>${lang.name} ${d.label}</b><br>${fmtV(metric, d[metric])} (n = ${fmt.n(d.n)})`);
+      });
+    }
+    [selL, selM, rngR].forEach((el) => el.addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

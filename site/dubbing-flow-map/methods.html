@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Methods · Dubbing Flow Map</title><link rel="stylesheet" href="css/site.css"></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero"><div class="kicker">Methodology &amp; Limits</div><h1>Two signals for cross-language Indian cinema flow</h1></section>
+    <div class="card panel" style="margin-bottom:16px"><h3>Data sources</h3><p>Combines cross-language YouTube dubbed-release flags (<code>original_language ≠ dubbed_lang</code>; 286 same-language tags excluded) with a much larger cross-language subtitle availability matrix (16,144 tracks).</p></div>
+    <div class="card panel"><h3>What this calculation cannot say</h3><ul><li>The verified YouTube dubbed-match sample is small (<code>n = 90</code>) and biased toward Hindi-channel uploads.</li><li>Subtitle availability reflects online fan/studio translation demand, not theatrical box-office revenue or official dubbing releases.</li></ul></div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { renderChrome } from './js/kit.js';
+    renderChrome({ brandMain: 'Dubbing Flow Map', brandSub: 'Indian Cinema', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Flow Explorer'], ['meth', 'methods.html', 'Methods']], active: 'meth', footerHtml: '<span>MIT License</span><span>Aggregate flow matrix</span>' });
+  </script>
+</body>
+</html>

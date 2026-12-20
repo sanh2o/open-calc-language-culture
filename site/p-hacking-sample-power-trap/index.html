@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P-Hacking & Sample Power Trap</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #283 · Statistical Inference · Derivative (GLOBAL)</div><h1>How easily can testing 20 hypotheses turn pure noise into a “significant” paper?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Chance of ≥1 false positive from pure noise (α = 0.05)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Family-wise error table</h3><a class="small" href="calculator.html">Slide m &amp; α →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Multiple-Testing Math', brandSub: 'FWER 1 − (1 − α)ᵐ', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { fwer } from './js/model.js';
+const data = await (await fetch('./data/fwer.json')).json();
+const rows = data.tests_m.map(m => fwer(m, { alpha: data.alpha }));
+document.getElementById('thesis').innerHTML = `At <strong>p &lt; 0.05</strong>, running <strong>20 independent tests on pure randomness</strong> yields a “significant” result <strong>${rows[3].fwerPct.toFixed(1)}%</strong> of the time. At 50 tests, it hits <strong>${rows[5].fwerPct.toFixed(1)}%</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].fwerPct.toFixed(1)}%</b><span>1 test</span></div><div class="kpi warn"><b>${rows[2].fwerPct.toFixed(1)}%</b><span>10 tests</span></div><div class="kpi warn"><b>${rows[3].fwerPct.toFixed(1)}%</b><span>20 tests</span></div><div class="kpi warn"><b>${rows[5].fwerPct.toFixed(1)}%</b><span>50 tests</span></div>`;
+const W=680,H=225,sx=scale(0,100,115,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*34;text(g,106,y+16,`m = ${r.m}`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:115,y:y+2,width:Math.max(3,sx(r.fwerPct)-115),height:20,rx:3,fill:r.fwerPct>50?COL.terra:r.fwerPct>20?COL.ochre:COL.teal},g);text(g,sx(r.fwerPct)+6,y+16,`${r.fwerPct.toFixed(1)}%`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th class="num">Tests (m)</th><th class="num">FWER</th><th class="num">E[False +]</th><th class="num">Bonferroni α</th></tr></thead><tbody>`+rows.map(r=>`<tr><td class="num">${r.m}</td><td class="num">${r.fwerPct.toFixed(1)}%</td><td class="num">${r.expFalsePos.toFixed(2)}</td><td class="num">${r.bonfAlpha.toFixed(5)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

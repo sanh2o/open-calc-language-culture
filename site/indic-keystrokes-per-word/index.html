@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Indic Keystrokes per Word · InScript vs. Phonetic</title>
+  <meta property="og:title" content="The Hidden Shift-Key Tax in Indic Typing">
+  <meta property="og:image" content="og-card.png">
+  <link rel="stylesheet" href="css/site.css">
+  <style>.split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}@media(max-width:900px){.split-grid{grid-template-columns:1fr}}</style>
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Tier 3 Audit · #188 · 12 Indian Languages vs. English</div>
+      <h1>How many keystrokes does a word cost in InScript vs. phonetic typing?</h1>
+      <p class="thesis">Surprise: per <em>word</em>, English (<strong>6.90 keys</strong>) is actually longer than Indic scripts (Hindi <strong>4.48</strong>). The real typing tax is <strong>Shift-key friction</strong>: BIS InScript requires <strong>2.0×–3.0× more Shift presses</strong> (Odia 20.3%, Hindi 17.7%) than English (6.7%).</p>
+    </section>
+    <div class="kpis" id="hero-kpis"></div>
+    <div class="split-grid">
+      <div class="card panel"><h3>InScript vs. phonetic keys per word</h3><p class="sub">Teal: BIS InScript (incl. Shift). Ochre: phonetic Roman (ITRANS-style). Excludes spacebar.</p><div id="chart-keys"></div></div>
+      <div class="card panel"><h3>Shift-key ratio (% of keystrokes shifted)</h3><p class="sub">Every Indic script carries 2×–3× the Shift burden of English on desktop keyboards.</p><div id="chart-shift"></div></div>
+    </div>
+    <div class="card panel" style="margin-top:16px">
+      <div class="sec-h"><h3 style="margin:0">All 13 languages</h3><a class="small" href="calculator.html">Open typing-speed &amp; Shift-tax calculator →</a></div>
+      <div class="tbl"><table id="tbl-langs"></table></div>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+    import { shiftMultipleVsEnglish } from './js/model.js';
+    renderChrome({ brandMain: 'Indic Keystrokes', brandSub: 'InScript vs. Phonetic', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Typing Calculator'], ['meth', 'methods.html', 'Methods']], active: 'home', footerHtml: '<span>Corpus: BharataBhashaAtlas + BIS InScript (IS 13194)</span><span>MIT License</span>' });
+    const data = await (await fetch('./data/keystrokes.json')).json();
+    const en = data.languages.find((l) => l.code === 'en');
+    const hi = data.languages.find((l) => l.code === 'hi');
+    const or = data.languages.find((l) => l.code === 'or');
+    const ta = data.languages.find((l) => l.code === 'ta');
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi bad"><b>${(or.shift_ratio * 100).toFixed(1)}% vs ${(en.shift_ratio * 100).toFixed(1)}%</b><span>Odia vs. English Shift-key ratio (3.0×)</span></div>
+      <div class="kpi warn"><b>${ta.virama_per_word.toFixed(2)} / w</b><span>Tamil pulli (virama) per word</span></div>
+      <div class="kpi good"><b>${hi.inscript_keys_per_word.toFixed(2)} vs ${hi.phonetic_keys_per_word.toFixed(2)}</b><span>Hindi InScript vs. phonetic keys/word</span></div>
+      <div class="kpi"><b>12 + EN</b><span>Languages benchmarked</span></div>
+    `;
+    const W = 500, H = data.languages.length * 24 + 14;
+    const sk = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-keys'));
+    const sxk = scale(0, 9.2, 108, W - 26);
+    data.languages.forEach((l, i) => {
+      const y = 6 + i * 24;
+      text(sk, 100, y + 14, l.code === 'en' ? 'English' : l.name, { 'text-anchor': 'end', 'font-size': 11 });
+      const b1 = svg('rect', { x: 108, y: y + 2, width: sxk(l.inscript_keys_per_word) - 108, height: 8, rx: 2, fill: COL.teal }, sk);
+      const b2 = svg('rect', { x: 108, y: y + 11, width: sxk(l.phonetic_keys_per_word) - 108, height: 8, rx: 2, fill: COL.ochre }, sk);
+      hover(b1, `<b>${l.name} (InScript)</b><br>${l.inscript_keys_per_word.toFixed(2)} keys/word`);
+      hover(b2, `<b>${l.name} (Phonetic)</b><br>${l.phonetic_keys_per_word.toFixed(2)} keys/word`);
+    });
+    const byShift = [...data.languages].sort((a, b) => b.shift_ratio - a.shift_ratio);
+    const ss = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-shift'));
+    const sxs = scale(0, 0.25, 108, W - 44);
+    byShift.forEach((l, i) => {
+      const y = 6 + i * 24;
+      text(ss, 100, y + 14, l.code === 'en' ? 'English' : l.name, { 'text-anchor': 'end', 'font-size': 11 });
+      const b = svg('rect', { x: 108, y: y + 4, width: sxs(l.shift_ratio) - 108, height: 14, rx: 2, fill: l.code === 'en' ? COL.sage : COL.terra }, ss);
+      text(ss, sxs(l.shift_ratio) + 5, y + 14, `${(l.shift_ratio * 100).toFixed(1)}%`, { class: 'lbl' });
+      hover(b, `<b>${l.name}</b><br>${(l.shift_ratio * 100).toFixed(1)}% Shift (${shiftMultipleVsEnglish(l, en).toFixed(2)}× EN)`);
+    });
+    document.getElementById('tbl-langs').innerHTML = `<thead><tr><th>Language</th><th>Script</th><th class="num">Words</th><th class="num">InScript</th><th class="num">Phonetic</th><th class="num">Shift %</th><th class="num">Virama/w</th></tr></thead><tbody>` +
+      data.languages.map((l) => `<tr><td><b>${l.name}</b></td><td>${l.script}</td><td class="num">${l.words}</td><td class="num">${l.inscript_keys_per_word.toFixed(2)}</td><td class="num">${l.phonetic_keys_per_word.toFixed(2)}</td><td class="num">${(l.shift_ratio * 100).toFixed(1)}%</td><td class="num">${l.virama_per_word.toFixed(2)}</td></tr>`).join('') + `</tbody>`;
+  </script>
+</body>
+</html>

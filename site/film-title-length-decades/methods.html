@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Methods · Film Title Length</title><link rel="stylesheet" href="css/site.css"></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero"><div class="kicker">Methodology &amp; Limits</div><h1>Counting words and characters across 39,444 film titles</h1></section>
+    <div class="card panel" style="margin-bottom:16px"><h3>Tokenization rule</h3><p>Titles from 1930–2026 are split on whitespace and punctuation separators (<code>- : / ( ) , . ! ? ' "</code>). Only aggregate decade-by-language summaries are exported; zero individual titles are published. Cells with fewer than 20 films per language-decade are omitted.</p></div>
+    <div class="card panel"><h3>What this calculation cannot say</h3><ul><li>Older decades have smaller catalog samples (e.g., 1940s Hindi n = 127 vs. 2020s n = 3,246), creating survivorship bias toward famous classic titles.</li><li>English-script romanized titles can split compound words differently than Devanagari or Tamil script.</li><li>Title length says nothing about film quality, genre mix, or box-office performance.</li></ul></div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { renderChrome } from './js/kit.js';
+    renderChrome({ brandMain: 'Film Title Length', brandSub: '1930–2026', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Language Explorer'], ['meth', 'methods.html', 'Methods']], active: 'meth', footerHtml: '<span>MIT License</span><span>Aggregate stats only</span>' });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Book Translation Asymmetry Map</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Translation Ratio Lab</div><h1>Adjust English hub share &amp; domestic catalog size</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Language</label><select id="r-l"><option value="4">Hindi</option><option value="5">Tamil</option><option value="3">Spanish</option><option value="2">German</option><option value="1">French</option></select></div>
+<div class="ctl"><label>Export multiplier <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="0.5" max="6" step="0.25" value="1"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Exported vs. imported titles (k)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Translation Flow Ratio', brandSub: 'UNESCO Index Translationum', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { translationMetrics } from './js/model.js';
+const data = await (await fetch('./data/translations.json')).json();
+const rl=document.getElementById('r-l'),rm=document.getElementById('r-m');
+function render(){const l=data.langs[+rl.value],m=+rm.value,r=translationMetrics(l,{exportScale:m});document.getElementById('l-m').textContent=`${m.toFixed(2)}×`;
+document.getElementById('ck').innerHTML=`<div class="kpi"><b>${r.exp.toFixed(1)}k</b><span>Exports</span></div><div class="kpi"><b>${r.imp.toFixed(1)}k</b><span>Imports</span></div><div class="kpi ${r.ratio>=1?'good':'warn'}"><b>${r.ratio.toFixed(2)}×</b><span>Ratio</span></div><div class="kpi"><b>${r.role}</b><span>Classification</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=115,mx=Math.max(r.exp,r.imp,50),sx=scale(0,mx*1.15,100,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Exports',r.exp,COL.teal],['Imports',r.imp,COL.ochre]].forEach(([lbl,v,c],i)=>{const y=22+i*42;text(g,92,y+17,lbl,{'text-anchor':'end','font-size':12});svg('rect',{x:100,y:y+2,width:Math.max(3,sx(v)-100),height:24,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${v.toFixed(1)}k`,{class:'lbl'});});}
+[rl,rm].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

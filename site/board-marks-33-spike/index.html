@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Board Marks 33-Spike Audit</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #189 · Distribution Heaping Physics</div><h1>Why do board-exam marks pile up at exactly 33?</h1><p class="thesis" id="thesis-bm">Simulating grace/moderation pooling at the pass mark...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Synthetic score histogram around mark 33 (20–50, +5 grace band)</h3><div id="chart-bm"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Moderation band sensitivity</h3><a class="small" href="calculator.html">Slide grace-mark band (0–10) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { scoreHistogram } from './js/model.js';
+renderChrome({ brandMain: 'Board Marks 33-Spike', brandSub: 'Moderation heaping model', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Grace Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Neutral synthetic distribution</span><span>MIT License</span>' });
+const data = await (await fetch('./data/marks.json')).json();
+const h = scoreHistogram(data, { graceBand: data.grace_band });
+const rows = [0,2,4,5,7].map((g) => ({ g, ...scoreHistogram(data, { graceBand: g }) }));
+document.getElementById('thesis-bm').innerHTML = `Under a transparent <strong>+5 grace-mark policy</strong>, scores 28–32 pool cleanly onto 33 — lifting <strong>${h.lifted.toLocaleString()} / 100k students (+${h.passLiftPp.toFixed(1)} pp)</strong> and creating a <strong>${h.spikeMult.toFixed(1)}× spike at exactly 33</strong>.`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi warn"><b>${h.spikeMult.toFixed(1)}×</b><span>Spike height at mark 33</span></div><div class="kpi good"><b>+${h.passLiftPp.toFixed(1)} pp</b><span>Pass-rate lift (+5 grace)</span></div><div class="kpi"><b>${h.lifted.toLocaleString()}</b><span>Students lifted (of 100k)</span></div><div class="kpi"><b>${h.heapedPassPct.toFixed(1)}%</b><span>Post-moderation pass %</span></div>`;
+const W = 680, H = 215, sx = scale(20, 50, 40, W-25), sy = scale(0, h.heaped[33]*1.1, H-32, 16), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-bm'));
+for (let m = 20; m <= 50; m++) { const v = h.heaped[m]; const b = svg('rect',{x:sx(m)-7,y:sy(v),width:14,height:H-32-sy(v),rx:2,fill:m===33?COL.terra:(v===0?COL.sage:COL.indigo)},g); if (m%5===0||m===33) text(g, sx(m), H-12, String(m), {'text-anchor':'middle','font-size':10}); hover(b, `<b>Mark ${m}</b><br>Raw: ${h.raw[m]} · Heaped: ${v}`); }
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Grace Band</th><th class="num">Lifted</th><th class="num">Pass Lift</th><th class="num">Spike @33</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>+${r.g} marks</td><td class="num">${r.lifted.toLocaleString()}</td><td class="num">+${r.passLiftPp.toFixed(1)} pp</td><td class="num">${r.spikeMult.toFixed(2)}×</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

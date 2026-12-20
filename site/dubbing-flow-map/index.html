@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dubbing &amp; Subtitle Flow Map · Indian Cinema</title>
+  <meta property="og:title" content="Which Indian Film Languages Dub Into Which?">
+  <meta property="og:image" content="og-card.png">
+  <link rel="stylesheet" href="css/site.css">
+  <style>.split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}@media(max-width:900px){.split-grid{grid-template-columns:1fr}}</style>
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Tier 3 Audit · #191 · Aggregate Flow Matrix</div>
+      <h1>Which Indian film languages dub into which?</h1>
+      <p class="thesis">In verified cross-language YouTube dubs, <strong>South-to-Hindi flows outweigh Hindi-to-South by 2.75×</strong> (44 vs. 16). Across the 16,144-track subtitle bridge network, <strong>English acts as the universal hub</strong>—catching Hindi, Tamil, Malayalam, and Telugu alike.</p>
+    </section>
+    <div class="kpis" id="hero-kpis"></div>
+    <div class="split-grid">
+      <div class="card panel"><h3>Top cross-language YouTube dubbing flows</h3><p class="sub">Small sample (n = 90 cross-lang dubs, excluding 286 same-language tags).</p><div id="chart-dubs"></div></div>
+      <div class="card panel"><h3>Top cross-language subtitle bridges (n = 16,144)</h3><p class="sub">Much larger companion signal showing language export into English and Hindi.</p><div id="chart-subs"></div></div>
+    </div>
+    <div class="card panel" style="margin-top:16px">
+      <div class="sec-h"><h3 style="margin:0">South→Hindi vs. Hindi→South flow ledger</h3><a class="small" href="calculator.html">Filter by era &amp; flow mode →</a></div>
+      <div class="tbl"><table id="tbl-flows"></table></div>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, fmt, svg, text, scale, hover, renderChrome } from './js/kit.js';
+    import { southToHindiSummary } from './js/model.js';
+    renderChrome({
+      brandMain: 'Dubbing Flow Map', brandSub: 'Indian Cinema',
+      repo: 'https://github.com/sanh2o/open-calc-language-culture',
+      tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Flow Explorer'], ['meth', 'methods.html', 'Methods']],
+      active: 'home', footerHtml: '<span>Aggregate catalogue counts only</span><span>MIT License</span>',
+    });
+    const data = await (await fetch('./data/flows.json')).json();
+    const dS2H = southToHindiSummary(data.dub_flows);
+    const sS2H = southToHindiSummary(data.subtitle_flows);
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi bad"><b>${dS2H.southToHindi} vs ${dS2H.hindiToSouth}</b><span>Dubs: South→Hindi vs Hindi→South (${dS2H.ratio.toFixed(2)}×)</span></div>
+      <div class="kpi good"><b>${fmt.n(data.summary.cross_lang_subs)}</b><span>Cross-language subtitle bridges</span></div>
+      <div class="kpi warn"><b>${fmt.n(sS2H.southToHindi)} vs ${fmt.n(sS2H.hindiToSouth)}</b><span>Subtitles: South→Hindi vs Hindi→South</span></div>
+      <div class="kpi"><b>${data.summary.cross_lang_dubs}</b><span>Verified cross-language dub tags</span></div>
+    `;
+    const drawBars = (id, rows, col) => {
+      const top = rows.slice(0, 8);
+      const W = 500, H = top.length * 28 + 12, mx = top[0].count * 1.18;
+      const sx = scale(0, mx, 140, W - 46);
+      const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById(id));
+      top.forEach((f, i) => {
+        const y = 6 + i * 28;
+        text(s, 132, y + 16, `${f.src_name} → ${f.dst_name}`, { 'text-anchor': 'end', 'font-size': 11.5 });
+        const b = svg('rect', { x: 140, y: y + 4, width: Math.max(3, sx(f.count) - 140), height: 18, rx: 3, fill: col }, s);
+        text(s, sx(f.count) + 5, y + 17, fmt.n(f.count), { class: 'lbl' });
+        hover(b, `<b>${f.src_name} → ${f.dst_name}</b><br>${fmt.n(f.count)} (pre-2015: ${f.pre_2015}, 2015–26: ${f.y2015_2026})`);
+      });
+    };
+    drawBars('chart-dubs', data.dub_flows, COL.indigo);
+    drawBars('chart-subs', data.subtitle_flows, COL.teal);
+    document.getElementById('tbl-flows').innerHTML = `<thead><tr><th>Source</th><th>Target</th><th class="num">Dubs</th><th class="num">Pre-2015</th><th class="num">2015–2026</th></tr></thead><tbody>` +
+      data.dub_flows.slice(0, 12).map((f) => `<tr><td>${f.src_name}</td><td>${f.dst_name}</td><td class="num">${f.count}</td><td class="num">${f.pre_2015}</td><td class="num">${f.y2015_2026}</td></tr>`).join('') + `</tbody>`;
+  </script>
+</body>
+</html>

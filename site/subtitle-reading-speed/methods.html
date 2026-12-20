@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Methods · Subtitle Reading Speed</title><link rel="stylesheet" href="css/site.css"></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero"><div class="kicker">Methodology, Copyright Guard &amp; Limits</div><h1>Measuring timing without publishing dialogue</h1></section>
+    <div class="card panel" style="margin-bottom:16px"><h3>Measurement &amp; copyright</h3><p>Up to 80 deterministic SRT/VTT files per language (631 total, 966,107 cues) are parsed in memory to extract <code>(duration, char_count)</code> tuples only. Zero dialogue text, lines, or titles are retained or exported.</p></div>
+    <div class="card panel"><h3>What this calculation cannot say</h3><ul><li><strong>Unicode codepoints ≠ visual syllables.</strong> Abugida scripts encode consonant, vowel matra, and virama as separate codepoints, making raw CPS look much faster in Tamil/Kannada than perceived reading load.</li><li>Fan-subtitles and auto-captions differ from studio timed-text master tracks.</li></ul></div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { renderChrome } from './js/kit.js';
+    renderChrome({ brandMain: 'Subtitle Reading Speed', brandSub: '966k Cues', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Speed Test'], ['meth', 'methods.html', 'Methods']], active: 'meth', footerHtml: '<span>MIT License</span><span>Zero dialogue text</span>' });
+  </script>
+</body>
+</html>

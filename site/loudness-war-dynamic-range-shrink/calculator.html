@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Loudness War Dynamic Range Shrink</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Loudness Penalty Simulator</div><h1>Toggle streaming loudness normalization (−14 LUFS)</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Master loudness (LUFS) <span class="v" id="l-u"></span></label><input id="r-u" type="range" min="-20" max="-5" step="0.5" value="-8.5"></div>
+<div class="ctl"><label>Dynamic Range (dB DR) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="4" max="16" step="0.5" value="6.5"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Gain adjustment at −14 LUFS target</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Pop Mastering DR Audit', brandSub: 'Crest Factor vs −14 LUFS Cap', repo: 'https://github.com/sanh2o/open-calc-language-culture', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { streamLoudness } from './js/model.js';
+const ru=document.getElementById('r-u'),rd=document.getElementById('r-d');
+function render(){const u=+ru.value,dr=+rd.value,r=streamLoudness(u,dr);document.getElementById('l-u').textContent=`${u.toFixed(1)} LUFS`;document.getElementById('l-d').textContent=`DR ${dr.toFixed(1)}`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.penaltyDb>2?'warn':'good'}"><b>−${r.penaltyDb.toFixed(1)} dB</b><span>Penalty cut</span></div><div class="kpi"><b>+${r.boostDb.toFixed(1)} dB</b><span>Boost room</span></div><div class="kpi"><b>${r.ampRatio.toFixed(2)}×</b><span>Peak/RMS ratio</span></div><div class="kpi"><b>${r.playedLufs.toFixed(1)}</b><span>Played LUFS</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,10,120,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+text(g,112,48,'Penalty cut',{'text-anchor':'end','font-size':12});svg('rect',{x:120,y:32,width:Math.max(3,sx(r.penaltyDb)-120),height:24,rx:3,fill:r.penaltyDb>0?COL.terra:COL.teal},g);text(g,sx(r.penaltyDb)+6,49,`−${r.penaltyDb.toFixed(1)} dB`,{class:'lbl'});}
+[ru,rd].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

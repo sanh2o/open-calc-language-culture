@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Subtitle Reading Speed Audit · 966,107 Cues</title>
+  <meta property="og:title" content="Can Anyone Read Indian Film Subtitles at Their Speed?">
+  <meta property="og:image" content="og-card.png">
+  <link rel="stylesheet" href="css/site.css">
+  <style>.split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}@media(max-width:900px){.split-grid{grid-template-columns:1fr}}</style>
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Tier 3 Audit · #187 · 631 Subtitles · 966,107 Cues · Zero Dialogue Exported</div>
+      <h1>Can anyone read Indian film subtitles at their actual speed?</h1>
+      <p class="thesis">Nearly <strong>1 in 3 English subtitle cues (31.7%)</strong> and <strong>47.2% of Hindi cues</strong> exceed the <strong>17 CPS</strong> Netflix comfort ceiling. Tamil (65.0%) and Kannada (63.6%) appear even faster in raw Unicode codepoints—partly because abugida scripts encode matras and viramas separately.</p>
+    </section>
+    <div class="kpis" id="hero-kpis"></div>
+    <div class="split-grid">
+      <div class="card panel"><h3>Share of cues faster than 17 &amp; 20 CPS</h3><p class="sub">Dark terra: >17 CPS (Netflix ceiling). Ochre: >20 CPS (EBU upper ceiling).</p><div id="chart-over"></div></div>
+      <div class="card panel"><h3>English CPS histogram (105,791 cues)</h3><p class="sub">Dashed line marks the 17 CPS guideline; tail stretches past 30 CPS.</p><div id="chart-hist"></div></div>
+    </div>
+    <div class="card panel" style="margin-top:16px">
+      <div class="sec-h"><h3 style="margin:0">All 8 subtitle languages (aggregate timing only)</h3><a class="small" href="calculator.html">Test your reading speed →</a></div>
+      <div class="tbl"><table id="tbl-langs"></table></div>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, fmt, svg, text, scale, hover, renderChrome } from './js/kit.js';
+    import { rankByMedianCps } from './js/model.js';
+    renderChrome({
+      brandMain: 'Subtitle Reading Speed', brandSub: '966k Cues',
+      repo: 'https://github.com/sanh2o/open-calc-language-culture',
+      tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Speed Test'], ['meth', 'methods.html', 'Methods']],
+      active: 'home', footerHtml: '<span>Aggregate cue timing only · ZERO dialogue text exported</span><span>MIT License</span>',
+    });
+    const data = await (await fetch('./data/reading_speed.json')).json();
+    const ranked = rankByMedianCps(data.languages);
+    const en = data.languages.find((l) => l.code === 'en');
+    const hi = data.languages.find((l) => l.code === 'hi');
+    const ta = data.languages.find((l) => l.code === 'ta');
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi"><b>${fmt.n(data.summary.total_cues)}</b><span>Subtitle cues (${data.summary.files_sampled} files)</span></div>
+      <div class="kpi good"><b>${en.cps_p50.toFixed(1)} CPS</b><span>English median (${(en.over_17_pct * 100).toFixed(1)}% &gt;17)</span></div>
+      <div class="kpi warn"><b>${hi.cps_p50.toFixed(1)} CPS</b><span>Hindi median (${(hi.over_17_pct * 100).toFixed(1)}% &gt;17)</span></div>
+      <div class="kpi bad"><b>${ta.cps_p50.toFixed(1)} CPS</b><span>Tamil raw codepoints (${(ta.over_17_pct * 100).toFixed(1)}% &gt;17)</span></div>
+    `;
+    const W = 500, H = 250;
+    const so = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-over'));
+    const sx = scale(0, 0.8, 92, W - 44);
+    ranked.forEach((l, i) => {
+      const y = 10 + i * 29;
+      text(so, 84, y + 16, l.name, { 'text-anchor': 'end', 'font-size': 11.5 });
+      const b1 = svg('rect', { x: 92, y: y + 4, width: Math.max(2, sx(l.over_17_pct) - 92), height: 17, rx: 3, fill: COL.terra }, so);
+      svg('rect', { x: 92, y: y + 4, width: Math.max(2, sx(l.over_20_pct) - 92), height: 17, rx: 3, fill: COL.ochre }, so);
+      text(so, sx(l.over_17_pct) + 5, y + 16, `${(l.over_17_pct * 100).toFixed(0)}%`, { class: 'lbl' });
+      hover(b1, `<b>${l.name}</b><br>&gt;17 CPS: ${(l.over_17_pct * 100).toFixed(1)}%<br>&gt;20 CPS: ${(l.over_20_pct * 100).toFixed(1)}%<br>&gt;25 CPS: ${(l.over_25_pct * 100).toFixed(1)}%`);
+    });
+    const sh = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-hist'));
+    const mx = Math.max(...en.hist_2cps) * 1.15;
+    const sxh = scale(0, en.hist_2cps.length, 42, W - 16);
+    const syh = scale(0, mx, H - 30, 16);
+    en.hist_2cps.forEach((cnt, i) => {
+      const lo = data.bin_edges_cps[i];
+      const b = svg('rect', { x: sxh(i) + 1, y: syh(cnt), width: Math.max(2, sxh(i + 1) - sxh(i) - 2), height: H - 30 - syh(cnt), rx: 2, fill: lo >= 17 ? COL.terra : COL.teal }, sh);
+      hover(b, `<b>${lo}–${lo + 2} CPS</b><br>${fmt.n(cnt)} cues (${((cnt / en.cues) * 100).toFixed(1)}%)`);
+      if (i % 3 === 0) text(sh, sxh(i), H - 10, String(lo), { 'text-anchor': 'middle', class: 'lbl' });
+    });
+    const x17 = sxh(17 / 2);
+    svg('line', { x1: x17, x2: x17, y1: 14, y2: H - 30, stroke: COL.slate, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, sh);
+    text(sh, x17 + 4, 24, '17 CPS', { class: 'lbl', fill: COL.slate });
+
+    document.getElementById('tbl-langs').innerHTML = `<thead><tr><th>Language</th><th class="num">Files</th><th class="num">Cues</th><th class="num">Median CPS</th><th class="num">p90 CPS</th><th class="num">&gt;17 CPS</th><th class="num">&gt;20 CPS</th><th class="num">Meta WPM</th></tr></thead><tbody>` +
+      ranked.map((l) => `<tr><td><b>${l.name}</b></td><td class="num">${l.files_sampled}</td><td class="num">${fmt.n(l.cues)}</td><td class="num">${l.cps_p50.toFixed(1)}</td><td class="num">${l.cps_p90.toFixed(1)}</td><td class="num">${(l.over_17_pct * 100).toFixed(1)}%</td><td class="num">${(l.over_20_pct * 100).toFixed(1)}%</td><td class="num">${l.meta_wpm_median.toFixed(0)}</td></tr>`).join('') + `</tbody>`;
+  </script>
+</body>
+</html>
