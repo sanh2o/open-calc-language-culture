@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Yahtzee Odds: How 3 Rolls Multiply Luck 60×</title>
+<meta name="description" content="Slide total dice rolls allowed (1–15)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #744 · Cards, Dice, Chess, Brackets &amp; Tabletop Probability</div>
+  <h1>Slide total dice rolls allowed (1–15)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Rolls allowed <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="1" max="15" step="1" value="3"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Exact Markov state probabilities (1..5 matching dice)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { yahtzeeDist, yahtzeeProb } from './js/model.js';
+renderChrome({"brandMain": "P(3 rolls) = 4.60%", "brandSub": "Yahtzee Markov", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rr = document.getElementById('r-r');
+function render() {
+  const r = +rr.value, dist = yahtzeeDist(r), p = dist[4];
+  document.getElementById('l-r').textContent = `${r} roll${r > 1 ? 's' : ''}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.pct(p, 2)}</b><span>5-of-a-kind!</span></div><div class="kpi"><b>1 in ${fmt.n(1 / p, 1)}</b><span>Odds</span></div><div class="kpi warn"><b>${fmt.pct(dist[3], 1)}</b><span>4-of-a-kind</span></div><div class="kpi"><b>${fmt.pct(dist[2], 1)}</b><span>3-of-a-kind</span></div>`;
+  document.getElementById('cc-note').textContent = `Watch probability ratchet rightward into the absorbing 5-match Yahtzee bucket!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 165, sx = scale(0, 4, 60, W - 60), sy = scale(0, 0.8, 138, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  dist.forEach((v, i) => {
+    svg('rect', { x: sx(i) - 24, y: sy(v), width: 48, height: Math.max(3, 138 - sy(v)), rx: 4, fill: i === 4 ? COL.sage : COL.teal }, g);
+    text(g, sx(i), 156, `${i + 1} match`, { 'text-anchor': 'middle', 'font-size': 10 });
+  });
+}
+[rr].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

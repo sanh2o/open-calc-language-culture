@@ -1,0 +1,5 @@
+variant,expected_turns
+"Ladders only (no snakes)",21.843
+"Plain board (no jumps)",33.333
+"Classic Snakes & Ladders",39.225
+"Snakes only (no ladders)",117.354

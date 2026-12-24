@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Why Paris 2024’s ‘Shallow’ Pool Looked Slow</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #477</div>
+  <h1>How Why Paris 2024’s ‘Shallow’ Pool Looked Slow is computed</h1>
+  <p class="thesis">Stylized inverse-depth wave-reflection drag penalty Δt = t_base · c · max(0, (3.0 − depth)/3.0)^1.8 calibrated to the ~0.15–0.40 s debate around 2.15 m vs 3.0 m Olympic pools.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Penalty_sec = t_100m · k · max(0, (3.0 − depth_m) / 3.0)^1.8   [illustrative k = 0.04]<br>Drag_extra_pct = (Penalty_sec / t_100m) · 100</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>World Aquatics Facility Rules:</strong> Minimum Olympic pool depth 2.0 m; recommended championship fast pool 3.0 m (Paris 2024 was 2.15 m).</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Illustrative hydrodynamic model; real Olympic records also depend on athlete taper, suits, lane-line wave absorbers, and pool temp.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "2.15 vs 3.0 m", "brandSub": "Pool-Depth Wave-Drag Audit", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

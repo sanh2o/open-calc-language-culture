@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 702,
+    "slug": "polyrhythm-3-against-4-lcm-beat-grid",
+    "title": "Polyrhythm Math: Why 3:4 Needs a 12-Step Grid",
+    "question": "How many micro-beats do you need to clap 4 against 3 (or 5 against 7) cleanly — and why do some cross-rhythms groove immediately?",
+    "parent": "StudioVisual",
+    "section": "AY",
+    "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+    "places": [
+      "GLOBAL",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pairs": [
+    {
+      "name": "3:2 hemiola",
+      "a": 3,
+      "b": 2
+    },
+    {
+      "name": "4:3 classic",
+      "a": 4,
+      "b": 3
+    },
+    {
+      "name": "5:3 groove",
+      "a": 5,
+      "b": 3
+    },
+    {
+      "name": "5:4 odd",
+      "a": 5,
+      "b": 4
+    },
+    {
+      "name": "7:4 fusion",
+      "a": 7,
+      "b": 4
+    },
+    {
+      "name": "7:5 wild",
+      "a": 7,
+      "b": 5
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "num": 608,
+    "slug": "shepard-tone-endless-staircase-octave",
+    "title": "Shepard Tone: Endless Ascending Staircase",
+    "question": "How does a Shepard tone trick your brain into hearing a note rise forever — even though it secretly loops every 12 semitones?",
+    "parent": "TeraSurSync",
+    "section": "AO",
+    "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "octaves": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ]
+}

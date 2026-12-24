@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "num": 701,
+    "slug": "bell-inharmonic-overtones-why-chimes-clash",
+    "title": "Why Bells Clash: Inharmonic Overtone Ratios",
+    "question": "Why does a cathedral bell ring with that eerie, shimmering chord while a violin string sings pure octaves and fifths?",
+    "parent": "StudioVisual",
+    "section": "AY",
+    "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "partials": [
+    {
+      "name": "Hum",
+      "bell_r": 0.5,
+      "string_r": 1.0
+    },
+    {
+      "name": "Prime",
+      "bell_r": 1.0,
+      "string_r": 2.0
+    },
+    {
+      "name": "Tierce",
+      "bell_r": 1.2,
+      "string_r": 3.0
+    },
+    {
+      "name": "Quint",
+      "bell_r": 1.5,
+      "string_r": 4.0
+    },
+    {
+      "name": "Nominal",
+      "bell_r": 2.0,
+      "string_r": 5.0
+    },
+    {
+      "name": "Deciem",
+      "bell_r": 2.4,
+      "string_r": 6.0
+    }
+  ]
+}

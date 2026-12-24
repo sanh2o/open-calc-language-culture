@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 743,
+    "slug": "poker-texas-holdem-outs-rule-of-2-and-4",
+    "title": "Poker Rule of 4: Where the Shortcut Lies to You",
+    "question": "Every Texas Hold’em player multiplies outs × 4 on the flop — how accurate is that pub shortcut when you hold a monster 15-out draw?",
+    "parent": "KnowledgeAtlas",
+    "section": "BC",
+    "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "outs": [
+    2,
+    4,
+    6,
+    8,
+    9,
+    12,
+    15,
+    18
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 610,
+    "slug": "pipe-organ-32-foot-sub-bass-wavelength",
+    "title": "32-Foot Organ Pipe: Sub-Bass You Feel in Ribs",
+    "question": "Why are cathedral organ pipes literally three stories tall — and how can a 16-foot stopped pipe hit the exact same 16 Hz rumble?",
+    "parent": "TeraSurSync",
+    "section": "AO",
+    "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+    "places": [
+      "GLOBAL",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ranks_ft": [
+    2,
+    4,
+    8,
+    16,
+    32
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 745,
+    "slug": "best-of-7-series-underdog-upset-probability",
+    "title": "Playoff Series Math: Why Best-of-7 Kills Upsets",
+    "question": "If the underdog steals 40% of individual games, how often do they win a sudden-death final vs a grueling Best-of-7 series?",
+    "parent": "KnowledgeAtlas",
+    "section": "BC",
+    "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "formats": [
+    1,
+    3,
+    5,
+    7,
+    11,
+    21
+  ]
+}

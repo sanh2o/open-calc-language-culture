@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "num": 629,
+    "slug": "ski-jump-glide-ratio-lift-over-drag-flight",
+    "title": "Ski Jumping V-Style: Human Wing Glide Ratio",
+    "question": "How did simply spreading skis into a 'V' shape in 1985 add ~15–20 meters to Olympic ski jumps overnight?",
+    "parent": "ScienceLedger",
+    "section": "AQ",
+    "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+    "places": [
+      "EU",
+      "JP",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "craft": [
+    {
+      "name": "Parallel skis (1970s)",
+      "ld": 0.45
+    },
+    {
+      "name": "Modern V-style jumper",
+      "ld": 0.9
+    },
+    {
+      "name": "Wingsuit flyer",
+      "ld": 2.5
+    },
+    {
+      "name": "Hang glider",
+      "ld": 15.0
+    },
+    {
+      "name": "Airliner (engine off)",
+      "ld": 17.0
+    }
+  ]
+}

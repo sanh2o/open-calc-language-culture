@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 627,
+    "slug": "bouncing-ball-cor-infinite-bounces-finite",
+    "title": "Infinite Bounces in Finite Time (Zeno Ball)",
+    "question": "If a rubber ball keeps bouncing to 64% of its previous height forever, how long until ALL infinitely many bounces finish?",
+    "parent": "KnowledgeAtlas",
+    "section": "AQ",
+    "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "balls": [
+    {
+      "name": "Soft putty",
+      "e": 0.15
+    },
+    {
+      "name": "Baseball",
+      "e": 0.55
+    },
+    {
+      "name": "Tennis ball",
+      "e": 0.73
+    },
+    {
+      "name": "Superball",
+      "e": 0.8
+    },
+    {
+      "name": "Basketball",
+      "e": 0.82
+    },
+    {
+      "name": "Steel on steel",
+      "e": 0.9
+    }
+  ]
+}

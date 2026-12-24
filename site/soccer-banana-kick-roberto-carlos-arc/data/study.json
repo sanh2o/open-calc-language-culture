@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 472,
+    "slug": "soccer-banana-kick-roberto-carlos-arc",
+    "title": "Roberto Carlos Banana-Kick Spiral Physics",
+    "question": "How did Roberto Carlos bend a 35-metre free kick 4 metres wide around the wall — then snap it INSIDE the post?",
+    "parent": "KnowledgeAtlas",
+    "section": "AB",
+    "section_name": "Absurd sports, games, music & pop-culture physics",
+    "places": [
+      "BR",
+      "EU",
+      "GB",
+      "AR",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "spins": [
+    0,
+    3,
+    6,
+    9,
+    12
+  ],
+  "launch_ms": 33
+}

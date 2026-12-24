@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Acoustic Beats: How Ears Spot 0.1% Pitch Errors</title>
+<meta name="description" content="Dial reference pitch (Hz) and detuning error (cents)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #706 · Musical Instruments, Rhythm, Harmonics &amp; Weird Audio Math</div>
+  <h1>Dial reference pitch (Hz) and detuning error (cents)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Base pitch f₁ (Hz) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="110" max="880" step="10" value="440"></div>
+<div class="ctl"><label>Detuning (cents) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0" max="50" step="1" value="8"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Two-wave beat envelope over 1.0 second</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { detunedHz, beatHz, beatPeriodS } from './js/model.js';
+renderChrome({"brandMain": "f_beat = |f₁ − f₂|", "brandSub": "Beat Tuning", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rf = document.getElementById('r-f'), rc = document.getElementById('r-c');
+function render() {
+  const f1 = +rf.value, c = +rc.value, f2 = detunedHz(f1, c), b = beatHz(f1, f2);
+  document.getElementById('l-f').textContent = `${f1} Hz`;
+  document.getElementById('l-c').textContent = `+${c} ¢`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${b > 10 ? 'bad' : b > 2 ? 'warn' : 'good'}"><b>${fmt.n(b, 2)} Hz</b><span>Beat rate</span></div><div class="kpi"><b>${fmt.n(f2, 2)} Hz</b><span>String 2</span></div><div class="kpi"><b>${b > 0 ? fmt.n(beatPeriodS(f1, f2), 2) + ' s' : '∞'}</b><span>Pulse period</span></div><div class="kpi"><b>${b === 0 ? 'LOCKED' : b < 1.5 ? 'Near' : 'Rough'}</b><span>Ear verdict</span></div>`;
+  document.getElementById('cc-note').textContent = `Envelope oscillates cos(π · ${fmt.n(b, 2)} · t) — ${b < 15 ? 'countable pulses!' : 'blurred into roughness.'}`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 155, sx = scale(0, 1, 24, W - 24), sy = scale(-1.15, 1.15, 140, 16);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const p = []; for (let i = 0; i <= 160; i++) { const t = i / 160; p.push(`${i === 0 ? 'M' : 'L'}${sx(t)},${sy(Math.cos(Math.PI * b * t))}`); }
+  svg('path', { d: p.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.2 }, g);
+}
+[rf, rc].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

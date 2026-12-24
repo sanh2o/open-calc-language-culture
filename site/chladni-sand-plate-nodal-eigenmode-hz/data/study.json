@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "num": 704,
+    "slug": "chladni-sand-plate-nodal-eigenmode-hz",
+    "title": "Chladni Sand Plates: How (m + 2n)² Draws Sound",
+    "question": "Sprinkle salt onto a bowed brass plate — why do the swirling grains snap into intricate stars at exact integer frequencies?",
+    "parent": "StudioVisual",
+    "section": "AY",
+    "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "modes": [
+    {
+      "label": "(2,0)",
+      "m": 2,
+      "n": 0
+    },
+    {
+      "label": "(0,1)",
+      "m": 0,
+      "n": 1
+    },
+    {
+      "label": "(3,0)",
+      "m": 3,
+      "n": 0
+    },
+    {
+      "label": "(2,1)",
+      "m": 2,
+      "n": 1
+    },
+    {
+      "label": "(4,1)",
+      "m": 4,
+      "n": 1
+    },
+    {
+      "label": "(3,2)",
+      "m": 3,
+      "n": 2
+    }
+  ]
+}

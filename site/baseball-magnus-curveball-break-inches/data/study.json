@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 621,
+    "slug": "baseball-magnus-curveball-break-inches",
+    "title": "Curveball Magnus Break: Spin vs Speed",
+    "question": "Why does a slower 78 mph curveball break WAY wider than a blistering 98 mph fastball at the exact same spin rate?",
+    "parent": "ScienceLedger",
+    "section": "AQ",
+    "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+    "places": [
+      "US",
+      "JP",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "speeds_mph": [
+    70,
+    75,
+    80,
+    85,
+    90,
+    95
+  ]
+}

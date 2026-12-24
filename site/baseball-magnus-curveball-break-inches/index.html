@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Curveball Magnus Break: Spin vs Speed</title>
+<meta name="description" content="Why does a slower 78 mph curveball break WAY wider than a blistering 98 mph fastball at the exact same spin rate?">
+<meta property="og:title" content="Curveball Magnus Break: Spin vs Speed">
+<meta property="og:description" content="Why does a slower 78 mph curveball break WAY wider than a blistering 98 mph fastball at the exact same spin rate?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #621 · Outrageous sports, ballistics, bounce &amp; spin physics · ScienceLedger · US · JP · GLOBAL</div>
+  <h1>Why does a slower 78 mph curveball break WAY wider than a blistering 98 mph fastball at the exact same spin rate?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total sideways Magnus break (inches) by pitch speed (mph) at 2,500 rpm</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative MLB pitch-flight scaling calibrated near classic ~15 in break at 80 mph / 2,100 rpm.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Illustrative curveball break across spin rates &amp; speeds</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Wait — if faster pitches create stronger Magnus force, why do slow curveballs bend farther? Because break equals ½·a·t², and flight time t = d/v shrinks fast enough that v wins the denominator!</p><p>That&#x27;s why MLB Statcast measures &#x27;spin efficiency&#x27; — only spin tilted perpendicular to velocity actually bends the ball.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Adding +300 rpm of pure topspin boosts vertical curveball drop ~14% immediately.</li><li>The exact same Magnus equation bends soccer free kicks, tennis topspin lobs, and ping-pong loops.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { magnusBreakIn } from './js/model.js';
+renderChrome({"brandMain": "Δy ∝ rpm · t", "brandSub": "Magnus Break", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.speeds_mph.map(v => ({ v, b21: magnusBreakIn(2100, v), b25: magnusBreakIn(2500, v), b30: magnusBreakIn(3000, v) }));
+document.getElementById('thesis').innerHTML = `At <strong>2,500 rpm</strong>, a <strong>70 mph hook</strong> breaks <strong>${fmt.n(rows[0].b25, 1)} in</strong> while a <strong>95 mph bullet</strong> breaks only <strong>${fmt.n(rows[5].b25, 1)} in</strong> — hang time always amplifies curve!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].b25, 1)} in</b><span>70 mph @ 2500 rpm</span></div><div class="kpi good"><b>${fmt.n(rows[2].b25, 1)} in</b><span>80 mph @ 2500 rpm</span></div><div class="kpi warn"><b>${fmt.n(rows[5].b25, 1)} in</b><span>95 mph @ 2500 rpm</span></div><div class="kpi"><b>15.0 in</b><span>Ref 80 / 2100</span></div>`;
+const W = 680, H = 205, sx = scale(68, 97, 56, W - 26), sy = scale(8, 28, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.v)},${sy(r.b30)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.v)},${sy(r.b25)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.4 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.v)},${sy(r.b21)}`).join(' '), fill: 'none', stroke: COL.sage, 'stroke-width': 2.2 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Speed (mph)</th><th class="n">2,100 rpm</th><th class="n">2,500 rpm</th><th class="n">3,000 rpm</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.v} mph</td><td class="n">${fmt.n(r.b21, 1)} in</td><td class="n">${fmt.n(r.b25, 1)} in</td><td class="n">${fmt.n(r.b30, 1)} in</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

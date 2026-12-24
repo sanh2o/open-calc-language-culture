@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Singing Wine Glass: Water Drops the Pitch</title>
+<meta name="description" content="Why does rubbing a wet finger around a wine glass sing a pure bell tone — and why does adding water push the note sharply DOWN?">
+<meta property="og:title" content="Singing Wine Glass: Water Drops the Pitch">
+<meta property="og:description" content="Why does rubbing a wet finger around a wine glass sing a pure bell tone — and why does adding water push the note sharply DOWN?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #609 · Wacky music, acoustics, tuning &amp; psychoacoustics math · TeraSurSync · GLOBAL</div>
+  <h1>Why does rubbing a wet finger around a wine glass sing a pure bell tone — and why does adding water push the note sharply DOWN?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Wine-glass singing pitch (Hz) vs water fill fraction (0–100%)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative cylinder-shell fluid-mass model inspired by A. P. French (1983); f_0 = 800 Hz empty, β = 1.6.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Pitch drop across fill fractions (800 Hz empty glass)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Wait — filling a wine glass drops pitch, while filling a soda bottle raises pitch! Because a glass vibrates as a SOLID shell weighted down by water, while a bottle vibrates as an AIR cavity shrunk by water!</p><p>That&#x27;s why the first 40% of water barely changes a wine glass&#x27;s note (h⁴ is tiny!), while the top 20% drops it dramatically.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Tuning a glass harp? Keep the glass near 60–90% full for the widest pitch range per drop of water.</li><li>Soap ruins stick-slip friction instantly — wash rims clean before playing.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { glassHz } from './js/model.js';
+renderChrome({"brandMain": "f∝1/√(1+β·h⁴)", "brandSub": "Wine-Glass Harp", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.fills.map(u => ({ u, hz: glassHz(u, 800, 1.6), drop: (1 - glassHz(u, 800, 1.6) / 800) * 100 }));
+document.getElementById('thesis').innerHTML = `At <strong>40% full</strong>, the wine glass barely budges (<strong>${fmt.n(rows[2].hz, 0)} Hz</strong>, −${fmt.n(rows[2].drop, 1)}%) — then the upper half plunges it all the way to <strong>${fmt.n(rows[6].hz, 0)} Hz</strong> (<strong>−${fmt.n(rows[6].drop, 0)}%</strong>)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>800 Hz</b><span>Empty (0%)</span></div><div class="kpi good"><b>${fmt.n(rows[2].hz, 0)} Hz</b><span>40% full</span></div><div class="kpi warn"><b>${fmt.n(rows[4].hz, 0)} Hz</b><span>80% full</span></div><div class="kpi bad"><b>${fmt.n(rows[6].hz, 0)} Hz</b><span>100% rim</span></div>`;
+const W = 680, H = 205, sx = scale(0, 100, 56, W - 26), sy = scale(450, 830, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.u * 100)},${sy(r.hz)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.u * 100), cy: sy(r.hz), r: 5, fill: COL.terra }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Fill Level</th><th class="n">Pitch (Hz)</th><th class="n">Drop vs Empty</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${fmt.pct(r.u, 0)}</td><td class="n">${fmt.n(r.hz, 1)} Hz</td><td class="n">−${fmt.n(r.drop, 1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

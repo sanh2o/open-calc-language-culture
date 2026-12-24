@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 746,
+    "slug": "march-madness-63-game-bracket-one-in-quintillion",
+    "title": "Perfect Bracket Odds: The 1-in-9.2-Quintillion Wall",
+    "question": "If you’re a brilliant basketball analyst who nails 75% of every single game, what are your odds of a perfect 63-game March Madness bracket?",
+    "parent": "KnowledgeAtlas",
+    "section": "BC",
+    "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+    "places": [
+      "US",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "accs": [
+    0.5,
+    0.6,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ]
+}

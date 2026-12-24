@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 622,
+    "slug": "cricket-yorker-reaction-time-milliseconds",
+    "title": "Facing a 150 km/h Cricket Yorker Clock",
+    "question": "When a fast bowler hurls a 150 km/h yorker down 20.12 m, how many milliseconds does a batter truly get to decide and swing?",
+    "parent": "ScienceLedger",
+    "section": "AQ",
+    "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+    "places": [
+      "IN",
+      "AU",
+      "GB"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "speeds": [
+    110,
+    120,
+    130,
+    140,
+    150,
+    160
+  ]
+}

@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Why Paris 2024’s ‘Shallow’ Pool Looked Slow</title>
+<meta name="description" content="Dial pool depth (m) and race baseline time (s)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #477 · Absurd sports, games, music &amp; pop-culture physics</div>
+  <h1>Dial pool depth (m) and race baseline time (s)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Pool depth (m) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="1.2" max="3.2" step="0.05" value="2.15"></div>
+<div class="ctl"><label>Race baseline (sec) <span class="v" id="l-t"></span></label><select id="r-t"><option value="21.0">50 m Free (~21 s)</option><option value="47.0" selected>100 m Free (~47 s)</option><option value="105.0">200 m Free (~105 s)</option><option value="222.0">400 m Free (~222 s)</option></select></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Illustrative shallow-water penalty (sec) across depth (1.2 → 3.2 m)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { depthPenaltySec, totalTimeSec } from './js/model.js';
+renderChrome({"brandMain": "2.15 vs 3.0 m", "brandSub": "Pool-Depth Wave-Drag Audit", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd = document.getElementById('r-d'), rt = document.getElementById('r-t');
+function render() {
+  const d = +rd.value, t = +rt.value;
+  const pen = depthPenaltySec(d, t), tot = totalTimeSec(d, t);
+  document.getElementById('l-d').textContent = `${d.toFixed(2)} m`;
+  document.getElementById('l-t').textContent = `${t} s`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${pen > 0.3 ? 'bad' : pen > 0.1 ? 'warn' : 'good'}"><b>+${fmt.n(pen, 2)} s</b><span>Est. drag penalty</span></div><div class="kpi"><b>${fmt.n(tot, 2)} s</b><span>Adjusted race time</span></div><div class="kpi"><b>+${fmt.n(pen / t * 100, 2)}%</b><span>Relative slowdown</span></div><div class="kpi"><b>${d >= 2.8 ? 'Fast!' : 'Choppy'}</b><span>Tank rating</span></div>`;
+  document.getElementById('cc-note').textContent = `Illustrative wave-reflection curve; real records also shift with training cycles and lane dividers.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 195, maxP = Math.max(0.5, depthPenaltySec(1.2, t) * 1.1);
+  const sx = scale(1.2, 3.2, 48, W - 24), sy = scale(0, maxP, 160, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let x = 1.2; x <= 3.21; x += 0.1) pts.push(`${x === 1.2 ? 'M' : 'L'}${sx(x)},${sy(depthPenaltySec(x, t))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(d), cy: sy(pen), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+  [1.5, 2.0, 2.5, 3.0].forEach(x => text(g, sx(x), 180, `${x.toFixed(1)} m`, { 'text-anchor': 'middle', 'font-size': 9.5 }));
+}
+[rd, rt].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

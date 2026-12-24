@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 603,
+    "slug": "sound-speed-helium-chipmunk-formant-shift",
+    "title": "Helium Voice: Why Chipmunk Isn’t Pitch",
+    "question": "Why does breathing helium turn your voice into a cartoon chipmunk — even though your vocal cords vibrate at the exact same pitch?",
+    "parent": "TeraSurSync",
+    "section": "AO",
+    "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "gases": [
+    {
+      "name": "SF₆ (monster)",
+      "gamma": 1.098,
+      "molar": 0.14606
+    },
+    {
+      "name": "CO₂ (deep)",
+      "gamma": 1.289,
+      "molar": 0.04401
+    },
+    {
+      "name": "Air (baseline)",
+      "gamma": 1.4,
+      "molar": 0.02897
+    },
+    {
+      "name": "Neon (bright)",
+      "gamma": 1.667,
+      "molar": 0.02018
+    },
+    {
+      "name": "Helium (chipmunk)",
+      "gamma": 1.667,
+      "molar": 0.004003
+    }
+  ]
+}

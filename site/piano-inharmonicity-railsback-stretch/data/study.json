@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "num": 474,
+    "slug": "piano-inharmonicity-railsback-stretch",
+    "title": "Why Pianos Are Tuned ‘Wrong’ on Purpose",
+    "question": "Why does tuning every key on a grand piano to an exact digital tuner make it sound painfully out of tune?",
+    "parent": "TeraSurSync",
+    "section": "AB",
+    "section_name": "Absurd sports, games, music & pop-culture physics",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "JP",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "registers": [
+    {
+      "name": "Concert grand mid (B=0.0002)",
+      "b": 0.0002
+    },
+    {
+      "name": "Upright mid (B=0.0006)",
+      "b": 0.0006
+    },
+    {
+      "name": "Bass wound (B=0.0012)",
+      "b": 0.0012
+    },
+    {
+      "name": "Upper treble (B=0.0040)",
+      "b": 0.004
+    }
+  ]
+}

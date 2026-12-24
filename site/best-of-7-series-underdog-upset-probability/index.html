@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Playoff Series Math: Why Best-of-7 Kills Upsets</title>
+<meta name="description" content="If the underdog steals 40% of individual games, how often do they win a sudden-death final vs a grueling Best-of-7 series?">
+<meta property="og:title" content="Playoff Series Math: Why Best-of-7 Kills Upsets">
+<meta property="og:description" content="If the underdog steals 40% of individual games, how often do they win a sudden-death final vs a grueling Best-of-7 series?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #745 · Cards, Dice, Chess, Brackets &amp; Tabletop Probability · KnowledgeAtlas · GLOBAL · US · IN</div>
+  <h1>If the underdog steals 40% of individual games, how often do they win a sudden-death final vs a grueling Best-of-7 series?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Favorite’s series win probability (%) vs single-game skill edge (p = 0.50 → 0.75)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Independent Bernoulli games (ignoring home-court advantage or series momentum).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Series format comparison for a 60% / 40% matchup</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>March Madness (single elimination!) feels thrillingly chaotic precisely because 40% underdogs pull off upsets 40% of the time — stretch to NBA/MLB Best-of-7 and chaos shrinks sharply!</p><p>Need a 90% favorite guarantee for a 60% team? It takes a marathon <strong>Best-of-41</strong> series!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Tournament designers pick short series (BO1/BO3) for Cinderella drama and long series (BO7/BO11) to crown the true best team.</li><li>In A/B testing or trading, small edge + high trial count beats dramatic single bets every time.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { seriesWinProb } from './js/model.js';
+renderChrome({"brandMain": "Σ C(n,k)p⁴q^k", "brandSub": "Best-of-7 Odds", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.formats.map(f => ({ f, fav: seriesWinProb(0.6, f), und: 1 - seriesWinProb(0.6, f) }));
+document.getElementById('thesis').innerHTML = `For a <strong>60% / 40% matchup</strong>, stretching from <strong>BO1 → BO7</strong> boosts the favorite from <strong>60.0% → ${fmt.pct(rows[3].fav, 1)}</strong> — and cuts the upset shot to <strong>${fmt.pct(rows[5].und, 1)}</strong> in BO21!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>60.0%</b><span>BO1 favorite</span></div><div class="kpi good"><b>${fmt.pct(rows[2].fav, 1)}</b><span>BO5 favorite</span></div><div class="kpi good"><b>${fmt.pct(rows[3].fav, 1)}</b><span>BO7 favorite</span></div><div class="kpi bad"><b>${fmt.pct(rows[3].und, 1)}</b><span>BO7 upset</span></div>`;
+const W = 680, H = 205, sx = scale(0, 5, 65, W - 35), sy = scale(0.45, 0.9, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  svg('rect', { x: sx(i) - 22, y: sy(r.fav), width: 44, height: Math.max(4, 175 - sy(r.fav)), rx: 4, fill: i === 3 ? COL.terra : COL.teal }, g);
+  text(g, sx(i), 192, `BO${r.f}`, { 'text-anchor': 'middle', 'font-size': 10.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Format</th><th class="n">Favorite (60%)</th><th class="n">Underdog Upset</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">Best of ${r.f}</td><td class="n">${fmt.pct(r.fav, 1)}</td><td class="n">${fmt.pct(r.und, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

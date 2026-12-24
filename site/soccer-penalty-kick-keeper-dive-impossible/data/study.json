@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 630,
+    "slug": "soccer-penalty-kick-keeper-dive-impossible",
+    "title": "Penalty Kick Physics: Keepers Must Guess",
+    "question": "Why does a world-class goalkeeper dive the totally wrong way on nearly half of all penalty kicks?",
+    "parent": "ScienceLedger",
+    "section": "AQ",
+    "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "BR"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "shots": [
+    70,
+    80,
+    90,
+    100,
+    110,
+    120
+  ]
+}

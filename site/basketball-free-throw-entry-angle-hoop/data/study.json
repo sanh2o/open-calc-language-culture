@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 624,
+    "slug": "basketball-free-throw-entry-angle-hoop",
+    "title": "Basketball Free-Throw Arc: Effective Hoop Size",
+    "question": "Why do flat line-drive free throws clang off the rim while a high 48°–52° rainbow practically falls through a giant bucket?",
+    "parent": "ScienceLedger",
+    "section": "AQ",
+    "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+    "places": [
+      "US",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "angles": [
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    65,
+    90
+  ]
+}

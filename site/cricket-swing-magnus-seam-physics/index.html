@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Cricket Swing &amp; Reverse-Swing Physics</title>
+<meta name="description" content="Why does a battered old cricket ball suddenly swing the OPPOSITE way past 140 km/h?">
+<meta property="og:title" content="Cricket Swing &amp; Reverse-Swing Physics">
+<meta property="og:description" content="Why does a battered old cricket ball suddenly swing the OPPOSITE way past 140 km/h?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #471 · Absurd sports, games, music &amp; pop-culture physics · KnowledgeAtlas · IN · AU · GB · ZA · NZ · PK</div>
+  <h1>Why does a battered old cricket ball suddenly swing the OPPOSITE way past 140 km/h?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Sideways drift (cm) across bowling speed (100 → 160 km/h)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Positive = swings toward rough/seam side (conventional); negative = flips toward shiny side (reverse!).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Key swing speeds over a 20.12 m pitch (illustrative fit)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time a bowler obsessively polishes one half of a leather ball on their trousers, they are building a flying asymmetric airfoil — smooth laminar air on one cheek, chaotic turbulent air clinging longer on the seam-tripped cheek.</p><p>When the ball ages and speeds exceed ~135–145 km/h, the <em>smooth</em> side flips turbulent too while the <em>rough</em> side separates earlier — famously reversing the break direction late enough to rattle world-class batters!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Conventional swing loves ~115–135 km/h with a crisp upright seam angled ~20°.</li><li>Reverse swing rewards dry, scuffed leather delivered above ~135–140 km/h.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { swingDeflectionCm } from './js/model.js';
+renderChrome({"brandMain": "Re ≈ 2×10⁵", "brandSub": "Mehta Seam-Swing Audit", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.speeds.map(v => ({ v, nw: swingDeflectionCm(v, 0.1), old: swingDeflectionCm(v, 0.9) }));
+document.getElementById('thesis').innerHTML = `Over the <strong>20.12 m pitch</strong>, a shiny new ball at <strong>120 km/h</strong> curls <strong>+${fmt.n(rows[1].nw, 0)} cm</strong> conventionally — while an aged scuffed ball at <strong>150 km/h</strong> flips straight into <strong>${fmt.n(rows[4].old, 0)} cm of REVERSE swing!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>+${fmt.n(rows[1].nw, 0)} cm</b><span>New ball @ 120 km/h</span></div><div class="kpi warn"><b>~131 km/h</b><span>Old-ball flip point</span></div><div class="kpi bad"><b>${fmt.n(rows[4].old, 0)} cm</b><span>Old ball @ 150 km/h</span></div><div class="kpi"><b>20.12 m</b><span>Pitch (22 yards)</span></div>`;
+const W = 680, H = 215, sx = scale(105, 155, 56, W - 26), sy = scale(-110, 110, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, x2: W - 26, y1: sy(0), y2: sy(0), stroke: COL.line2 }, g);
+const pn = [], po = []; for (let v = 105; v <= 155; v += 2) { pn.push(`${v === 105 ? 'M' : 'L'}${sx(v)},${sy(swingDeflectionCm(v, 0.1))}`); po.push(`${v === 105 ? 'M' : 'L'}${sx(v)},${sy(swingDeflectionCm(v, 0.9))}`); }
+svg('path', { d: pn.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+svg('path', { d: po.join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5, 'stroke-dasharray': '5,3' }, g);
+text(g, sx(115), sy(90), 'New ball (conventional +)', { fill: COL.teal, 'font-size': 10 });
+text(g, sx(145), sy(-88), 'Old ball (reverse −)', { 'text-anchor': 'end', fill: COL.terra, 'font-size': 10 });
+[105, 120, 135, 150].forEach(v => text(g, sx(v), 200, `${v} km/h`, { 'text-anchor': 'middle', 'font-size': 10 }));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Speed</th><th class="n">New Ball (cm)</th><th class="n">Old Ball (cm)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.v} km/h</td><td class="n">${r.nw >= 0 ? '+' : ''}${fmt.n(r.nw, 0)}</td><td class="n">${r.old >= 0 ? '+' : ''}${fmt.n(r.old, 0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

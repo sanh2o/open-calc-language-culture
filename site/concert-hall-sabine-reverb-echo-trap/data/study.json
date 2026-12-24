@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "num": 602,
+    "slug": "concert-hall-sabine-reverb-echo-trap",
+    "title": "Sabine Reverb Time: Gym Echo vs Concert Hall",
+    "question": "Why does a spoken sentence sound crisp in a living room, glorious in a symphony hall, and totally unintelligible in a concrete gymnasium?",
+    "parent": "TeraSurSync",
+    "section": "AO",
+    "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rooms": [
+    {
+      "name": "Podcast booth",
+      "vol": 25,
+      "abs": 14
+    },
+    {
+      "name": "Living room",
+      "vol": 120,
+      "abs": 38
+    },
+    {
+      "name": "Classroom",
+      "vol": 250,
+      "abs": 50
+    },
+    {
+      "name": "Symphony hall",
+      "vol": 20000,
+      "abs": 1600
+    },
+    {
+      "name": "Concrete gym",
+      "vol": 5000,
+      "abs": 200
+    },
+    {
+      "name": "Stone cathedral",
+      "vol": 45000,
+      "abs": 900
+    }
+  ]
+}

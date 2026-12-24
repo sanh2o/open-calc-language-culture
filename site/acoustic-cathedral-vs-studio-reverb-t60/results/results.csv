@@ -1,0 +1,6 @@
+room,vol_m3,surf_m2,alpha,t60_sec,kind
+"Podcast booth (foam)",15,36,0.45,0.149,"Dead / Studio"
+"Quiet classroom (carpet)",250,240,0.28,0.599,"Clear Speech"
+"Symphony concert hall",18000,4600,0.31,2.032,"Concert Music"
+"Stone temple mandapa",1800,900,0.06,5.367,"Cathedral Wash"
+"Grand stone cathedral",120000,26000,0.08,9.288,"Cathedral Wash"

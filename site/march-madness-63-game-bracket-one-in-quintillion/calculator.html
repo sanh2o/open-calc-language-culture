@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Perfect Bracket Odds: The 1-in-9.2-Quintillion Wall</title>
+<meta name="description" content="Slide per-game pick accuracy (%) and tournament length">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #746 · Cards, Dice, Chess, Brackets &amp; Tabletop Probability</div>
+  <h1>Slide per-game pick accuracy (%) and tournament length</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Pick accuracy (%) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="50" max="98" step="1" value="75"></div>
+<div class="ctl"><label>Games in chain <span class="v" id="l-g"></span></label><input id="r-g" type="range" min="7" max="63" step="2" value="63"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Difficulty exponent log₁₀(1/P) vs accuracy (%)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { bracketProb, bracketLog10OneIn } from './js/model.js';
+renderChrome({"brandMain": "P = p^63", "brandSub": "Perfect Bracket", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rp = document.getElementById('r-p'), rg = document.getElementById('r-g');
+function render() {
+  const p = +rp.value / 100, gm = +rg.value, pr = bracketProb(p, gm), lg = bracketLog10OneIn(p, gm);
+  document.getElementById('l-p').textContent = `${rp.value}%`;
+  document.getElementById('l-g').textContent = `${gm} games`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>10^${fmt.n(lg, 2)}</b><span>1-in-N exponent</span></div><div class="kpi warn"><b>${(1 / pr).toExponential(1)}</b><span>1 in N</span></div><div class="kpi"><b>${pr > 0.001 ? fmt.pct(pr, 2) : pr.toExponential(1)}</b><span>Win chance</span></div><div class="kpi"><b>${fmt.n(p * gm, 1)}</b><span>Expected right</span></div>`;
+  document.getElementById('cc-note').textContent = `Same exact curve governs reliability of ${gm}-part serial engineering systems!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(50, 98, 48, W - 24), sy = scale(0, Math.max(4, bracketLog10OneIn(0.5, gm) * 1.08), 148, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let x = 50; x <= 98; x += 2) pts.push(`${x === 50 ? 'M' : 'L'}${sx(x)},${sy(bracketLog10OneIn(x / 100, gm))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(p * 100), cy: sy(lg), r: 6, fill: COL.teal, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rp, rg].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

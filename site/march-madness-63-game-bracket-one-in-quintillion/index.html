@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Perfect Bracket Odds: The 1-in-9.2-Quintillion Wall</title>
+<meta name="description" content="If you’re a brilliant basketball analyst who nails 75% of every single game, what are your odds of a perfect 63-game March Madness bracket?">
+<meta property="og:title" content="Perfect Bracket Odds: The 1-in-9.2-Quintillion Wall">
+<meta property="og:description" content="If you’re a brilliant basketball analyst who nails 75% of every single game, what are your odds of a perfect 63-game March Madness bracket?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #746 · Cards, Dice, Chess, Brackets &amp; Tabletop Probability · KnowledgeAtlas · US · GLOBAL</div>
+  <h1>If you’re a brilliant basketball analyst who nails 75% of every single game, what are your odds of a perfect 63-game March Madness bracket?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>1-in-N odds (log₁₀ scale) of a perfect 63-game tournament bracket</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact 64-team single-elimination bracket has exactly 63 games (32 + 16 + 8 + 4 + 2 + 1).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Per-game accuracy p → exact probability &amp; 1-in-N bracket odds</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every single human alive on Earth (8 billion) filling out 1,000 random brackets EACH would still hold less than 1-in-1,000 odds of finding ONE perfect coin-flip bracket!</p><p>Exponentiation kills long chains mercilessly: even a 90% expert misses perfection <strong>99.87%</strong> of the time (0.90⁶³ = 0.13%)!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Long multi-step dependency chains (supply chains, aerospace parts, CI pipelines) fail identically: `0.99⁶³` leaves only 53% flawless!</li><li>Need 99% chain perfection over 63 steps? Every single step must clear <strong>99.984%</strong>!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { bracketProb, bracketLog10OneIn } from './js/model.js';
+renderChrome({"brandMain": "P = p^63", "brandSub": "Perfect Bracket", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.accs.map(p => ({ p, prob: bracketProb(p, 63), lg: bracketLog10OneIn(p, 63) }));
+document.getElementById('thesis').innerHTML = `A coin-flipper faces <strong>1 in 9.2 × 10¹⁸</strong>! Even an absurdly accurate <strong>75% oracle</strong> hits a perfect 63-game bracket just <strong>1 in ${fmt.n(1 / rows[3].prob / 1e6, 1)} million times</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>10^18.96</b><span>50% coin flip</span></div><div class="kpi bad"><b>10^${fmt.n(rows[3].lg, 2)}</b><span>75% expert</span></div><div class="kpi warn"><b>10^${fmt.n(rows[6].lg, 2)}</b><span>90% superhuman</span></div><div class="kpi good"><b>${fmt.pct(rows[7].prob, 1)}</b><span>95% godlike</span></div>`;
+const W = 680, H = 205, sx = scale(0.48, 0.97, 56, W - 26), sy = scale(0, 20.5, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.p)},${sy(r.lg)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.p), cy: sy(r.lg), r: 5, fill: r.lg > 6 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Game Acc p</th><th class="n">log₁₀(1 / P)</th><th class="n">1 in N</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${fmt.pct(r.p, 0)}</td><td class="n">${fmt.n(r.lg, 2)}</td><td class="n">${(1 / r.prob).toExponential(2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

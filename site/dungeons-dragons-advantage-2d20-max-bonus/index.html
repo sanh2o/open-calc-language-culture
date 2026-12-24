@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>D&amp;D Advantage Math: How Much Is 2d20 Worth?</title>
+<meta name="description" content="Roll two 20-sided dice and take the higher — is Advantage worth +2, +3, or a massive +5 on your target roll?">
+<meta property="og:title" content="D&amp;D Advantage Math: How Much Is 2d20 Worth?">
+<meta property="og:description" content="Roll two 20-sided dice and take the higher — is Advantage worth +2, +3, or a massive +5 on your target roll?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #747 · Cards, Dice, Chess, Brackets &amp; Tabletop Probability · KnowledgeAtlas · GLOBAL</div>
+  <h1>Roll two 20-sided dice and take the higher — is Advantage worth +2, +3, or a massive +5 on your target roll?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Effective flat bonus (equivalents in +d20 points) of Advantage across DC 2 → 20</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact 400-outcome distribution: P(max ≥ DC) = 1 − ((DC − 1) / 20)².</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Success % (flat vs Advantage vs Disadvantage) &amp; effective +bonus</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why does Advantage peak right at DC 11 (+5.0) and shrink near DC 20 (+0.95)? Because you can&#x27;t beat a natural 20 — the bonus curves like a clean parabola!</p><p>Meanwhile Disadvantage flips the pain identically: turning a heroic 50% save into a brutal 25% coin-flip nightmare!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Designers: Advantage feels wildly rewarding around 50/50 checks (+25 pts!) without inflating max numeric ceilings.</li><li>Remember crit math: 2d20 hits 20 with exact `1 − 0.95² = 9.75%` (almost double a single die!).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pFlat, pAdv, pDis, eqBonus } from './js/model.js';
+renderChrome({"brandMain": "E[2d20]=13.83", "brandSub": "2d20 Advantage", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.dcs.map(dc => ({ dc, f: pFlat(dc), a: pAdv(dc), d: pDis(dc), b: eqBonus(dc) }));
+document.getElementById('thesis').innerHTML = `At <strong>DC 11</strong>, Advantage rockets success from <strong>50.0% → 75.0% (exact +5.0 bonus!)</strong> — while Disadvantage crushes it down to <strong>25.0%</strong>. On a nat-20 crit, odds nearly double (<strong>5.0% → 9.75%</strong>)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>13.83</b><span>Adv mean (d20=10.5)</span></div><div class="kpi good"><b>+5.0</b><span>Peak bonus (DC 11)</span></div><div class="kpi warn"><b>9.75%</b><span>Nat-20 crit %</span></div><div class="kpi bad"><b>25.0%</b><span>Disadv @ DC 11</span></div>`;
+const W = 680, H = 205, sx = scale(1, 21, 56, W - 26), sy = scale(0, 5.6, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.dc)},${sy(r.b)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.dc), cy: sy(r.b), r: 5, fill: r.dc === 11 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Target DC</th><th class="n">Flat</th><th class="n">Advantage</th><th class="n">Disadv</th><th class="n">Eq +Bonus</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.dc}</td><td class="n">${fmt.pct(r.f, 1)}</td><td class="n">${fmt.pct(r.a, 1)}</td><td class="n">${fmt.pct(r.d, 1)}</td><td class="n">+${fmt.n(r.b, 2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

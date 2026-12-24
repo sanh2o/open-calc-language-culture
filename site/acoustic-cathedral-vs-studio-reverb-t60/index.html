@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Cathedrals Stretch One Note 8 Seconds</title>
+<meta name="description" content="Why does Gregorian chant sound heavenly in a stone cathedral while rock drums turn into muddy soup?">
+<meta property="og:title" content="Why Cathedrals Stretch One Note 8 Seconds">
+<meta property="og:description" content="Why does Gregorian chant sound heavenly in a stone cathedral while rock drums turn into muddy soup?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #479 · Absurd sports, games, music &amp; pop-culture physics · RetroEngineering · EU · JP · IN · US · AU</div>
+  <h1>Why does Gregorian chant sound heavenly in a stone cathedral while rock drums turn into muddy soup?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Reverberation time T₆₀ (seconds to fade −60 dB)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Architecture literally invented musical genres: slow chants fit stone caves; fast speech demands carpets and foam.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Acoustic T₆₀ benchmarks across room types</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every room is a musical instrument built from volume and surface absorption. When Harvard asked young physicist Wallace Sabine in 1895 to fix a terrible echoing lecture hall, he hauled seat cushions from a theatre inside until he cracked `T₆₀ = 0.161 V / A`!</p><p>That single number explains why temples and cathedrals favored long, sustained drones and hymns — while dry acoustic panels birthed crisp podcasts and fast classical counterpoint.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Echoey restaurant or living room? Soft curtains, rugs, and padded chairs jump average α from 0.03 to 0.25 — slashing echo 8×!</li><li>Target T₆₀ guides: Podcast ~0.2 s · Speech/Classroom ~0.5–0.7 s · Symphony Hall ~1.8–2.1 s.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { sabineT60, roomType } from './js/model.js';
+renderChrome({"brandMain": "T₆₀ = 0.161V/A", "brandSub": "Sabine Acoustics Audit", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.rooms.map(r => ({ ...r, t60: sabineT60(r.v, r.s, r.alpha), kind: roomType(sabineT60(r.v, r.s, r.alpha)) }));
+document.getElementById('thesis').innerHTML = `From a foam booth (<strong>${fmt.n(rows[0].t60, 2)} s</strong>) to a symphony hall (<strong>${fmt.n(rows[2].t60, 2)} s</strong>) to a grand stone cathedral (<strong>${fmt.n(rows[4].t60, 1)} s!</strong>), Sabine’s law shows room decay varies <strong>${fmt.n(rows[4].t60 / rows[0].t60, 0)}×</strong> purely from geometry and surface softness.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].t60, 2)} s</b><span>Podcast booth</span></div><div class="kpi"><b>${fmt.n(rows[1].t60, 2)} s</b><span>Classroom (speech)</span></div><div class="kpi warn"><b>${fmt.n(rows[2].t60, 2)} s</b><span>Symphony hall</span></div><div class="kpi bad"><b>${fmt.n(rows[4].t60, 1)} s</b><span>Grand cathedral</span></div>`;
+const W = 680, H = 205, sx = scale(0, 10.5, 200, W - 70);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => { const y = 14 + i * 33; text(g, 192, y + 16, r.name, { 'text-anchor': 'end', 'font-size': 10 }); const b = svg('rect', { x: 200, y: y + 2, width: Math.max(4, sx(r.t60) - 200), height: 22, rx: 3, fill: r.t60 > 3 ? COL.terra : r.t60 > 1 ? COL.ochre : COL.teal }, g); text(g, sx(r.t60) + 6, y + 16, `${fmt.n(r.t60, 2)} s`, { class: 'lbl' }); hover(b, `<b>${r.name}</b><br>V=${fmt.n(r.v)} m³ · α=${r.alpha} · ${r.kind}`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Space</th><th class="n">Vol (m³)</th><th class="n">Avg α</th><th class="n">T₆₀ (sec)</th><th>Feel</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${fmt.n(r.v)}</td><td class="n">${r.alpha}</td><td class="n">${fmt.n(r.t60, 2)} s</td><td>${r.kind}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

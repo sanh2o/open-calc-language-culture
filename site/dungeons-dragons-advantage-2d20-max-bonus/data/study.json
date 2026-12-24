@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 747,
+    "slug": "dungeons-dragons-advantage-2d20-max-bonus",
+    "title": "D&D Advantage Math: How Much Is 2d20 Worth?",
+    "question": "Roll two 20-sided dice and take the higher — is Advantage worth +2, +3, or a massive +5 on your target roll?",
+    "parent": "KnowledgeAtlas",
+    "section": "BC",
+    "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "dcs": [
+    2,
+    5,
+    8,
+    11,
+    14,
+    17,
+    20
+  ]
+}

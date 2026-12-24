@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 476,
+    "slug": "movie-explosion-walkaway-shockwave-math",
+    "title": "Action-Movie Slow-Walk Blast Audit",
+    "question": "If an action hero calmly walks away 15 m from a huge fireball, do their sunglasses stay cool — or do their eardrums vanish?",
+    "parent": "IndianCinemaArchive",
+    "section": "AB",
+    "section_name": "Absurd sports, games, music & pop-culture physics",
+    "places": [
+      "US",
+      "IN",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tnt_kg": 50,
+  "distances": [
+    5,
+    10,
+    15,
+    25,
+    40,
+    80
+  ]
+}

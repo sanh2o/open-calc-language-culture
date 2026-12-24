@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Basketball Free-Throw Arc: Effective Hoop Size</title>
+<meta name="description" content="Dial shot entry angle (°)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #624 · Outrageous sports, ballistics, bounce &amp; spin physics</div>
+  <h1>Dial shot entry angle (°)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Entry angle θ (°) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="28" max="85" step="1" value="48"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Apparent hoop ellipse vs ball width</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { effHoopCm, hoopMarginCm } from './js/model.js';
+renderChrome({"brandMain": "D=45.7·sin(θ)", "brandSub": "Free-Throw Arc", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra = document.getElementById('r-a');
+function render() {
+  const a = +ra.value, d = effHoopCm(a), m = hoopMarginCm(a);
+  document.getElementById('l-a').textContent = `${a}°`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${m < 0 ? 'bad' : m > 9 ? 'good' : 'warn'}"><b>${fmt.n(d, 1)} cm</b><span>Apparent hoop</span></div><div class="kpi"><b>${m >= 0 ? '+' : ''}${fmt.n(m, 1)} cm</b><span>Total margin</span></div><div class="kpi"><b>${fmt.n(d / 24.26, 2)}×</b><span>Hoop / ball</span></div><div class="kpi"><b>${m < 0 ? 'CLANK!' : 'Fits'}</b><span>Swish check</span></div>`;
+  document.getElementById('cc-note').textContent = m < 0 ? `Too flat! Must exceed 32.1° to fit cleanly without clipping iron.` : `Sweet-spot arcs (45°–52°) balance wide opening against launch error.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 165, cx = W / 2, cy = 84, sc = 4.5;
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('ellipse', { cx, cy, rx: (45.72 / 2) * sc, ry: (d / 2) * sc, fill: 'none', stroke: COL.terra, 'stroke-width': 4 }, g);
+  svg('circle', { cx, cy, r: (24.26 / 2) * sc, fill: COL.ochre, 'fill-opacity': 0.55, stroke: COL.ink, 'stroke-width': 1.5 }, g);
+}
+[ra].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

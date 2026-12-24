@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Rowing Shell Scaling: Why 8 Beats 1 by 26%</title>
+<meta name="description" content="If an 8-rower boat has 8× the engine power of a single scull, why does it only finish a 2,000 m race ~23–26% faster?">
+<meta property="og:title" content="Rowing Shell Scaling: Why 8 Beats 1 by 26%">
+<meta property="og:description" content="If an 8-rower boat has 8× the engine power of a single scull, why does it only finish a 2,000 m race ~23–26% faster?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #628 · Outrageous sports, ballistics, bounce &amp; spin physics · ScienceLedger · GLOBAL · GB · US</div>
+  <h1>If an 8-rower boat has 8× the engine power of a single scull, why does it only finish a 2,000 m race ~23–26% faster?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Predicted 2,000 m finish time (seconds) across crew sizes N = 1..8</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">McMahon (1971) classic hydrodynamic scaling law anchored at v₁ = 5.11 m/s (~391 s / 6:31 single).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Predicted speed &amp; 2k race time by crew size</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every rower adds linear power (+1×), yet fighting water&#x27;s brutal v³ cubic drag eats 89% of each extra oar — turning an 8× power boost into just a +26% speed gain!</p><p>Real eights carry a coxswain too, nudging real-world ratio slightly down from 1.26× to ~1.23× — one of the cleanest allometric laws in sports!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>To double a rowing boat&#x27;s speed purely by adding rowers, you&#x27;d need 2⁹ = 512 rowers!</li><li>Same N^(1/9) wall governs multi-paddler dragon boats and sprint kayaks.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { crewSpeedMult, race2kSec } from './js/model.js';
+renderChrome({"brandMain": "v(N) ∝ N^(1/9)", "brandSub": "Shell Scaling", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.crews.map(n => ({ n, mult: crewSpeedMult(n), sec: race2kSec(n, 391) }));
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+document.getElementById('thesis').innerHTML = `From <strong>1 → 8 rowers</strong>, power multiplies <strong>8×</strong> yet speed climbs exact <strong>8^(1/9) = ${fmt.n(rows[3].mult, 3)}×</strong> — slicing 2k time from <strong>${mmss(rows[0].sec)}</strong> down to <strong>${mmss(rows[3].sec)}</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${mmss(rows[0].sec)}</b><span>1× single</span></div><div class="kpi warn"><b>${mmss(rows[1].sec)}</b><span>2× pair</span></div><div class="kpi good"><b>${mmss(rows[2].sec)}</b><span>4× four</span></div><div class="kpi good"><b>${mmss(rows[3].sec)}</b><span>8+ eight (1.26×)</span></div>`;
+const W = 680, H = 200, sx = scale(0, 420, 125, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 22 + i * 40;
+  text(g, 118, y + 16, `${r.n} rower${r.n > 1 ? 's' : ''}`, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 125, y, width: sx(r.sec) - 125, height: 24, rx: 3, fill: r.n === 8 ? COL.sage : COL.teal }, g);
+  text(g, sx(r.sec) + 6, y + 16, `${mmss(r.sec)} (${fmt.n(r.mult, 2)}×)`, { 'font-size': 10, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Crew (N)</th><th class="n">Power Mult</th><th class="n">Speed N^(1/9)</th><th class="n">2k Time</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.n}</td><td class="n">${r.n}×</td><td class="n">${fmt.n(r.mult, 3)}×</td><td class="n">${mmss(r.sec)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 708,
+    "slug": "karplus-strong-plucked-string-delay-loop",
+    "title": "Karplus–Strong Audio: Simulating Strings With Noise",
+    "question": "How did a 1983 algorithm turn a tiny burst of random static inside a 100-sample loop into an eerily real acoustic guitar pluck?",
+    "parent": "StudioVisual",
+    "section": "AY",
+    "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "freqs": [
+    82.4,
+    110,
+    196,
+    329.6,
+    440,
+    880,
+    1760,
+    2637
+  ]
+}

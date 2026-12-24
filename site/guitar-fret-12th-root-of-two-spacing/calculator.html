@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Guitar Frets &amp; the 12th Root of Two</title>
+<meta name="description" content="Dial instrument scale length (mm) and fret number">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #607 · Wacky music, acoustics, tuning &amp; psychoacoustics math</div>
+  <h1>Dial instrument scale length (mm) and fret number</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Scale length (mm) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="300" max="900" step="10" value="650"></div>
+<div class="ctl"><label>Fret number (n) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1" max="24" step="1" value="12"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Virtual fretboard scaled to exact geometry</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { fretDistMm, fretWidthMm } from './js/model.js';
+renderChrome({"brandMain": "d = L(1−2^(−n/12))", "brandSub": "Fret Spacing", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs = document.getElementById('r-s'), rn = document.getElementById('r-n');
+function render() {
+  const s = +rs.value, n = +rn.value, d = fretDistMm(n, s), w = fretWidthMm(n, s);
+  document.getElementById('l-s').textContent = `${s} mm`;
+  document.getElementById('l-n').textContent = `Fret ${n}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(d, 1)} mm</b><span>From nut</span></div><div class="kpi warn"><b>${fmt.n(w, 1)} mm</b><span>Fret width</span></div><div class="kpi"><b>${fmt.n(s - d, 1)} mm</b><span>Left to bridge</span></div><div class="kpi"><b>${fmt.n(Math.pow(2, n / 12), 3)}×</b><span>Pitch ratio</span></div>`;
+  document.getElementById('cc-note').textContent = `From ukulele (330 mm) to bass guitar (864 mm), every fret uses the exact same 2^(−n/12) law.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 120, sx = scale(0, s, 28, W - 28);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('rect', { x: sx(0), y: 40, width: sx(s) - sx(0), height: 38, rx: 3, fill: COL.alt, stroke: COL.ink }, g);
+  for (let k = 1; k <= 24; k++) svg('line', { x1: sx(fretDistMm(k, s)), y1: 40, x2: sx(fretDistMm(k, s)), y2: 78, stroke: k === n ? COL.terra : COL.teal, 'stroke-width': k === n ? 3.2 : 1.2 }, g);
+}
+[rs, rn].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

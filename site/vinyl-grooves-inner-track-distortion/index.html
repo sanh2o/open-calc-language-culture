@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why the Last Song on Vinyl Sounds Rough</title>
+<meta name="description" content="Why do record albums always hide soft ballads on the last track instead of roaring guitar solos?">
+<meta property="og:title" content="Why the Last Song on Vinyl Sounds Rough">
+<meta property="og:description" content="Why do record albums always hide soft ballads on the last track instead of roaring guitar solos?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #475 · Absurd sports, games, music &amp; pop-culture physics · TeraSurSync · GLOBAL · GB · US · JP</div>
+  <h1>Why do record albums always hide soft ballads on the last track instead of roaring guitar solos?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Linear groove speed (cm/s) from outer rim (146 mm) to inner label (60 mm)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Speed falls 2.4× linearly with radius — jamming treble peaks tighter than the stylus tip!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">10 kHz audio wavelength across a 12-inch LP (33⅓ RPM)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Mastering engineers weren&#x27;t guessing track order by vibe alone: the geometry of a spinning disc literally bullies the final track with 2.4× shorter wavelengths.</p><p>Every time your diamond stylus traces a cramped 21 µm wiggle at the label edge, inner-groove distortion (sibilance!) creeps in — why 45 RPM audiophile pressings exist!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Prefer 45 RPM maxi-singles/reissues if you care deeply about crisp inner-track cymbals.</li><li>A fine-line/micro-ridge stylus tracks tighter inner wavelengths far cleaner than a blunt conical tip.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { grooveSpeedCms, wavelengthUm } from './js/model.js';
+renderChrome({"brandMain": "51 → 21 cm/s", "brandSub": "Vinyl Inner-Groove Physics", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.radii.map(r => ({ r, v: grooveSpeedCms(r, 33.333), l10: wavelengthUm(r, 10000, 33.333), l20: wavelengthUm(r, 20000, 33.333) }));
+document.getElementById('thesis').innerHTML = `Track 1 whips under the needle at <strong>${fmt.n(rows[0].v, 1)} cm/s</strong> — by the final track near the label, speed collapses to <strong>${fmt.n(rows[4].v, 1)} cm/s (2.4× slower!)</strong>, compressing 10 kHz soundwaves down to just <strong>${fmt.n(rows[4].l10, 0)} µm!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].v, 1)} cm/s</b><span>Outer track (146 mm)</span></div><div class="kpi bad"><b>${fmt.n(rows[4].v, 1)} cm/s</b><span>Inner track (60 mm)</span></div><div class="kpi warn"><b>${fmt.n(rows[4].l10, 0)} µm</b><span>10 kHz inner wave</span></div><div class="kpi bad"><b>${fmt.n(rows[4].l20, 1)} µm</b><span>20 kHz inner wave</span></div>`;
+const W = 680, H = 205, sx = scale(0, 56, 175, W - 70);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => { const y = 14 + i * 33; text(g, 167, y + 16, `r = ${r.r} mm`, { 'text-anchor': 'end', 'font-size': 10 }); const b = svg('rect', { x: 175, y: y + 2, width: Math.max(4, sx(r.v) - 175), height: 22, rx: 3, fill: r.r <= 85 ? COL.terra : COL.teal }, g); text(g, sx(r.v) + 6, y + 16, `${fmt.n(r.v, 1)} cm/s`, { class: 'lbl' }); hover(b, `<b>Radius ${r.r} mm</b><br>10 kHz λ: ${fmt.n(r.l10, 1)} µm`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Radius</th><th class="n">Speed (cm/s)</th><th class="n">10 kHz λ (µm)</th><th class="n">20 kHz λ (µm)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.r} mm</td><td class="n">${fmt.n(r.v, 1)}</td><td class="n">${fmt.n(r.l10, 1)}</td><td class="n">${fmt.n(r.l20, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

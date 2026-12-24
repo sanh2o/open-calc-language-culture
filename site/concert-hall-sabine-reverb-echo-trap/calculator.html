@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Sabine Reverb Time: Gym Echo vs Concert Hall</title>
+<meta name="description" content="Dial room volume (m³) and acoustic absorption (sabins m²)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #602 · Wacky music, acoustics, tuning &amp; psychoacoustics math</div>
+  <h1>Dial room volume (m³) and acoustic absorption (sabins m²)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Room volume (m³) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="50" max="10000" step="50" value="1000"></div>
+<div class="ctl"><label>Absorption area (m²) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="10" max="1000" step="10" value="120"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">RT60 decay curve vs added absorption</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { sabineRT60, neededSabins } from './js/model.js';
+renderChrome({"brandMain": "RT60=0.161·V/A", "brandSub": "Sabine Echo", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rv = document.getElementById('r-v'), ra = document.getElementById('r-a');
+function render() {
+  const v = +rv.value, a = +ra.value, rt = sabineRT60(v, a);
+  const forSpeech = Math.max(0, neededSabins(v, 0.8) - a);
+  document.getElementById('l-v').textContent = `${fmt.n(v, 0)} m³`;
+  document.getElementById('l-a').textContent = `${a} m²`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${rt > 2.5 ? 'bad' : rt > 1.2 ? 'warn' : 'good'}"><b>${fmt.n(rt, 2)} s</b><span>RT60 decay</span></div><div class="kpi"><b>${fmt.n(neededSabins(v, 0.8), 0)} m²</b><span>Target (0.8 s)</span></div><div class="kpi warn"><b>+${fmt.n(forSpeech, 0)} m²</b><span>Panels needed</span></div><div class="kpi"><b>${rt < 0.6 ? 'Studio/Home' : rt < 1.1 ? 'Speech OK' : rt < 2.3 ? 'Music Hall' : 'Echo Soup'}</b><span>Feel</span></div>`;
+  document.getElementById('cc-note').textContent = forSpeech > 0 ? `Add ~${fmt.n(forSpeech, 0)} m² of acoustic absorption to hit crisp 0.8 s speech clarity.` : `Already crisp enough for speech!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(10, 1000, 48, W - 24), sy = scale(0, Math.min(10, Math.max(3, sabineRT60(v, 50) * 1.1)), 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let k = 20; k <= 1000; k += 20) pts.push(`${k === 20 ? 'M' : 'L'}${sx(k)},${sy(Math.min(10, sabineRT60(v, k)))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(a), cy: sy(Math.min(10, rt)), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rv, ra].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why You Sound Better Singing in the Shower</title>
+<meta name="description" content="Why does your voice magically sound booming and rich inside a tiled 1.2 m shower stall?">
+<meta property="og:title" content="Why You Sound Better Singing in the Shower">
+<meta property="og:description" content="Why does your voice magically sound booming and rich inside a tiled 1.2 m shower stall?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #604 · Wacky music, acoustics, tuning &amp; psychoacoustics math · TeraSurSync · GLOBAL</div>
+  <h1>Why does your voice magically sound booming and rich inside a tiled 1.2 m shower stall?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Fundamental axial mode (Hz) vs room wall spacing L (m)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Assumes rigid parallel walls and c = 343 m/s (warm humid shower air nudges c slightly up ~350 m/s!).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">First 4 axial standing-wave modes for a 1.2 m shower stall</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time you hit a shower note that matches 143 Hz or 286 Hz, reflections pile up perfectly in phase — boosting your voice effortlessly while hard tile adds lush reverb!</p><p>That exact same equation ruins small home-studio bass: a 4 m cube piles identical room modes on top of each other, creating booming +15 dB peaks and dead nulls.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Good listening rooms avoid integer-ratio dimensions (use ratios near 1 : 1.14 : 1.39 or 1 : 1.26 : 1.59) to spread modes evenly.</li><li>Pull studio monitors away from the exact middle (L/2) where odd modes hit null pressure.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { roomModeHz } from './js/model.js';
+renderChrome({"brandMain": "f_n = n·c / 2L", "brandSub": "Shower Modes", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.lengths.map(L => ({ L, f1: roomModeHz(1, L), f2: roomModeHz(2, L), f3: roomModeHz(3, L) }));
+document.getElementById('thesis').innerHTML = `A tiled <strong>1.2 m shower</strong> booms naturally at <strong>${fmt.n(roomModeHz(1, 1.2), 1)} Hz</strong>, <strong>${fmt.n(roomModeHz(2, 1.2), 1)} Hz</strong>, and <strong>${fmt.n(roomModeHz(3, 1.2), 1)} Hz</strong> — right in the sweet spot of human singing!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>142.9 Hz</b><span>1.2 m Mode 1</span></div><div class="kpi good"><b>285.8 Hz</b><span>1.2 m Mode 2</span></div><div class="kpi warn"><b>428.8 Hz</b><span>1.2 m Mode 3</span></div><div class="kpi bad"><b>42.9 Hz</b><span>4.0 m Bedroom</span></div>`;
+const W = 680, H = 205, sx = scale(0.8, 4.2, 56, W - 26), sy = scale(0, 190, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.L)},${sy(r.f1)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.L), cy: sy(r.f1), r: 5, fill: COL.terra }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Wall Span (m)</th><th class="n">Mode 1 (Hz)</th><th class="n">Mode 2 (Hz)</th><th class="n">Mode 3 (Hz)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.L.toFixed(1)} m</td><td class="n">${fmt.n(r.f1, 1)}</td><td class="n">${fmt.n(r.f2, 1)}</td><td class="n">${fmt.n(r.f3, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

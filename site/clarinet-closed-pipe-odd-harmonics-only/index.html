@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Clarinets Skip Octaves: Closed-Pipe Harmonics</title>
+<meta name="description" content="Flutes jump a neat octave when you press the register key — why does a clarinet leap a wild twelfth (19 semitones) instead?">
+<meta property="og:title" content="Why Clarinets Skip Octaves: Closed-Pipe Harmonics">
+<meta property="og:description" content="Flutes jump a neat octave when you press the register key — why does a clarinet leap a wild twelfth (19 semitones) instead?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #703 · Musical Instruments, Rhythm, Harmonics &amp; Weird Audio Math · RetroEngineering · GLOBAL</div>
+  <h1>Flutes jump a neat octave when you press the register key — why does a clarinet leap a wild twelfth (19 semitones) instead?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>First 4 resonant modes (Hz) for a 0.60 m flute vs 0.60 m clarinet</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Speed of sound inside warm breath ≈ 348 m/s (35 °C, humid air); ignores small end-correction ΔL.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Mode ladder: open cylinder vs stopped cylinder (L = 0.60 m, c = 348 m/s)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Missing even harmonics (2f, 4f, 6f) is literally what gives the clarinet its hollow, woody, square-wave low register!</p><p>Why do saxophones and oboes overblow octaves even though they have reeds? Because their bores are CONICAL, restoring all integer harmonics 1, 2, 3, 4!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Clarinetists must memorize TWO completely different fingerings across the break because mode 2 jumps a 12th instead of an 8ve!</li><li>At the same physical length, a stopped pipe plays <strong>12 semitones lower</strong> than an open pipe.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { openModeHz, closedModeHz, overblowSemitones } from './js/model.js';
+renderChrome({"brandMain": "f_k = (2k−1)·c/4L", "brandSub": "Clarinet Bore", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const L = 0.60;
+const rows = data.modes.map(k => ({ k, o: openModeHz(L, k), c: closedModeHz(L, k) }));
+document.getElementById('thesis').innerHTML = `Same <strong>60 cm tube</strong>: the open flute sings <strong>${fmt.n(rows[0].o, 0)} Hz</strong> and jumps an octave (<strong>+12 st</strong>); the stopped clarinet drops to <strong>${fmt.n(rows[0].c, 0)} Hz</strong> and leaps a twelfth to <strong>${fmt.n(rows[1].c, 0)} Hz (+${fmt.n(overblowSemitones(true), 1)} st)</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].c, 0)} Hz</b><span>Clarinet f₁ (1×)</span></div><div class="kpi warn"><b>${fmt.n(rows[1].c, 0)} Hz</b><span>Clarinet f₂ (3×)</span></div><div class="kpi"><b>${fmt.n(rows[0].o, 0)} Hz</b><span>Flute f₁ (1×)</span></div><div class="kpi bad"><b>19.0 st</b><span>12th overblow</span></div>`;
+const W = 680, H = 205, sx = scale(0, 1200, 110, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 44;
+  text(g, 102, y + 18, `Mode ${r.k}`, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 110, y, width: sx(r.o) - 110, height: 14, rx: 2, fill: COL.teal }, g);
+  svg('rect', { x: 110, y: y + 16, width: sx(r.c) - 110, height: 14, rx: 2, fill: COL.terra }, g);
+  text(g, sx(Math.max(r.o, r.c)) + 6, y + 18, `${fmt.n(r.o, 0)} / ${fmt.n(r.c, 0)} Hz`, { 'font-size': 9.2, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Mode k</th><th class="n">Flute (Open)</th><th class="n">Clarinet (Closed)</th><th class="n">Closed Ratio</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.k}</td><td class="n">${fmt.n(r.o, 0)} Hz</td><td class="n">${fmt.n(r.c, 0)} Hz</td><td class="n">${2 * r.k - 1}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

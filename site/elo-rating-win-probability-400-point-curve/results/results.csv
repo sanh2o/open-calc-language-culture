@@ -1,0 +1,9 @@
+index,study_num,slug,param,value
+1,742,elo-rating-win-probability-400-point-curve,gaps,0
+2,742,elo-rating-win-probability-400-point-curve,gaps,50
+3,742,elo-rating-win-probability-400-point-curve,gaps,100
+4,742,elo-rating-win-probability-400-point-curve,gaps,200
+5,742,elo-rating-win-probability-400-point-curve,gaps,300
+6,742,elo-rating-win-probability-400-point-curve,gaps,400
+7,742,elo-rating-win-probability-400-point-curve,gaps,600
+8,742,elo-rating-win-probability-400-point-curve,gaps,800

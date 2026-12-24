@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Acoustic Beats: How Ears Spot 0.1% Pitch Errors</title>
+<meta name="description" content="How can a piano tuner with zero electronics hear a tiny 0.2% frequency error between two strings playing together?">
+<meta property="og:title" content="Acoustic Beats: How Ears Spot 0.1% Pitch Errors">
+<meta property="og:description" content="How can a piano tuner with zero electronics hear a tiny 0.2% frequency error between two strings playing together?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #706 · Musical Instruments, Rhythm, Harmonics &amp; Weird Audio Math · StudioVisual · GLOBAL</div>
+  <h1>How can a piano tuner with zero electronics hear a tiny 0.2% frequency error between two strings playing together?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Audible beat rate (Hz) vs pitch error in cents around A4 = 440 Hz</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">100 cents = 1 equal-temperament semitone; beat envelope pulses at exact |f₁ − f₂|.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Cents detuning vs audible beats per second (at A4 = 440 Hz)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Beats are literally trig identity cos(A) + cos(B) = 2·cos((A−B)/2)·cos((A+B)/2) vibrating right inside your cochlea!</p><p>Once beats climb past ~15–20 Hz, your ear stops counting pulses and hears musical &#x27;roughness&#x27; instead — the very foundation of dissonance!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Tuning a guitar by ear? Slide the peg until the wah-wah pulse slows from 4/sec → 1/sec → dead flat stillness.</li><li>Lower bass strings beat slower for the same cents error — tune an octave higher with harmonics for razor accuracy.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { detunedHz, beatHz, beatPeriodS } from './js/model.js';
+renderChrome({"brandMain": "f_beat = |f₁ − f₂|", "brandSub": "Beat Tuning", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.cents_list.map(c => { const f2 = detunedHz(440, c), b = beatHz(440, f2); return { c, f2, b, T: beatPeriodS(440, f2) }; });
+document.getElementById('thesis').innerHTML = `At <strong>A4 = 440 Hz</strong>, a tiny <strong>+4 cent drift</strong> pulses audibly at <strong>${fmt.n(rows[2].b, 2)} Hz</strong> (one throb/sec) — widen to <strong>50 cents</strong> and it blurs into harsh <strong>${fmt.n(rows[6].b, 1)} Hz roughness</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].b, 2)} Hz</b><span>+1 cent error</span></div><div class="kpi good"><b>${fmt.n(rows[2].b, 2)} Hz</b><span>+4 cents (~1/s)</span></div><div class="kpi warn"><b>${fmt.n(rows[4].b, 1)} Hz</b><span>+15 cents</span></div><div class="kpi bad"><b>${fmt.n(rows[6].b, 1)} Hz</b><span>+50 cents</span></div>`;
+const W = 680, H = 205, sx = scale(0, 52, 56, W - 26), sy = scale(0, 15, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.c)},${sy(r.b)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.c), cy: sy(r.b), r: 5, fill: r.b > 8 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Detune (¢)</th><th class="n">f₂ (Hz)</th><th class="n">Beats / sec</th><th class="n">Pulse Period</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">+${r.c} ¢</td><td class="n">${fmt.n(r.f2, 2)}</td><td class="n">${fmt.n(r.b, 2)} Hz</td><td class="n">${fmt.n(r.T, 2)} s</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "num": 480,
+    "slug": "news-cycle-half-life-attention-decay",
+    "title": "Why Every Outrage Dies in 48 Hours",
+    "question": "Why does a massive viral scandal vanish from everyone’s brain inside 48 hours — leaving zero policy behind?",
+    "parent": "TeraPatrika",
+    "section": "AB",
+    "section_name": "Absurd sports, games, music & pop-culture physics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "regimes": [
+    {
+      "name": "Slow print / monthly era",
+      "hl_h": 168
+    },
+    {
+      "name": "Early social (2013 style)",
+      "hl_h": 50
+    },
+    {
+      "name": "Modern viral feed",
+      "hl_h": 24
+    },
+    {
+      "name": "Hyper-scroll meme cycle",
+      "hl_h": 12
+    }
+  ]
+}

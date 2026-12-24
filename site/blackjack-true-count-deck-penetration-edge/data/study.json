@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 750,
+    "slug": "blackjack-true-count-deck-penetration-edge",
+    "title": "Blackjack Hi-Lo Counting: The +0.5% True-Count Line",
+    "question": "Exactly how high must a card counter’s running count climb before blackjack flips from house-losing to player-positive?",
+    "parent": "FinanceAtlas",
+    "section": "BC",
+    "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+    "places": [
+      "GLOBAL",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "decks_left": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1.5,
+    1.0
+  ]
+}

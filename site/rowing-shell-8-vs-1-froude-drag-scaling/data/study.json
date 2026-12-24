@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 628,
+    "slug": "rowing-shell-8-vs-1-froude-drag-scaling",
+    "title": "Rowing Shell Scaling: Why 8 Beats 1 by 26%",
+    "question": "If an 8-rower boat has 8× the engine power of a single scull, why does it only finish a 2,000 m race ~23–26% faster?",
+    "parent": "ScienceLedger",
+    "section": "AQ",
+    "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "crews": [
+    1,
+    2,
+    4,
+    8
+  ]
+}

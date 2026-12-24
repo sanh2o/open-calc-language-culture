@@ -1,0 +1,8 @@
+index,study_num,slug,param,value
+1,750,blackjack-true-count-deck-penetration-edge,decks_left,6
+2,750,blackjack-true-count-deck-penetration-edge,decks_left,5
+3,750,blackjack-true-count-deck-penetration-edge,decks_left,4
+4,750,blackjack-true-count-deck-penetration-edge,decks_left,3
+5,750,blackjack-true-count-deck-penetration-edge,decks_left,2
+6,750,blackjack-true-count-deck-penetration-edge,decks_left,1.5
+7,750,blackjack-true-count-deck-penetration-edge,decks_left,1

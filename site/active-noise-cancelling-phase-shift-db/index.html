@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Noise-Cancelling Math: Why 10° Error Leaves −15 dB</title>
+<meta name="description" content="Why do ANC headphones wipe out low 100 Hz airplane rumble yet let sharp 3,000 Hz voices cut straight through?">
+<meta property="og:title" content="Noise-Cancelling Math: Why 10° Error Leaves −15 dB">
+<meta property="og:description" content="Why do ANC headphones wipe out low 100 Hz airplane rumble yet let sharp 3,000 Hz voices cut straight through?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #709 · Musical Instruments, Rhythm, Harmonics &amp; Weird Audio Math · StudioVisual · GLOBAL</div>
+  <h1>Why do ANC headphones wipe out low 100 Hz airplane rumble yet let sharp 3,000 Hz voices cut straight through?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Net noise change (dB) vs phase error Δφ (0° → 180°): negative = quieter</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Zero cancellation occurs at exact Δφ = 60° (|1 − e^(i·π/3)| = 1.0 → 0 dB).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Phase error Δφ, attenuation (dB) &amp; allowed DSP latency at 100 Hz vs 3 kHz</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>At 100 Hz, one full wave lasts 10,000 µs — so a 100 µs DSP chip is only 3.6° late (−24 dB!). At 3,000 Hz, that exact same 100 µs delay is 108° late — BOOSTING the noise by +4.2 dB!</p><p>That&#x27;s why premium headphones rely on foam ear-cup seal (passive blocking) above ~1 kHz and digital ANC only below ~800 Hz.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Ear-tip fit beats ANC chip specs for voices and crying babies — passive seal stops &gt; 1 kHz where DSP phase fails.</li><li>Every doubling of phase error sacrifices ~6 dB of active noise cancellation.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ancDb } from './js/model.js';
+renderChrome({"brandMain": "R = 2·sin(Δφ/2)", "brandSub": "ANC Phase Cliff", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.phases.map(p => ({ p, db: ancDb(p), l100: p / (360 * 100) * 1e6, l3k: p / (360 * 3000) * 1e6 }));
+document.getElementById('thesis').innerHTML = `At <strong>10° phase error</strong>, ANC caps at <strong>${fmt.n(rows[3].db, 1)} dB</strong> — hit <strong>60°</strong> and silencing drops to <strong>0.0 dB</strong>! Past 60° (just <strong>${fmt.n(rows[6].l3k, 0)} µs</strong> at 3 kHz!), anti-noise <strong>amplifies</strong> the room!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].db, 1)} dB</b><span>1° error</span></div><div class="kpi good"><b>${fmt.n(rows[3].db, 1)} dB</b><span>10° error</span></div><div class="kpi warn"><b>0.0 dB</b><span>60° breakeven</span></div><div class="kpi bad"><b>+6.0 dB</b><span>180° double!</span></div>`;
+const W = 680, H = 205, sx = scale(0, 185, 56, W - 26), sy = scale(-40, 10, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(0), x2: W - 26, y2: sy(0), stroke: COL.terra, 'stroke-dasharray': '5 3', 'stroke-width': 1.8 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.p)},${sy(Math.max(-38, r.db))}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.p), cy: sy(Math.max(-38, r.db)), r: 5, fill: r.db >= 0 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Phase Δφ</th><th class="n">Net dB</th><th class="n">µs @ 100 Hz</th><th class="n">µs @ 3 kHz</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.p}°</td><td class="n">${r.db >= 0 ? '+' : ''}${fmt.n(r.db, 1)} dB</td><td class="n">${fmt.n(r.l100, 0)}</td><td class="n">${fmt.n(r.l3k, 0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "num": 703,
+    "slug": "clarinet-closed-pipe-odd-harmonics-only",
+    "title": "Why Clarinets Skip Octaves: Closed-Pipe Harmonics",
+    "question": "Flutes jump a neat octave when you press the register key — why does a clarinet leap a wild twelfth (19 semitones) instead?",
+    "parent": "RetroEngineering",
+    "section": "AY",
+    "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "modes": [
+    1,
+    2,
+    3,
+    4
+  ]
+}

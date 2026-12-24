@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Every Outrage Dies in 48 Hours</title>
+<meta name="description" content="Why does a massive viral scandal vanish from everyone’s brain inside 48 hours — leaving zero policy behind?">
+<meta property="og:title" content="Why Every Outrage Dies in 48 Hours">
+<meta property="og:description" content="Why does a massive viral scandal vanish from everyone’s brain inside 48 hours — leaving zero policy behind?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #480 · Absurd sports, games, music &amp; pop-culture physics · TeraPatrika · GLOBAL · US · IN · GB</div>
+  <h1>Why does a massive viral scandal vanish from everyone’s brain inside 48 hours — leaving zero policy behind?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Share of peak viral attention remaining over 7 days</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative half-lives showing how halving news lifespan starves slow institutional scrutiny!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Remaining public attention (%) across cycle half-lives</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Lorenz-Spreen et al. (2019) tracked hashtags, Google queries, books, and movie box office and spotted the exact same acceleration everywhere: our collective attention span is spinning faster and expiring sooner.</p><p>Complex policy fixes take months to read, debate, and pass. Outrage feeds with a 24-hour half-life ensure the crowd leaves the theatre before Act II even starts.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Never confuse viral peak height with lasting importance — ask &#x27;will anyone still track this in 90 days?&#x27;</li><li>Build slow reading habits (books, evergreen explainers, monthly reviews) as a deliberate antidote to the 24-hour scroll!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { attentionLeftPct, hoursToForget95 } from './js/model.js';
+renderChrome({"brandMain": "A(t) = 0.5^(t/t½)", "brandSub": "Attention Half-Life", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.regimes.map(r => ({ ...r, d2: attentionLeftPct(48, r.hl_h), d5: attentionLeftPct(120, r.hl_h), f95: hoursToForget95(r.hl_h) / 24 }));
+document.getElementById('thesis').innerHTML = `At a <strong>24-hour viral half-life</strong>, <strong>${fmt.n(100 - rows[2].d5, 0)}%</strong> of public attention vanishes inside <strong>5 days</strong> (95% forgotten in <strong>${fmt.n(rows[2].f95, 1)} days</strong>)! Drop to a 12-hour meme cycle and outrage dies inside a single weekend.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].f95, 0)} d</b><span>95% gone (print era)</span></div><div class="kpi"><b>${fmt.n(rows[1].f95, 1)} d</b><span>95% gone (2013 web)</span></div><div class="kpi warn"><b>${fmt.n(rows[2].f95, 1)} d</b><span>95% gone (viral 24 h)</span></div><div class="kpi bad"><b>${fmt.n(rows[3].f95, 1)} d</b><span>95% gone (12 h meme)</span></div>`;
+const W = 680, H = 215, sx = scale(0, 7, 56, W - 26), sy = scale(0, 105, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const cols = [COL.sage, COL.teal, COL.ochre, COL.terra];
+rows.forEach((r, i) => { const pts = []; for (let d = 0; d <= 7; d += 0.25) pts.push(`${d === 0 ? 'M' : 'L'}${sx(d)},${sy(attentionLeftPct(d * 24, r.hl_h))}`); svg('path', { d: pts.join(' '), fill: 'none', stroke: cols[i], 'stroke-width': 2.4 }, g); });
+[0, 1, 2, 3, 4, 5, 6, 7].forEach(d => text(g, sx(d), 200, `Day ${d}`, { 'text-anchor': 'middle', 'font-size': 10 }));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Media Era</th><th class="n">t½ (hours)</th><th class="n">Left Day 2</th><th class="n">Left Day 5</th><th class="n">95% Gone</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.hl_h} h</td><td class="n">${fmt.n(r.d2, 1)}%</td><td class="n">${fmt.n(r.d5, 1)}%</td><td class="n">${fmt.n(r.f95, 1)} d</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

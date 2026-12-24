@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Elo Rating Math: What +400 Points Actually Means</title>
+<meta name="description" content="In chess, tennis, or esports, how unbeatable is a player rated +200 or +400 Elo points above you?">
+<meta property="og:title" content="Elo Rating Math: What +400 Points Actually Means">
+<meta property="og:description" content="In chess, tennis, or esports, how unbeatable is a player rated +200 or +400 Elo points above you?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #742 · Cards, Dice, Chess, Brackets &amp; Tabletop Probability · KnowledgeAtlas · GLOBAL</div>
+  <h1>In chess, tennis, or esports, how unbeatable is a player rated +200 or +400 Elo points above you?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Expected score (%) vs Elo rating gap Δ = R_A − R_B (0 → +800)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard FIDE / Arpad Elo logistic base-10 scale with 400-point decade divisor.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Elo gap Δ, expected win share, odds ratio &amp; upset reward (K = 32)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Notice Elo is purely relative: a 1200 beating a 1600 earns +29.1 points (K=32), while a 2400 beating a 2800 earns the EXACT same +29.1!</p><p>Why does Magnus Carlsen (~2830) struggle to stay +50 above the #2 GM (~2780)? Because beating them earns only +14 pts while a single draw costs −2 pts!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Quick mental Elo rule: +100 pts ≈ 64%, +200 pts ≈ 76%, +400 pts ≈ 91% (10:1 odds!).</li><li>Pick smaller K-factors (10–16) for established pros and larger K (32–40) for fast-learning newcomers.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { eloWinProb, eloDelta } from './js/model.js';
+renderChrome({"brandMain": "E = 1 / (1+10^(−Δ/400))", "brandSub": "Elo Curve", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.gaps.map(g => ({ g, p: eloWinProb(g), odds: eloWinProb(g) / (1 - eloWinProb(g)), up: eloDelta(-g, 1, 32) }));
+document.getElementById('thesis').innerHTML = `At <strong>+200 Elo</strong>, the favorite scores <strong>${fmt.pct(rows[3].p, 1)}</strong> (${fmt.n(rows[3].odds, 1)}:1) — double to <strong>+400 Elo</strong> and odds jump to exact <strong>10.0:1 (${fmt.pct(rows[5].p, 1)})</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>50.0%</b><span>Δ = 0 (1:1)</span></div><div class="kpi good"><b>${fmt.pct(rows[3].p, 1)}</b><span>Δ = +200</span></div><div class="kpi warn"><b>${fmt.pct(rows[5].p, 1)}</b><span>Δ = +400 (10:1)</span></div><div class="kpi bad"><b>${fmt.pct(rows[7].p, 1)}</b><span>Δ = +800 (100:1)</span></div>`;
+const W = 680, H = 205, sx = scale(-20, 820, 56, W - 26), sy = scale(0.45, 1.04, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.g)},${sy(r.p)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.g), cy: sy(r.p), r: 5, fill: COL.terra }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Elo Gap Δ</th><th class="n">Expected %</th><th class="n">Odds</th><th class="n">Upset Gain (K=32)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">+${r.g}</td><td class="n">${fmt.pct(r.p, 1)}</td><td class="n">${fmt.n(r.odds, 1)}:1</td><td class="n">+${fmt.n(r.up, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

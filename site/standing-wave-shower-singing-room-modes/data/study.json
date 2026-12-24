@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "num": 604,
+    "slug": "standing-wave-shower-singing-room-modes",
+    "title": "Why You Sound Better Singing in the Shower",
+    "question": "Why does your voice magically sound booming and rich inside a tiled 1.2 m shower stall?",
+    "parent": "TeraSurSync",
+    "section": "AO",
+    "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "modes": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "lengths": [
+    1.0,
+    1.2,
+    1.5,
+    2.0,
+    3.0,
+    4.0
+  ]
+}

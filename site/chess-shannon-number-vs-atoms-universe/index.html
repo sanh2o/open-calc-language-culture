@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Chess vs. Atoms in the Universe</title>
+<meta name="description" content="If you turned every single atom in the observable universe into a supercomputer, could it still brute-force every chess game?">
+<meta property="og:title" content="Chess vs. Atoms in the Universe">
+<meta property="og:description" content="If you turned every single atom in the observable universe into a supercomputer, could it still brute-force every chess game?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #473 · Absurd sports, games, music &amp; pop-culture physics · KnowledgeAtlas · GLOBAL · IN · US · NO</div>
+  <h1>If you turned every single atom in the observable universe into a supercomputer, could it still brute-force every chess game?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Log₁₀ game-tree complexity vs. atoms in the observable universe (80)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Adding just +10 plies (5 moves each) multiplies brute-force search by 35¹⁰ ≈ 2.8 quadrillion!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Game-tree complexity ladder (log₁₀ scale)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time a player hears &#x27;AI solved Chess&#x27;, remember: nobody <em>brute-forced</em> Chess. AlphaZero and Stockfish beat it by pruning 99.99999999999% of absurd moves using intuition and search.</p><p>Compare Go (19×19, ~250 legal moves per turn!) against the universe: there isn&#x27;t enough matter or time between the Big Bang and heat death to list every board.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Use `d · log10(b)` as an instant mental check for combinatorial explosion in scheduling, routing, and passwords.</li><li>When `b^d` crosses ~10¹⁵, switch from brute force to dynamic programming, branch-and-bound, or heuristics!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { log10Tree, log10OverAtoms } from './js/model.js';
+renderChrome({"brandMain": "10¹²⁰ vs. 10⁸⁰", "brandSub": "Shannon Complexity Ladder", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.games.map(x => ({ ...x, l10: log10Tree(x.b, x.d), oa: log10OverAtoms(x.b, x.d) }));
+document.getElementById('thesis').innerHTML = `Claude Shannon estimated <strong>~10<sup>${fmt.n(rows[3].l10, 0)}</sup></strong> possible chess games — <strong>10<sup>${fmt.n(rows[3].oa, 0)}</sup>× more</strong> than the <strong>~10<sup>80</sup> atoms</strong> in the observable universe! Go leaps to <strong>~10<sup>${fmt.n(rows[5].l10, 0)}</sup></strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>10^${fmt.n(rows[2].l10, 0)}</b><span>Checkers (solved!)</span></div><div class="kpi"><b>10^80</b><span>Universe atoms</span></div><div class="kpi warn"><b>10^${fmt.n(rows[3].l10, 0)}</b><span>Chess (Shannon)</span></div><div class="kpi bad"><b>10^${fmt.n(rows[5].l10, 0)}</b><span>Go (19×19)</span></div>`;
+const W = 680, H = 215, sx = scale(0, 390, 175, W - 75);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: sx(80), x2: sx(80), y1: 12, y2: 185, stroke: COL.terra, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, g);
+text(g, sx(80), 198, 'Atoms in universe (10⁸⁰)', { 'text-anchor': 'middle', fill: COL.terra, 'font-size': 10 });
+rows.forEach((r, i) => { const y = 12 + i * 29; text(g, 167, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10 }); const b = svg('rect', { x: 175, y: y + 2, width: Math.max(3, sx(r.l10) - 175), height: 20, rx: 3, fill: r.l10 > 80 ? COL.terra : COL.sage }, g); text(g, sx(r.l10) + 6, y + 15, `10^${fmt.n(r.l10, 0)}`, { class: 'lbl' }); hover(b, `<b>${r.name}</b><br>b=${r.b}, d=${r.d} plies → 10^${fmt.n(r.l10, 1)}`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Game</th><th class="n">Avg Branching</th><th class="n">Plies</th><th class="n">log₁₀(Tree)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.b}</td><td class="n">${r.d}</td><td class="n">${fmt.n(r.l10, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

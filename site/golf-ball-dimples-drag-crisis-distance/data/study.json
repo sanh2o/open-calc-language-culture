@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 623,
+    "slug": "golf-ball-dimples-drag-crisis-distance",
+    "title": "Why Golf Balls Need Dimples: Drag Crisis",
+    "question": "Intuition says smooth is sleeker — so why does a roughened dimpled golf ball fly almost TWICE as far as a mirror-smooth sphere?",
+    "parent": "ScienceLedger",
+    "section": "AQ",
+    "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cds": [
+    0.18,
+    0.25,
+    0.35,
+    0.45,
+    0.5
+  ]
+}

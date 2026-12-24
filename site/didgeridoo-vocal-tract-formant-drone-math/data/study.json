@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 705,
+    "slug": "didgeridoo-vocal-tract-formant-drone-math",
+    "title": "Didgeridoo Drone Math: Bore Length & Circular Breath",
+    "question": "How long must a hollow eucalyptus trunk be to thunder a low 65 Hz C2 drone — and how big is the cheek puff keeping it alive?",
+    "parent": "RetroEngineering",
+    "section": "AY",
+    "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+    "places": [
+      "GLOBAL",
+      "AU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "lengths_m": [
+    1.0,
+    1.18,
+    1.32,
+    1.48,
+    1.65,
+    1.85
+  ]
+}

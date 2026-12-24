@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 749,
+    "slug": "catan-2d6-settlement-pip-production-odds",
+    "title": "Catan 2d6 Pip Math: Why 6-8-5 Crushes 3-11-12",
+    "question": "Pick one settlement corner on a Catan board — how violently does choosing 6-8-5 instead of 3-11-12 tilt your entire game?",
+    "parent": "KnowledgeAtlas",
+    "section": "BC",
+    "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tokens": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12
+  ]
+}

@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Playoff Series Math: Why Best-of-7 Kills Upsets</title>
+<meta name="description" content="Dial single-game win probability p (%) and series format">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #745 · Cards, Dice, Chess, Brackets &amp; Tabletop Probability</div>
+  <h1>Dial single-game win probability p (%) and series format</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Single-game p (%) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="50" max="80" step="1" value="60"></div>
+<div class="ctl"><label>Best of N games <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1" max="21" step="2" value="7"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Favorite series win % across BO1 → BO21</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { seriesWinProb } from './js/model.js';
+renderChrome({"brandMain": "Σ C(n,k)p⁴q^k", "brandSub": "Best-of-7 Odds", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rp = document.getElementById('r-p'), rn = document.getElementById('r-n');
+function render() {
+  const p = +rp.value / 100, n = +rn.value, sw = seriesWinProb(p, n);
+  document.getElementById('l-p').textContent = `${rp.value}%`;
+  document.getElementById('l-n').textContent = `BO${n}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.pct(sw, 1)}</b><span>Favorite wins</span></div><div class="kpi bad"><b>${fmt.pct(1 - sw, 1)}</b><span>Upset chance</span></div><div class="kpi warn"><b>+${fmt.n((sw - p) * 100, 1)} pt</b><span>Format boost</span></div><div class="kpi"><b>${Math.ceil(n / 2)}</b><span>Wins needed</span></div>`;
+  document.getElementById('cc-note').textContent = `Same team skill — longer series systematically crushes Cinderella variance!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(1, 21, 48, W - 24), sy = scale(0.45, 1.03, 148, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let i = 1; i <= 21; i += 2) pts.push(`${i === 1 ? 'M' : 'L'}${sx(i)},${sy(seriesWinProb(p, i))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(n), cy: sy(sw), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rp, rn].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

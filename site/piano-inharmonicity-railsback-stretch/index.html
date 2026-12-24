@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Pianos Are Tuned ‘Wrong’ on Purpose</title>
+<meta name="description" content="Why does tuning every key on a grand piano to an exact digital tuner make it sound painfully out of tune?">
+<meta property="og:title" content="Why Pianos Are Tuned ‘Wrong’ on Purpose">
+<meta property="og:description" content="Why does tuning every key on a grand piano to an exact digital tuner make it sound painfully out of tune?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #474 · Absurd sports, games, music &amp; pop-culture physics · TeraSurSync · GLOBAL · EU · JP · US</div>
+  <h1>Why does tuning every key on a grand piano to an exact digital tuner make it sound painfully out of tune?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Overtone sharpness (cents) for harmonic n = 1 → 8</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Real piano strings are slightly stiff rods, pushing high partials progressively sharp.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Sharpness (cents) across piano register (B parameter)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Plug a digital chromatic tuner into a concert grand and you&#x27;ll swear the technician messed up — the lowest A sits ~25–30 cents FLAT, the highest C sits ~30–35 cents SHARP!</p><p>That S-shaped stretch (<strong>Railsback curve</strong>) isn&#x27;t sloppiness — it&#x27;s acoustic mercy: matching fundamental notes to the slightly sharp overtones of the stiff steel strings below them.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Never tune a piano with a naive equal-temperament phone app unless it specifically supports stretch curves.</li><li>Longer concert grands (2.7 m) have lower B stiffness than short uprights (1.1 m) — which is why grands sound cleaner in octaves!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { overtoneCentsSharp } from './js/model.js';
+renderChrome({"brandMain": "f_n = n f₁√(1+Bn²)", "brandSub": "Railsback Stretch Tuning", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.registers.map(r => ({ ...r, c2: overtoneCentsSharp(2, r.b), c4: overtoneCentsSharp(4, r.b), c6: overtoneCentsSharp(6, r.b) }));
+document.getElementById('thesis').innerHTML = `Real steel strings bend slightly sharp on every overtone: in an upright’s upper treble (<strong>B = 0.004</strong>), harmonic <strong>n=4</strong> rings <strong>+${fmt.n(rows[3].c4, 0)} cents sharp</strong> — over half a semitone! Tuners deliberately stretch octaves to match.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>+${fmt.n(rows[0].c2, 1)}¢</b><span>Grand n=2 sharpness</span></div><div class="kpi"><b>+${fmt.n(rows[1].c6, 0)}¢</b><span>Upright n=6 sharpness</span></div><div class="kpi warn"><b>+${fmt.n(rows[2].c6, 0)}¢</b><span>Bass n=6 sharpness</span></div><div class="kpi bad"><b>+${fmt.n(rows[3].c4, 0)}¢</b><span>Treble n=4 sharpness</span></div>`;
+const W = 680, H = 215, sx = scale(1, 8, 56, W - 26), sy = scale(0, 120, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const cols = [COL.sage, COL.teal, COL.ochre, COL.terra];
+rows.forEach((r, i) => { const pts = [1, 2, 3, 4, 5, 6, 7, 8].map(n => `${n === 1 ? 'M' : 'L'}${sx(n)},${sy(Math.min(120, overtoneCentsSharp(n, r.b)))}`); svg('path', { d: pts.join(' '), fill: 'none', stroke: cols[i], 'stroke-width': 2.3 }, g); });
+[1, 2, 4, 6, 8].forEach(n => text(g, sx(n), 200, `n=${n}`, { 'text-anchor': 'middle', 'font-size': 10 }));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Register</th><th class="n">n=2 (¢)</th><th class="n">n=4 (¢)</th><th class="n">n=6 (¢)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">+${fmt.n(r.c2, 1)}</td><td class="n">+${fmt.n(r.c4, 1)}</td><td class="n">+${fmt.n(r.c6, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

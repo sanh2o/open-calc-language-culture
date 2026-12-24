@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Infinite Bounces in Finite Time (Zeno Ball)</title>
+<meta name="description" content="If a rubber ball keeps bouncing to 64% of its previous height forever, how long until ALL infinitely many bounces finish?">
+<meta property="og:title" content="Infinite Bounces in Finite Time (Zeno Ball)">
+<meta property="og:description" content="If a rubber ball keeps bouncing to 64% of its previous height forever, how long until ALL infinitely many bounces finish?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #627 · Outrageous sports, ballistics, bounce &amp; spin physics · KnowledgeAtlas · GLOBAL</div>
+  <h1>If a rubber ball keeps bouncing to 64% of its previous height forever, how long until ALL infinitely many bounces finish?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total time to rest (s) from 2 m drop vs restitution e</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard g = 9.81 m/s²; coefficient of restitution e = v_after / v_before.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Restitution e across classic sports balls (2 m drop)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every bounce shrinks height by e² and duration by e — forming a textbook convergent geometric series that beats Zeno&#x27;s paradox in real life!</p><p>Real superballs stop slightly sooner once bounce height shrinks down to atomic/acoustic rattle scales.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Measure any ball&#x27;s COR quickly with a ruler: e = √(h_rebound / h_drop).</li><li>Basketball (e ≈ 0.82), tennis ball (0.73), steel on steel (0.90), clay putty (0.05).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { bounceTotalSec, bounceTotalM } from './js/model.js';
+renderChrome({"brandMain": "T = t₀(1+e)/(1−e)", "brandSub": "Bounce Series", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.balls.map(b => ({ ...b, t: bounceTotalSec(2, b.e), d: bounceTotalM(2, b.e), h1: 2 * b.e * b.e }));
+document.getElementById('thesis').innerHTML = `Drop a <strong>Superball (e = 0.80)</strong> from <strong>2.0 m</strong>: its first bounce hits <strong>${fmt.n(rows[3].h1, 2)} m</strong>, and ALL infinitely many bounces conclude at exact <strong>${fmt.n(rows[3].t, 2)} s</strong> (${fmt.n(rows[3].d, 2)} m path)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].t, 2)} s</b><span>Putty (e=0.15)</span></div><div class="kpi warn"><b>${fmt.n(rows[2].t, 2)} s</b><span>Tennis (0.73)</span></div><div class="kpi warn"><b>${fmt.n(rows[3].t, 2)} s</b><span>Superball (0.80)</span></div><div class="kpi bad"><b>${fmt.n(rows[5].t, 1)} s</b><span>Steel (0.90)</span></div>`;
+const W = 680, H = 225, sx = scale(0, 14, 140, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 132, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 140, y, width: Math.max(4, sx(r.t) - 140), height: 22, rx: 3, fill: r.t > 8 ? COL.terra : r.t > 4 ? COL.ochre : COL.sage }, g);
+  text(g, sx(r.t) + 6, y + 15, `${fmt.n(r.t, 2)} s · ${fmt.n(r.d, 1)} m`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Ball</th><th class="n">COR (e)</th><th class="n">Rebound (e²)</th><th class="n">Total Time</th><th class="n">Path (m)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.e.toFixed(2)}</td><td class="n">${fmt.pct(r.e * r.e, 0)}</td><td class="n">${fmt.n(r.t, 2)} s</td><td class="n">${fmt.n(r.d, 2)} m</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 473,
+    "slug": "chess-shannon-number-vs-atoms-universe",
+    "title": "Chess vs. Atoms in the Universe",
+    "question": "If you turned every single atom in the observable universe into a supercomputer, could it still brute-force every chess game?",
+    "parent": "KnowledgeAtlas",
+    "section": "AB",
+    "section_name": "Absurd sports, games, music & pop-culture physics",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "NO"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "games": [
+    {
+      "name": "Tic-Tac-Toe",
+      "b": 4.2,
+      "d": 9
+    },
+    {
+      "name": "Connect Four",
+      "b": 4.0,
+      "d": 36
+    },
+    {
+      "name": "Checkers (8×8)",
+      "b": 2.8,
+      "d": 70
+    },
+    {
+      "name": "Chess (Shannon)",
+      "b": 31.6,
+      "d": 80
+    },
+    {
+      "name": "Shogi (9×9)",
+      "b": 92.0,
+      "d": 115
+    },
+    {
+      "name": "Go (19×19)",
+      "b": 250.0,
+      "d": 150
+    }
+  ]
+}

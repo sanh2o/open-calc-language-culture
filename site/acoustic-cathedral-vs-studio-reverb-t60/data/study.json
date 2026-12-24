@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 479,
+    "slug": "acoustic-cathedral-vs-studio-reverb-t60",
+    "title": "Why Cathedrals Stretch One Note 8 Seconds",
+    "question": "Why does Gregorian chant sound heavenly in a stone cathedral while rock drums turn into muddy soup?",
+    "parent": "RetroEngineering",
+    "section": "AB",
+    "section_name": "Absurd sports, games, music & pop-culture physics",
+    "places": [
+      "EU",
+      "JP",
+      "IN",
+      "US",
+      "AU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rooms": [
+    {
+      "name": "Podcast booth (foam)",
+      "v": 15,
+      "s": 36,
+      "alpha": 0.45
+    },
+    {
+      "name": "Quiet classroom (carpet)",
+      "v": 250,
+      "s": 240,
+      "alpha": 0.28
+    },
+    {
+      "name": "Symphony concert hall",
+      "v": 18000,
+      "s": 4600,
+      "alpha": 0.31
+    },
+    {
+      "name": "Stone temple mandapa",
+      "v": 1800,
+      "s": 900,
+      "alpha": 0.06
+    },
+    {
+      "name": "Grand stone cathedral",
+      "v": 120000,
+      "s": 26000,
+      "alpha": 0.08
+    }
+  ]
+}

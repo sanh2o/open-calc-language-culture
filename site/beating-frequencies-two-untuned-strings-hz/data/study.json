@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 706,
+    "slug": "beating-frequencies-two-untuned-strings-hz",
+    "title": "Acoustic Beats: How Ears Spot 0.1% Pitch Errors",
+    "question": "How can a piano tuner with zero electronics hear a tiny 0.2% frequency error between two strings playing together?",
+    "parent": "StudioVisual",
+    "section": "AY",
+    "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cents_list": [
+    1,
+    2,
+    4,
+    8,
+    15,
+    25,
+    50
+  ]
+}

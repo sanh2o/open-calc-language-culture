@@ -1,0 +1,7 @@
+index,study_num,slug,param,value
+1,605,nyquist-44khz-cd-audio-aliasing-wall,rates_khz,8
+2,605,nyquist-44khz-cd-audio-aliasing-wall,rates_khz,16
+3,605,nyquist-44khz-cd-audio-aliasing-wall,rates_khz,22.05
+4,605,nyquist-44khz-cd-audio-aliasing-wall,rates_khz,44.1
+5,605,nyquist-44khz-cd-audio-aliasing-wall,rates_khz,48
+6,605,nyquist-44khz-cd-audio-aliasing-wall,rates_khz,96

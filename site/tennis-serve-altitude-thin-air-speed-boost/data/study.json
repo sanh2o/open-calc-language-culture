@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 626,
+    "slug": "tennis-serve-altitude-thin-air-speed-boost",
+    "title": "High-Altitude Tennis: Thin Air Speed Boost",
+    "question": "Why do tennis balls scream off the racket and sail past baselines in Mexico City (2,240 m) and Madrid (650 m)?",
+    "parent": "ScienceLedger",
+    "section": "AQ",
+    "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cities": [
+    {
+      "name": "Melbourne / London (Sea)",
+      "alt": 20
+    },
+    {
+      "name": "Madrid (650 m)",
+      "alt": 650
+    },
+    {
+      "name": "Denver (1,609 m)",
+      "alt": 1609
+    },
+    {
+      "name": "Mexico City (2,240 m)",
+      "alt": 2240
+    },
+    {
+      "name": "Bogotá (2,640 m)",
+      "alt": 2640
+    },
+    {
+      "name": "La Paz (3,640 m)",
+      "alt": 3640
+    }
+  ]
+}

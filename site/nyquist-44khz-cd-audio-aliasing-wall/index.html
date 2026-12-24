@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Nyquist 44.1 kHz Audio &amp; Aliasing Fold-Back</title>
+<meta name="description" content="Why did Sony &amp; Philips pick 44,100 samples per second for CDs — and what weird phantom note appears if you sneak past 22,050 Hz?">
+<meta property="og:title" content="Nyquist 44.1 kHz Audio &amp; Aliasing Fold-Back">
+<meta property="og:description" content="Why did Sony &amp; Philips pick 44,100 samples per second for CDs — and what weird phantom note appears if you sneak past 22,050 Hz?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #605 · Wacky music, acoustics, tuning &amp; psychoacoustics math · TeraSurSync · GLOBAL</div>
+  <h1>Why did Sony &amp; Philips pick 44,100 samples per second for CDs — and what weird phantom note appears if you sneak past 22,050 Hz?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Folded alias pitch (kHz) when sampling above 22.05 kHz at 44.1 kHz</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact triangle-wave folding around integer multiples of f_s/2.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Standard digital audio sample rates &amp; Nyquist ceilings</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>You&#x27;ve SEEN aliasing in movies: car wheels spinning backward on camera because the wheel spins faster than half the 24 fps frame rate!</p><p>Audio does the exact same optical trick in reverse pitch — ultrasonic junk above 22.05 kHz bounces off the Nyquist mirror right back into audible hiss.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Why 44.1 kHz instead of 40 kHz? Leaving a 2.05 kHz transition guard band made 1980s analog anti-alias filters buildable.</li><li>For recording/mixing, 48 kHz or 96 kHz gives gentle filter slopes; for listening, 44.1 kHz already covers human hearing cleanly.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { nyquistKhz, aliasKhz } from './js/model.js';
+renderChrome({"brandMain": "f_nyq = f_s / 2", "brandSub": "CD Nyquist Wall", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.rates_khz.map(r => ({ fs: r, nyq: nyquistKhz(r), a30: aliasKhz(30, r) }));
+document.getElementById('thesis').innerHTML = `At CD rate <strong>44.1 kHz</strong>, the ceiling is <strong>22.05 kHz</strong> — slip an unfiltered <strong>30 kHz ultrasonic whistle</strong> in and it bounces straight back down to a phantom <strong>${fmt.n(aliasKhz(30, 44.1), 1)} kHz tone</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>4.0 kHz</b><span>8 kHz phone</span></div><div class="kpi good"><b>22.05 kHz</b><span>44.1 kHz CD</span></div><div class="kpi good"><b>24.0 kHz</b><span>48 kHz video</span></div><div class="kpi warn"><b>14.1 kHz</b><span>30 kHz alias @ CD</span></div>`;
+const W = 680, H = 205, sx = scale(0, 60, 56, W - 26), sy = scale(0, 24, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const pts = []; for (let f = 0; f <= 60; f += 1) pts.push(`${f === 0 ? 'M' : 'L'}${sx(f)},${sy(aliasKhz(f, 44.1))}`);
+svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+svg('line', { x1: sx(22.05), y1: 22, x2: sx(22.05), y2: 175, stroke: COL.teal, 'stroke-dasharray': '5 3', 'stroke-width': 1.8 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Sample Rate</th><th class="n">Nyquist Ceiling</th><th class="n">30 kHz Aliases To</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.fs} kHz</td><td class="n">${fmt.n(r.nyq, 2)} kHz</td><td class="n">${fmt.n(r.a30, 2)} kHz</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

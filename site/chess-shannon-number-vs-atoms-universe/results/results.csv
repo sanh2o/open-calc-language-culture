@@ -1,0 +1,7 @@
+game,branching,plies,log10_tree
+"Tic-Tac-Toe",4.2,9,5.61
+"Connect Four",4,36,21.67
+"Checkers (8×8)",2.8,70,31.30
+"Chess (Shannon)",31.6,80,119.97
+"Shogi (9×9)",92,115,225.84
+"Go (19×19)",250,150,359.69

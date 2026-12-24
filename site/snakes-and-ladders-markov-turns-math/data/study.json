@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 478,
+    "slug": "snakes-and-ladders-markov-turns-math",
+    "title": "Snakes & Ladders Exact Markov Solution",
+    "question": "If you play classic 100-square Snakes & Ladders with a fair die, EXACTLY how many rolls does it take to finish?",
+    "parent": "KnowledgeAtlas",
+    "section": "AB",
+    "section_name": "Absurd sports, games, music & pop-culture physics",
+    "places": [
+      "IN",
+      "GB",
+      "US",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ladders": {
+    "1": 38,
+    "4": 14,
+    "9": 31,
+    "21": 42,
+    "28": 84,
+    "36": 44,
+    "51": 67,
+    "71": 91,
+    "80": 100
+  },
+  "snakes": {
+    "16": 6,
+    "47": 26,
+    "49": 11,
+    "56": 53,
+    "62": 19,
+    "64": 60,
+    "87": 24,
+    "93": 73,
+    "95": 75,
+    "98": 78
+  },
+  "variants": [
+    {
+      "name": "Ladders only (no snakes)",
+      "snakes": false,
+      "ladders": true
+    },
+    {
+      "name": "Plain board (no jumps)",
+      "snakes": false,
+      "ladders": false
+    },
+    {
+      "name": "Classic Snakes & Ladders",
+      "snakes": true,
+      "ladders": true
+    },
+    {
+      "name": "Snakes only (no ladders)",
+      "snakes": true,
+      "ladders": false
+    }
+  ]
+}

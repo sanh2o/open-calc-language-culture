@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Why Bells Clash: Inharmonic Overtone Ratios</title>
+<meta name="description" content="Tune the prime pitch (Hz) and stretch the tierce ratio">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #701 · Musical Instruments, Rhythm, Harmonics &amp; Weird Audio Math</div>
+  <h1>Tune the prime pitch (Hz) and stretch the tierce ratio</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Prime pitch (Hz) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="180" max="880" step="10" value="440"></div>
+<div class="ctl"><label>Tierce ratio <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="1.15" max="1.30" step="0.01" value="1.20"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Bell partial spectrum vs integer harmonic ticks</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { partialHz, centsDiff, nearestHarmonicCents } from './js/model.js';
+renderChrome({"brandMain": "1:2:2.4:3:4", "brandSub": "Bell Partials", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rf = document.getElementById('r-f'), rt = document.getElementById('r-t');
+function render() {
+  const f = +rf.value, t = +rt.value, err = centsDiff(t, Math.pow(2, 3 / 12));
+  document.getElementById('l-f').textContent = `${f} Hz`;
+  document.getElementById('l-t').textContent = `${t.toFixed(2)}×`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${fmt.n(partialHz(f, t), 0)} Hz</b><span>Tierce pitch</span></div><div class="kpi"><b>+${fmt.n(centsDiff(t, 1), 0)} ¢</b><span>Above prime</span></div><div class="kpi ${Math.abs(err) < 20 ? 'good' : 'bad'}"><b>${err >= 0 ? '+' : ''}${fmt.n(err, 0)} ¢</b><span>vs ET min 3rd</span></div><div class="kpi"><b>${fmt.n(partialHz(f, 0.5), 0)} Hz</b><span>Hum pitch</span></div>`;
+  document.getElementById('cc-note').textContent = `A major-third bell (1.26×) sounds sunny and bright; a minor-third bell (1.20×) sounds solemn!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 165, sx = scale(0.3, 2.7, 36, W - 24);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [1.0, 2.0].forEach(m => svg('line', { x1: sx(m), y1: 20, x2: sx(m), y2: 140, stroke: COL.teal, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, g));
+  [0.5, 1.0, t, 1.5, 2.0, t * 2].forEach((r, i) => svg('rect', { x: sx(r) - 6, y: 38, width: 12, height: 102, rx: 3, fill: i === 2 || i === 5 ? COL.terra : COL.ochre }, g));
+}
+[rf, rt].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 475,
+    "slug": "vinyl-grooves-inner-track-distortion",
+    "title": "Why the Last Song on Vinyl Sounds Rough",
+    "question": "Why do record albums always hide soft ballads on the last track instead of roaring guitar solos?",
+    "parent": "TeraSurSync",
+    "section": "AB",
+    "section_name": "Absurd sports, games, music & pop-culture physics",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "JP"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "radii": [
+    146,
+    125,
+    105,
+    85,
+    60
+  ]
+}

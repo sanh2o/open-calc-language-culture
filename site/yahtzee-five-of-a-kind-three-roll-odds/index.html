@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Yahtzee Odds: How 3 Rolls Multiply Luck 60×</title>
+<meta name="description" content="Rolling five matching dice in ONE toss is a tiny 1-in-1,296 shot — so why do players nail Yahtzees all the time in just 3 rolls?">
+<meta property="og:title" content="Yahtzee Odds: How 3 Rolls Multiply Luck 60×">
+<meta property="og:description" content="Rolling five matching dice in ONE toss is a tiny 1-in-1,296 shot — so why do players nail Yahtzees all the time in just 3 rolls?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #744 · Cards, Dice, Chess, Brackets &amp; Tabletop Probability · KnowledgeAtlas · GLOBAL</div>
+  <h1>Rolling five matching dice in ONE toss is a tiny 1-in-1,296 shot — so why do players nail Yahtzees all the time in just 3 rolls?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Cumulative probability (%) of hitting five-of-a-kind by roll count (1 → 8)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact greedy transition probabilities over states {1, 2, 3, 4, 5} matching dice (5 fair 6-sided dice).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact state distribution after rolls 1, 2, 3, 4 &amp; 5</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time you lock 3 or 4 matching dice and re-roll the stragglers, you ratchet probability one-way upward — converting an absurd 0.08% miracle into an everyday 1-in-22 occurrence!</p><p>After 13 turns in a full Yahtzee game, even pure greedy chasing hits ≥1 Yahtzee nearly <strong>46% of the time</strong>!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Start with 1 pair? Greedy hold hits 5-of-a-kind way faster than tossing all 5 dice fresh.</li><li>Same Markov ratchet explains why &#x27;keep winners, reroll losers&#x27; algorithms converge exponentially faster.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { yahtzeeProb } from './js/model.js';
+renderChrome({"brandMain": "P(3 rolls) = 4.60%", "brandSub": "Yahtzee Markov", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.rolls.map(r => ({ r, p: yahtzeeProb(r), oneIn: 1 / yahtzeeProb(r) }));
+document.getElementById('thesis').innerHTML = `From <strong>Roll 1 (0.077%, 1 in 1,296)</strong>, greedy keeping explodes nearly <strong>60× by Roll 3 to ${fmt.pct(rows[2].p, 2)} (1 in ${fmt.n(rows[2].oneIn, 1)})</strong> — and hits <strong>${fmt.pct(rows[6].p, 1)}</strong> by 8 rolls!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>0.08%</b><span>Roll 1 (1/1296)</span></div><div class="kpi warn"><b>${fmt.pct(rows[1].p, 2)}</b><span>Roll 2</span></div><div class="kpi good"><b>${fmt.pct(rows[2].p, 2)}</b><span>Roll 3 (Yahtzee!)</span></div><div class="kpi good"><b>${fmt.pct(rows[6].p, 1)}</b><span>8 rolls</span></div>`;
+const W = 680, H = 205, sx = scale(0.5, 8.5, 56, W - 26), sy = scale(0, 0.40, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.r)},${sy(r.p)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.r), cy: sy(r.p), r: 5, fill: r.r === 3 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Rolls</th><th class="n">P(Yahtzee)</th><th class="n">1 in N</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.r}</td><td class="n">${fmt.pct(r.p, 3)}</td><td class="n">${fmt.n(r.oneIn, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

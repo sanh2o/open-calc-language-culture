@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Bells Clash: Inharmonic Overtone Ratios</title>
+<meta name="description" content="Why does a cathedral bell ring with that eerie, shimmering chord while a violin string sings pure octaves and fifths?">
+<meta property="og:title" content="Why Bells Clash: Inharmonic Overtone Ratios">
+<meta property="og:description" content="Why does a cathedral bell ring with that eerie, shimmering chord while a violin string sings pure octaves and fifths?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #701 · Musical Instruments, Rhythm, Harmonics &amp; Weird Audio Math · StudioVisual · GLOBAL</div>
+  <h1>Why does a cathedral bell ring with that eerie, shimmering chord while a violin string sings pure octaves and fifths?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Overtone frequency ratio vs harmonic integer grid (base 1.0 = Prime)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard carillon / cathedral five-tone tuning profile (Fletcher &amp; Rossing, Physics of Musical Instruments).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Bell partial frequencies vs nearest harmonic integer at 440 Hz prime</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>A 2D curved bell bends in both hoop and axial directions, so eigenmodes refuse to land on integers — bell-founders literally shave bronze off the inner rim on a lathe to drag the tierce onto a minor third (2^(3/12) = 1.189)!</p><p>That minor-third clash is why bells sound solemn, metallic, and instantly recognizable across miles of fog.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Mixing bell or gong samples into harmonic pop tracks? High-pass or notch the 1.2× tierce if it fights a major chord.</li><li>In FM synthesis, picking a non-integer carrier:modulator ratio like 1:1.414 creates instant realistic metallic bell timbre.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { partialHz, centsDiff, nearestHarmonicCents } from './js/model.js';
+renderChrome({"brandMain": "1:2:2.4:3:4", "brandSub": "Bell Partials", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.partials.map(p => ({ ...p, hz: partialHz(440, p.bell_r), err: nearestHarmonicCents(p.bell_r) }));
+document.getElementById('thesis').innerHTML = `At a <strong>440 Hz prime</strong>, a church bell rings its eerie <strong>tierce at ${fmt.n(rows[2].hz, 0)} Hz</strong> (just minor third, +<strong>${fmt.n(centsDiff(1.2, 1), 0)} ¢</strong>) while its <strong>deciem (2.4×)</strong> misses the nearest integer harmonic by <strong>+${fmt.n(rows[5].err, 0)} cents</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>220 Hz</b><span>Hum (0.5×)</span></div><div class="kpi warn"><b>${fmt.n(rows[2].hz, 0)} Hz</b><span>Tierce (1.2×)</span></div><div class="kpi good"><b>880 Hz</b><span>Nominal (2.0×)</span></div><div class="kpi bad"><b>+${fmt.n(rows[5].err, 0)} ¢</b><span>Deciem clash</span></div>`;
+const W = 680, H = 225, sx = scale(0, 2.7, 115, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+[1.0, 2.0].forEach(m => svg('line', { x1: sx(m), y1: 12, x2: sx(m), y2: 205, stroke: COL.teal, 'stroke-dasharray': '4 3', 'stroke-width': 1.4 }, g));
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 108, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 115, y, width: sx(r.bell_r) - 115, height: 22, rx: 3, fill: Math.abs(r.err) > 50 ? COL.terra : COL.sage }, g);
+  text(g, sx(r.bell_r) + 6, y + 15, `${r.bell_r.toFixed(1)}× (${fmt.n(r.hz, 0)} Hz)`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Partial</th><th class="n">Ratio</th><th class="n">Hz @ 440</th><th class="n">vs Integer</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.bell_r.toFixed(1)}×</td><td class="n">${fmt.n(r.hz, 1)}</td><td class="n">${r.err >= 0 ? '+' : ''}${fmt.n(r.err, 0)} ¢</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

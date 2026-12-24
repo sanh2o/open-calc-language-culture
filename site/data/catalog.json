@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "sanh2o/open-calc-language-culture",
   "theme": "Language, education & media",
-  "title": "Language, Education & Media Studies (20)",
-  "count": 20,
+  "title": "Language, Education & Media Studies (70)",
+  "count": 70,
   "studies": [
     {
       "num": 185,
@@ -499,6 +499,1261 @@
       "tone": "ochre",
       "status": "staged",
       "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 471,
+      "slug": "cricket-swing-magnus-seam-physics",
+      "chunk": 38,
+      "section": "AB",
+      "section_name": "Absurd sports, games, music & pop-culture physics",
+      "title": "Cricket Swing & Reverse-Swing Physics",
+      "question": "Why does a battered old cricket ball suddenly swing the OPPOSITE way past 140 km/h?",
+      "hook": "Over a 20.12 m pitch, an asymmetric laminar/turbulent boundary layer deflects a cricket ball",
+      "key_stat": "Over a 20.12 m pitch, an asymmetric laminar/turbulent boundary layer deflects a cricket ball ~0.4–0.9 m sideways — and past the drag crisis (~135–145 km/h), reverse swing flips the sideways force straight toward the shiny side!",
+      "blurb": "Rabindra Mehta (2005) cricket aerodynamics showing lateral swing drift over 20.12 m and the conventional → reverse-swing velocity flip.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "IN",
+        "AU",
+        "GB",
+        "ZA",
+        "NZ",
+        "PK"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 472,
+      "slug": "soccer-banana-kick-roberto-carlos-arc",
+      "chunk": 38,
+      "section": "AB",
+      "section_name": "Absurd sports, games, music & pop-culture physics",
+      "title": "Roberto Carlos Banana-Kick Spiral Physics",
+      "question": "How did Roberto Carlos bend a 35-metre free kick 4 metres wide around the wall — then snap it INSIDE the post?",
+      "hook": "With ~10 rev/s sidespin and 35 m/s speed, the Magnus force accelerates a 0.43 kg football sideways",
+      "key_stat": "With ~10 rev/s sidespin and 35 m/s speed, the Magnus force accelerates a 0.43 kg football sideways at ~1.5 g — producing an astonishing ~4 m banana hook over 35 metres as drag slows the ball late!",
+      "blurb": "Magnus + aerodynamic drag 2D trajectory simulator of spinning football free kicks (Dupeux et al. 2010 NJP).",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "BR",
+        "EU",
+        "GB",
+        "AR",
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 473,
+      "slug": "chess-shannon-number-vs-atoms-universe",
+      "chunk": 38,
+      "section": "AB",
+      "section_name": "Absurd sports, games, music & pop-culture physics",
+      "title": "Chess vs. Atoms in the Universe",
+      "question": "If you turned every single atom in the observable universe into a supercomputer, could it still brute-force every chess game?",
+      "hook": "Claude Shannon (1950) estimated ~10¹²⁰ chess game trees — 10⁴⁰ TIMES bigger than the ~10⁸⁰ atoms in",
+      "key_stat": "Claude Shannon (1950) estimated ~10¹²⁰ chess game trees — 10⁴⁰ TIMES bigger than the ~10⁸⁰ atoms in the observable universe! And Go rockets to ~10³⁶⁰ game trees!",
+      "blurb": "Log₁₀ game-tree complexity ladder b^d from Tic-Tac-Toe to Checkers, Observable Universe Atoms (10⁸⁰), Chess (10¹²⁰), and Go (10³⁶⁰).",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "NO"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 474,
+      "slug": "piano-inharmonicity-railsback-stretch",
+      "chunk": 38,
+      "section": "AB",
+      "section_name": "Absurd sports, games, music & pop-culture physics",
+      "title": "Why Pianos Are Tuned ‘Wrong’ on Purpose",
+      "question": "Why does tuning every key on a grand piano to an exact digital tuner make it sound painfully out of tune?",
+      "hook": "Stiff steel piano strings bend overtones SHARP: by harmonic n=4 on a high treble key, B=0.004",
+      "key_stat": "Stiff steel piano strings bend overtones SHARP: by harmonic n=4 on a high treble key, B=0.004 pushes it +55 cents sharp — forcing tuners to ‘stretch’ top octaves sharp and bass flat!",
+      "blurb": "Stiff-string inharmonicity formula f_n = n·f₁·√(1 + B·n²) explaining the famous Railsback stretch-tuning curve.",
+      "parent": "TeraSurSync",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "JP",
+        "US"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 475,
+      "slug": "vinyl-grooves-inner-track-distortion",
+      "chunk": 38,
+      "section": "AB",
+      "section_name": "Absurd sports, games, music & pop-culture physics",
+      "title": "Why the Last Song on Vinyl Sounds Rough",
+      "question": "Why do record albums always hide soft ballads on the last track instead of roaring guitar solos?",
+      "hook": "Spinning at constant 33⅓ RPM, the groove whips past the needle at 51 cm/s on Track 1 (146 mm",
+      "key_stat": "Spinning at constant 33⅓ RPM, the groove whips past the needle at 51 cm/s on Track 1 (146 mm radius) — but crawls at just 21 cm/s on the final track (60 mm), crushing 10 kHz waves into 21 µm pits!",
+      "blurb": "Constant angular velocity (CAV) vinyl linear speed drop (51 → 21 cm/s) and microscopic 10 kHz wavelength crowding.",
+      "parent": "TeraSurSync",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "JP"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 476,
+      "slug": "movie-explosion-walkaway-shockwave-math",
+      "chunk": 38,
+      "section": "AB",
+      "section_name": "Absurd sports, games, music & pop-culture physics",
+      "title": "Action-Movie Slow-Walk Blast Audit",
+      "question": "If an action hero calmly walks away 15 m from a huge fireball, do their sunglasses stay cool — or do their eardrums vanish?",
+      "hook": "Using Kinney–Graham TNT scaled distance, even 50 kg of TNT at 15 m hits with ~49 kPa overpressure —",
+      "key_stat": "Using Kinney–Graham TNT scaled distance, even 50 kg of TNT at 15 m hits with ~49 kPa overpressure — well past the ~35 kPa eardrum-rupture threshold (you need ~25+ m just to keep hearing!).",
+      "blurb": "Kinney & Graham (1985) TNT blast-overpressure equation ΔP(Z) tested against Hollywood's iconic 'cool guys don't look at explosions' trope.",
+      "parent": "IndianCinemaArchive",
+      "places": [
+        "US",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 477,
+      "slug": "olympic-swimming-pool-altitude-and-wave",
+      "chunk": 38,
+      "section": "AB",
+      "section_name": "Absurd sports, games, music & pop-culture physics",
+      "title": "Why Paris 2024’s ‘Shallow’ Pool Looked Slow",
+      "question": "Did Paris 2024’s 2.15 m temporary swimming pool really cost Olympians world-record tenths of a second?",
+      "hook": "When a swimmer pushes water at ~2.1 m/s, shallow floors (2.15 m vs. 3.0 m) bounce wake turbulence",
+      "key_stat": "When a swimmer pushes water at ~2.1 m/s, shallow floors (2.15 m vs. 3.0 m) bounce wake turbulence back upward — an illustrative 0.4–0.9% drag penalty equals +0.2 to +0.4 seconds in a 47-second 100 m freestyle!",
+      "blurb": "Shallow-water wave-drag Froude reflection model comparing 2.0 m, 2.15 m (Paris 2024), 2.5 m, and 3.0 m (Rio/Tokyo) Olympic pools.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "AU",
+        "CN",
+        "FR"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 478,
+      "slug": "snakes-and-ladders-markov-turns-math",
+      "chunk": 38,
+      "section": "AB",
+      "section_name": "Absurd sports, games, music & pop-culture physics",
+      "title": "Snakes & Ladders Exact Markov Solution",
+      "question": "If you play classic 100-square Snakes & Ladders with a fair die, EXACTLY how many rolls does it take to finish?",
+      "hook": "Solving the exact 101×101 absorbing Markov matrix gives ~39.2 expected turns (with a skewed long",
+      "key_stat": "Solving the exact 101×101 absorbing Markov matrix gives ~39.2 expected turns (with a skewed long tail — 1 in 20 games drags past 95+ rolls!). No snakes? Just ~21.8 turns!",
+      "blurb": "Exact dynamic-programming / iterative absorbing Markov expectation for Snakes & Ladders (Mokshapatam) across snake/ladder tweaks.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "IN",
+        "GB",
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 479,
+      "slug": "acoustic-cathedral-vs-studio-reverb-t60",
+      "chunk": 38,
+      "section": "AB",
+      "section_name": "Absurd sports, games, music & pop-culture physics",
+      "title": "Why Cathedrals Stretch One Note 8 Seconds",
+      "question": "Why does Gregorian chant sound heavenly in a stone cathedral while rock drums turn into muddy soup?",
+      "hook": "Sabine’s equation T₆₀ = 0.161·V/A reveals a 150,000 m³ stone cathedral echoes for ~8+ seconds",
+      "key_stat": "Sabine’s equation T₆₀ = 0.161·V/A reveals a 150,000 m³ stone cathedral echoes for ~8+ seconds (blurring fast notes!), while a padded podcast booth dies in ~0.2 s and a concert hall targets ~2.0 s!",
+      "blurb": "Wallace Sabine (1900) reverberation time T₆₀ across vocal booths, classrooms, concert halls, granite temples, and cathedrals.",
+      "parent": "RetroEngineering",
+      "places": [
+        "EU",
+        "JP",
+        "IN",
+        "US",
+        "AU"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 480,
+      "slug": "news-cycle-half-life-attention-decay",
+      "chunk": 38,
+      "section": "AB",
+      "section_name": "Absurd sports, games, music & pop-culture physics",
+      "title": "Why Every Outrage Dies in 48 Hours",
+      "question": "Why does a massive viral scandal vanish from everyone’s brain inside 48 hours — leaving zero policy behind?",
+      "hook": "If public attention carries a 24-hour half-life, 97% of viral heat evaporates in just 5 days (vs.",
+      "key_stat": "If public attention carries a 24-hour half-life, 97% of viral heat evaporates in just 5 days (vs. 19% remaining for a 2.1-day 2013 cycle)! Accelerating feeds trade memory for adrenaline.",
+      "blurb": "Exponential attention-decay model inspired by Lorenz-Spreen et al. (2019 Nature Comms) showing the accelerating shrink of viral news cycles.",
+      "parent": "TeraPatrika",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 601,
+      "slug": "helmholtz-bottle-blow-resonant-pitch",
+      "chunk": 51,
+      "section": "AO",
+      "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+      "title": "Helmholtz Bottle Resonator Pitch Math",
+      "question": "Why does blowing across a half-empty soda bottle hum a pure musical note — and how accurately can one formula predict it?",
+      "hook": "The air plug in the bottle neck acts as a mass bouncing on the cavity air spring: a 500 mL bottle",
+      "key_stat": "The air plug in the bottle neck acts as a mass bouncing on the cavity air spring: a 500 mL bottle (r = 1.1 cm, L = 5 cm) hums at 184.6 Hz (~F#3), and pouring half out jumps pitch by exact √2 (+6 semitones)!",
+      "blurb": "Exact Helmholtz cavity resonance f = (c/2π)√(A/(V·L_eff)) with end-correction L_eff = L + 1.5r across bottle volumes.",
+      "parent": "TeraSurSync",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 602,
+      "slug": "concert-hall-sabine-reverb-echo-trap",
+      "chunk": 51,
+      "section": "AO",
+      "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+      "title": "Sabine Reverb Time: Gym Echo vs Concert Hall",
+      "question": "Why does a spoken sentence sound crisp in a living room, glorious in a symphony hall, and totally unintelligible in a concrete gymnasium?",
+      "hook": "Sabine’s 1900 formula (RT60 = 0.161 · V / A) explains all of room acoustics: a concrete gym (5,000",
+      "key_stat": "Sabine’s 1900 formula (RT60 = 0.161 · V / A) explains all of room acoustics: a concrete gym (5,000 m³, A = 200 m²) rings for 4.03 seconds — turning every syllable into mud — while acoustic panels quadruple A to 1.0 s!",
+      "blurb": "Exact metric Sabine reverberation-time calculator (RT60 in seconds) across room volume and total sound absorption area.",
+      "parent": "TeraSurSync",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 603,
+      "slug": "sound-speed-helium-chipmunk-formant-shift",
+      "chunk": 51,
+      "section": "AO",
+      "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+      "title": "Helium Voice: Why Chipmunk Isn’t Pitch",
+      "question": "Why does breathing helium turn your voice into a cartoon chipmunk — even though your vocal cords vibrate at the exact same pitch?",
+      "hook": "Sound races at 1,008 m/s in helium vs 343 m/s in air (2.94× faster!) because c = √(γRT/M). Your",
+      "key_stat": "Sound races at 1,008 m/s in helium vs 343 m/s in air (2.94× faster!) because c = √(γRT/M). Your vocal-tract cavity formants shoot up nearly 3× — turning timbre squeaky without changing fundamental pitch!",
+      "blurb": "Ideal-gas acoustic speed c = √(γRT/M) across noble and breathing gases comparing air, helium, neon, CO₂, and SF₆.",
+      "parent": "TeraSurSync",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 604,
+      "slug": "standing-wave-shower-singing-room-modes",
+      "chunk": 51,
+      "section": "AO",
+      "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+      "title": "Why You Sound Better Singing in the Shower",
+      "question": "Why does your voice magically sound booming and rich inside a tiled 1.2 m shower stall?",
+      "hook": "Parallel rigid tiles trap axial standing waves at f_n = n·c / (2L): a 1.2 m shower booms hard at",
+      "key_stat": "Parallel rigid tiles trap axial standing waves at f_n = n·c / (2L): a 1.2 m shower booms hard at 142.9 Hz (~D3), 285.8 Hz (~D4), and 428.8 Hz (~A4) — acting as a free hardware compressor and equalizer!",
+      "blurb": "Exact axial room-mode series f_n = n·c/(2L) comparing shower stalls, bathrooms, bedrooms, and living rooms.",
+      "parent": "TeraSurSync",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 605,
+      "slug": "nyquist-44khz-cd-audio-aliasing-wall",
+      "chunk": 51,
+      "section": "AO",
+      "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+      "title": "Nyquist 44.1 kHz Audio & Aliasing Fold-Back",
+      "question": "Why did Sony & Philips pick 44,100 samples per second for CDs — and what weird phantom note appears if you sneak past 22,050 Hz?",
+      "hook": "To faithfully capture every wave up to human hearing (~20 kHz), Nyquist demands f_s > 40 kHz.",
+      "key_stat": "To faithfully capture every wave up to human hearing (~20 kHz), Nyquist demands f_s > 40 kHz. Without an anti-aliasing filter, a 30 kHz ultrasonic tone sampled at 44.1 kHz folds back into a fake 14.1 kHz shriek!",
+      "blurb": "Exact Nyquist–Shannon limit f_nyq = f_s/2 and spectral fold-back aliasing frequency |f − round(f/f_s)·f_s|.",
+      "parent": "TeraSurSync",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 606,
+      "slug": "decibel-two-chainsaws-plus-3db-trap",
+      "chunk": 51,
+      "section": "AO",
+      "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+      "title": "Two 100 dB Chainsaws = 103 dB, Not 200",
+      "question": "If one leaf blower screams at 100 dB, how loud are TWO identical leaf blowers side by side — and how many does it take to hit 110 dB?",
+      "hook": "Decibels add logarithmically: two 100 dB machines hit 103.0 dB (+3.01 dB, NOT 200 dB!). It takes 10",
+      "key_stat": "Decibels add logarithmically: two 100 dB machines hit 103.0 dB (+3.01 dB, NOT 200 dB!). It takes 10 identical machines to add +10 dB (perceived ~2× louder) and 100 machines to hit 120 dB!",
+      "blurb": "Exact acoustic power summation L_total = 10·log₁₀(Σ 10^(L_i/10)) across identical uncorrelated noise sources.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 607,
+      "slug": "guitar-fret-12th-root-of-two-spacing",
+      "chunk": 51,
+      "section": "AO",
+      "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+      "title": "Guitar Frets & the 12th Root of Two",
+      "question": "Why are guitar frets wide near the nut and razor-tight near the soundhole — and what magic number puts every fret in place?",
+      "hook": "Every fret multiplies frequency by 2^(1/12) ≈ 1.05946 (dividing remaining string by 1.05946): on a",
+      "key_stat": "Every fret multiplies frequency by 2^(1/12) ≈ 1.05946 (dividing remaining string by 1.05946): on a 650 mm scale, fret 1 sits 36.5 mm from the nut while fret 12 sits exact halfway at 325.0 mm!",
+      "blurb": "Exact equal-temperament fret placement formula d_n = L · (1 − 2^(−n/12)) with rule-of-18 comparison.",
+      "parent": "TeraSurSync",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 608,
+      "slug": "shepard-tone-endless-staircase-octave",
+      "chunk": 51,
+      "section": "AO",
+      "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+      "title": "Shepard Tone: Endless Ascending Staircase",
+      "question": "How does a Shepard tone trick your brain into hearing a note rise forever — even though it secretly loops every 12 semitones?",
+      "hook": "Stack octave-spaced sine waves beneath a fixed bell-curve spectral envelope: raising all tones +12",
+      "key_stat": "Stack octave-spaced sine waves beneath a fixed bell-curve spectral envelope: raising all tones +12 semitones leaves the exact mathematical spectrum 100% identical — an acoustic Penrose staircase!",
+      "blurb": "Exact log-frequency Gaussian window W(f) over octave-spaced partials explaining the Shepard–Risset auditory illusion.",
+      "parent": "TeraSurSync",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 609,
+      "slug": "singing-wine-glass-rim-wet-finger-pitch",
+      "chunk": 51,
+      "section": "AO",
+      "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+      "title": "Singing Wine Glass: Water Drops the Pitch",
+      "question": "Why does rubbing a wet finger around a wine glass sing a pure bell tone — and why does adding water push the note sharply DOWN?",
+      "hook": "Your finger excites stick-slip vibrations in the glass rim; water adds inertial mass that drags",
+      "key_stat": "Your finger excites stick-slip vibrations in the glass rim; water adds inertial mass that drags down frequency roughly as f_0 / √(1 + β·(h/H)⁴) — barely moving when half-full, then plunging steeply near the rim!",
+      "blurb": "French (1983) fluid-loaded wine-glass shell frequency model illustrating inertial water mass vs liquid depth fraction.",
+      "parent": "TeraSurSync",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 610,
+      "slug": "pipe-organ-32-foot-sub-bass-wavelength",
+      "chunk": 51,
+      "section": "AO",
+      "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+      "title": "32-Foot Organ Pipe: Sub-Bass You Feel in Ribs",
+      "question": "Why are cathedral organ pipes literally three stories tall — and how can a 16-foot stopped pipe hit the exact same 16 Hz rumble?",
+      "hook": "An open 32-foot pipe (9.75 m) produces a 19.5 m sound wave vibrating at 17.6 Hz — below human ear",
+      "key_stat": "An open 32-foot pipe (9.75 m) produces a 19.5 m sound wave vibrating at 17.6 Hz — below human ear pitch threshold! Cap the top end (stopped pipe) and wavelength doubles to 4L, cutting pipe height exact in HALF!",
+      "blurb": "Standing-wave pipe acoustics comparing open (f = c/2L) vs stopped/closed (f = c/4L) cathedral organ ranks.",
+      "parent": "TeraSurSync",
+      "places": [
+        "GLOBAL",
+        "EU"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 621,
+      "slug": "baseball-magnus-curveball-break-inches",
+      "chunk": 53,
+      "section": "AQ",
+      "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+      "title": "Curveball Magnus Break: Spin vs Speed",
+      "question": "Why does a slower 78 mph curveball break WAY wider than a blistering 98 mph fastball at the exact same spin rate?",
+      "hook": "Because Magnus force scales with spin × speed (ω·v) while flight time scales as 1/v, sideways break",
+      "key_stat": "Because Magnus force scales with spin × speed (ω·v) while flight time scales as 1/v, sideways break cancels speed to leave Δy ∝ ω / v (longer hang time = bigger curve!). At 2,500 rpm, a 78 mph hook breaks ~18 in!",
+      "blurb": "Illustrative Magnus transverse break model over the 18.44 m pitcher-to-plate flight across spin rate (rpm) and velocity (mph).",
+      "parent": "ScienceLedger",
+      "places": [
+        "US",
+        "JP",
+        "GLOBAL"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 622,
+      "slug": "cricket-yorker-reaction-time-milliseconds",
+      "chunk": 53,
+      "section": "AQ",
+      "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+      "title": "Facing a 150 km/h Cricket Yorker Clock",
+      "question": "When a fast bowler hurls a 150 km/h yorker down 20.12 m, how many milliseconds does a batter truly get to decide and swing?",
+      "hook": "Over the ~17.7 m release-to-crease flight, a 150 km/h delivery arrives in just 425 ms! Subtract",
+      "key_stat": "Over the ~17.7 m release-to-crease flight, a 150 km/h delivery arrives in just 425 ms! Subtract ~200 ms for visual-motor reaction and the batter gets barely 225 ms — literally shorter than an eyeblink!",
+      "blurb": "Millisecond reaction-time budget for facing pace bowling from 110 km/h medium pace to 160 km/h express yorkers.",
+      "parent": "ScienceLedger",
+      "places": [
+        "IN",
+        "AU",
+        "GB"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 623,
+      "slug": "golf-ball-dimples-drag-crisis-distance",
+      "chunk": 53,
+      "section": "AQ",
+      "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+      "title": "Why Golf Balls Need Dimples: Drag Crisis",
+      "question": "Intuition says smooth is sleeker — so why does a roughened dimpled golf ball fly almost TWICE as far as a mirror-smooth sphere?",
+      "hook": "Golf-ball dimples trigger the boundary-layer 'drag crisis' at lower Reynolds numbers, slashing C_d",
+      "key_stat": "Golf-ball dimples trigger the boundary-layer 'drag crisis' at lower Reynolds numbers, slashing C_d from ~0.50 down to ~0.25 — shrinking the low-pressure wake and turning a ~120 m drive into ~225 m!",
+      "blurb": "Numerical ballistic RK2/Euler comparison of smooth (C_d=0.50) vs dimpled (C_d=0.25) golf-ball trajectories.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 624,
+      "slug": "basketball-free-throw-entry-angle-hoop",
+      "chunk": 53,
+      "section": "AQ",
+      "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+      "title": "Basketball Free-Throw Arc: Effective Hoop Size",
+      "question": "Why do flat line-drive free throws clang off the rim while a high 48°–52° rainbow practically falls through a giant bucket?",
+      "hook": "An 18 in (45.7 cm) rim shrinks to an ellipse of width 45.7·sin(θ) seen by a 24.3 cm ball! Below",
+      "key_stat": "An 18 in (45.7 cm) rim shrinks to an ellipse of width 45.7·sin(θ) seen by a 24.3 cm ball! Below 32.1° the ball literally CANNOT fit cleanly — at 50° you unlock +10.8 cm of forgiving swish margin!",
+      "blurb": "Exact projective hoop-aperture geometry D_eff = D_rim · sin(θ) comparing entry angles from flat 30° to steep 70°.",
+      "parent": "ScienceLedger",
+      "places": [
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 625,
+      "slug": "cycling-climbing-watts-per-kg-gravity-wall",
+      "chunk": 53,
+      "section": "AQ",
+      "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+      "title": "Cycling Climb Math: Why W/kg Rules Mountains",
+      "question": "Why does shaving 2 kg off your body beat buying a $4,000 aero wheelset the instant the road tilts up to 8%?",
+      "hook": "Up steep mountain passes, gravity swamps air drag completely: climbing 8% at 18 km/h (5 m/s)",
+      "key_stat": "Up steep mountain passes, gravity swamps air drag completely: climbing 8% at 18 km/h (5 m/s) demands 3.92 W/kg purely against gravity (294 W for 75 kg total!) — making watts-per-kilogram destiny!",
+      "blurb": "Exact cycling climb power model balancing gravity (m·g·v·grade), rolling resistance, and aerodynamic drag.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "EU"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 626,
+      "slug": "tennis-serve-altitude-thin-air-speed-boost",
+      "chunk": 53,
+      "section": "AQ",
+      "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+      "title": "High-Altitude Tennis: Thin Air Speed Boost",
+      "question": "Why do tennis balls scream off the racket and sail past baselines in Mexico City (2,240 m) and Madrid (650 m)?",
+      "hook": "Air density decays exponentially with elevation (H ≈ 8,500 m): at Mexico City (2,240 m), air is",
+      "key_stat": "Air density decays exponentially with elevation (H ≈ 8,500 m): at Mexico City (2,240 m), air is 23.2% thinner — slashing drag directly and turning a 200 km/h sea-level serve noticeably faster at the baseline!",
+      "blurb": "Exponential air-density decay applied to ball drag deceleration across ATP/WTA tournament elevations.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 627,
+      "slug": "bouncing-ball-cor-infinite-bounces-finite",
+      "chunk": 53,
+      "section": "AQ",
+      "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+      "title": "Infinite Bounces in Finite Time (Zeno Ball)",
+      "question": "If a rubber ball keeps bouncing to 64% of its previous height forever, how long until ALL infinitely many bounces finish?",
+      "hook": "Geometric series collapse infinity into seconds! Drop a ball (e = 0.80, rebound height = e² = 64%)",
+      "key_stat": "Geometric series collapse infinity into seconds! Drop a ball (e = 0.80, rebound height = e² = 64%) from 2.0 m: first hit takes 0.64 s, and ALL infinitely many remaining bounces stop completely at exact 5.75 seconds!",
+      "blurb": "Exact geometric-series stopping time T = t₀·(1+e)/(1−e) and total path distance H = h₀·(1+e²)/(1−e²).",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 628,
+      "slug": "rowing-shell-8-vs-1-froude-drag-scaling",
+      "chunk": 53,
+      "section": "AQ",
+      "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+      "title": "Rowing Shell Scaling: Why 8 Beats 1 by 26%",
+      "question": "If an 8-rower boat has 8× the engine power of a single scull, why does it only finish a 2,000 m race ~23–26% faster?",
+      "hook": "Classic McMahon (1971) scaling: wetted area grows as N^(2/3), power as N, and water drag power as",
+      "key_stat": "Classic McMahon (1971) scaling: wetted area grows as N^(2/3), power as N, and water drag power as A·v³ ⇒ v ∝ N^(1/9)! For N = 8, 8^(1/9) = 1.260× — matching real Olympic 2k records (6:31 vs 5:18 = 1.23×)!",
+      "blurb": "Geometric allometric scaling v(N) = v₁ · N^(1/9) comparing single sculls, pairs, fours, and eights.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 629,
+      "slug": "ski-jump-glide-ratio-lift-over-drag-flight",
+      "chunk": 53,
+      "section": "AQ",
+      "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+      "title": "Ski Jumping V-Style: Human Wing Glide Ratio",
+      "question": "How did simply spreading skis into a 'V' shape in 1985 add ~15–20 meters to Olympic ski jumps overnight?",
+      "hook": "Spreading skis into a V-wing dramatically boosts effective lift-to-drag (L/D) from ~0.45 (parallel)",
+      "key_stat": "Spreading skis into a V-wing dramatically boosts effective lift-to-drag (L/D) from ~0.45 (parallel) to ~0.85–1.0! At constant 100 m drop height, jumping L/D from 0.45 → 0.90 doubles pure aerodynamic glide!",
+      "blurb": "Lift-to-drag glide scaling comparing parallel skis, modern V-style jumpers, wingsuits, and gliders.",
+      "parent": "ScienceLedger",
+      "places": [
+        "EU",
+        "JP",
+        "GLOBAL"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 630,
+      "slug": "soccer-penalty-kick-keeper-dive-impossible",
+      "chunk": 53,
+      "section": "AQ",
+      "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+      "title": "Penalty Kick Physics: Keepers Must Guess",
+      "question": "Why does a world-class goalkeeper dive the totally wrong way on nearly half of all penalty kicks?",
+      "hook": "From 11.0 m away, a 100 km/h penalty reaches the goal line in exact 396 ms! A keeper needs ~200 ms",
+      "key_stat": "From 11.0 m away, a 100 km/h penalty reaches the goal line in exact 396 ms! A keeper needs ~200 ms to react plus ~500 ms to launch laterally (~700 ms total) — physically forcing them to guess BEFORE the ball is struck!",
+      "blurb": "Exact millisecond duel comparing ball travel time over 11 m against goalkeeper reaction + lateral dive duration.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "BR"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 701,
+      "slug": "bell-inharmonic-overtones-why-chimes-clash",
+      "chunk": 61,
+      "section": "AY",
+      "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+      "title": "Why Bells Clash: Inharmonic Overtone Ratios",
+      "question": "Why does a cathedral bell ring with that eerie, shimmering chord while a violin string sings pure octaves and fifths?",
+      "hook": "Strings vibrate at exact integer multiples (1, 2, 3, 4, 5). Church bells are tuned to a spooky",
+      "key_stat": "Strings vibrate at exact integer multiples (1, 2, 3, 4, 5). Church bells are tuned to a spooky minor-third partial stack — Hum (0.5), Prime (1.0), Tierce (1.2 = minor 3rd!), Quint (1.5), Nominal (2.0) — creating instant spectral tension!",
+      "blurb": "Compares church-bell partial ratios (minor-third tierce at 1.2× / 2.4×) against harmonic string series (1, 2, 3, 4, 5) in Hz and cents.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 702,
+      "slug": "polyrhythm-3-against-4-lcm-beat-grid",
+      "chunk": 61,
+      "section": "AY",
+      "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+      "title": "Polyrhythm Math: Why 3:4 Needs a 12-Step Grid",
+      "question": "How many micro-beats do you need to clap 4 against 3 (or 5 against 7) cleanly — and why do some cross-rhythms groove immediately?",
+      "hook": "Two evenly spaced rhythms of a and b hits align every LCM(a, b) subdivisions, landing a + b −",
+      "key_stat": "Two evenly spaced rhythms of a and b hits align every LCM(a, b) subdivisions, landing a + b − GCD(a, b) unique attacks per bar! For 4:3, LCM = 12 gives 6 unique attacks; coprime 7:5 balloons to 35 steps and 11 attacks!",
+      "blurb": "Exact GCD/LCM polyrhythm grid calculator spanning hemiola 3:2 through coprime 7:5 and Carnatic-style cross-rhythms.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 703,
+      "slug": "clarinet-closed-pipe-odd-harmonics-only",
+      "chunk": 61,
+      "section": "AY",
+      "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+      "title": "Why Clarinets Skip Octaves: Closed-Pipe Harmonics",
+      "question": "Flutes jump a neat octave when you press the register key — why does a clarinet leap a wild twelfth (19 semitones) instead?",
+      "hook": "A flute is open at both ends (L = n·λ/2 ⇒ harmonics 1, 2, 3, 4). A clarinet’s reed closes one end",
+      "key_stat": "A flute is open at both ends (L = n·λ/2 ⇒ harmonics 1, 2, 3, 4). A clarinet’s reed closes one end (L = (2k−1)·λ/4 ⇒ ONLY odd harmonics 1, 3, 5, 7!), playing an octave lower for the same length and overblowing straight to 3× (a 12th!)",
+      "blurb": "Compares open-pipe (flute/oboe-conical) vs stopped cylindrical bore (clarinet) standing-wave resonance frequencies across tube length L.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 704,
+      "slug": "chladni-sand-plate-nodal-eigenmode-hz",
+      "chunk": 61,
+      "section": "AY",
+      "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+      "title": "Chladni Sand Plates: How (m + 2n)² Draws Sound",
+      "question": "Sprinkle salt onto a bowed brass plate — why do the swirling grains snap into intricate stars at exact integer frequencies?",
+      "hook": "Ernst Chladni discovered in 1787 that circular-plate resonances follow f(m, n) ≈ C · (m + 2n)²",
+      "key_stat": "Ernst Chladni discovered in 1787 that circular-plate resonances follow f(m, n) ≈ C · (m + 2n)², where m = radial lines and n = circular rings! Jumping from (m=2, n=0) to (m=4, n=1) blasts pitch straight from 1.0× to 9.0×!",
+      "blurb": "Exact empirical Chladni law calculator for circular metal plates across radial nodes m and ring nodes n.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 705,
+      "slug": "didgeridoo-vocal-tract-formant-drone-math",
+      "chunk": 61,
+      "section": "AY",
+      "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+      "title": "Didgeridoo Drone Math: Bore Length & Circular Breath",
+      "question": "How long must a hollow eucalyptus trunk be to thunder a low 65 Hz C2 drone — and how big is the cheek puff keeping it alive?",
+      "hook": "As a lip-stopped tube, a 1.32 m didgeridoo rings at f₀ = 343 / (4 × 1.32) ≈ 65 Hz! During circular",
+      "key_stat": "As a lip-stopped tube, a 1.32 m didgeridoo rings at f₀ = 343 / (4 × 1.32) ≈ 65 Hz! During circular breathing, ~45 mL of cheek air bridges a 0.35 s inhale at 128 mL/s — keeping the drone unbroken forever!",
+      "blurb": "Stopped-tube fundamental frequency f₀ = c / (4L) plus circular-breathing cheek-reservoir timing math.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL",
+        "AU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 706,
+      "slug": "beating-frequencies-two-untuned-strings-hz",
+      "chunk": 61,
+      "section": "AY",
+      "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+      "title": "Acoustic Beats: How Ears Spot 0.1% Pitch Errors",
+      "question": "How can a piano tuner with zero electronics hear a tiny 0.2% frequency error between two strings playing together?",
+      "hook": "Adding two sine waves multiplies the envelope by cos(π·|f₁−f₂|·t)! At A4 = 440 Hz, even a",
+      "key_stat": "Adding two sine waves multiplies the envelope by cos(π·|f₁−f₂|·t)! At A4 = 440 Hz, even a microscopic 0.23% mismatch (+1.0 Hz = +3.9 cents!) pulses audibly once every second — turning pitch errors into a slow wah-wah metronome!",
+      "blurb": "Exact beat-frequency & cents calculator showing how piano tuners and guitarists measure tiny pitch drifts purely by ear.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 707,
+      "slug": "violin-helmholtz-slip-stick-rosin-sawtooth",
+      "chunk": 61,
+      "section": "AY",
+      "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+      "title": "Violin Bow Math: Why Rosin Makes a Sawtooth",
+      "question": "How does dragging straight horsehair smoothly across a string create that soaring violin sawtooth — and why does bowing near the bridge feel screaming bright?",
+      "hook": "Bowing at fractional distance β = x/L creates a traveling Helmholtz kink with slip fraction β!",
+      "key_stat": "Bowing at fractional distance β = x/L creates a traveling Helmholtz kink with slip fraction β! Every (1/β)-th harmonic vanishes — and Schelleng’s minimum bow force climbs as 1/β (bowing twice as close to the bridge requires 2× force for blazing brightness!)",
+      "blurb": "Helmholtz slip-stick duty cycle and Schelleng minimum/maximum bow-force ratio across relative bowing point β = x_bow / L.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 708,
+      "slug": "karplus-strong-plucked-string-delay-loop",
+      "chunk": 61,
+      "section": "AY",
+      "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+      "title": "Karplus–Strong Audio: Simulating Strings With Noise",
+      "question": "How did a 1983 algorithm turn a tiny burst of random static inside a 100-sample loop into an eerily real acoustic guitar pluck?",
+      "hook": "Feed random noise into a delay loop of N = round(f_s / f − 0.5) samples and average neighbors!",
+      "key_stat": "Feed random noise into a delay loop of N = round(f_s / f − 0.5) samples and average neighbors! Without fractional delay interpolation, a 44.1 kHz guitar high-E (330 Hz) rounds to N = 133 samples — snapping pitch +2 cents out of tune, while a 2,000 Hz chime drifts a glaring +40 cents!",
+      "blurb": "Exact Karplus–Strong integer delay-length rounding error (in cents) across musical notes at 44.1 / 48 / 96 kHz sample rates.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 709,
+      "slug": "active-noise-cancelling-phase-shift-db",
+      "chunk": 61,
+      "section": "AY",
+      "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+      "title": "Noise-Cancelling Math: Why 10° Error Leaves −15 dB",
+      "question": "Why do ANC headphones wipe out low 100 Hz airplane rumble yet let sharp 3,000 Hz voices cut straight through?",
+      "hook": "An anti-wave off by phase Δφ leaves residual amplitude 2·sin(Δφ/2)! Just 10° of phase error caps",
+      "key_stat": "An anti-wave off by phase Δφ leaves residual amplitude 2·sin(Δφ/2)! Just 10° of phase error caps silence at −15.2 dB; hit 60° (only 55 µs late at 3,000 Hz!) and cancellation vanishes to 0 dB — past 60°, ANC literally makes noise LOUDER (+6 dB at 180°!)",
+      "blurb": "Exact destructive-interference cancellation curve in dB vs phase error Δφ and DSP latency (µs) across sound frequencies.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 710,
+      "slug": "theremin-lc-heterodyne-hand-capacitance-hz",
+      "chunk": 61,
+      "section": "AY",
+      "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+      "title": "Theremin Math: How a 1 pF Hand Plays Sci-Fi Music",
+      "question": "How does waving your hand near an antenna — without touching a single wire — conjure spooky sci-fi vibrato across 3 octaves?",
+      "hook": "Your hand adds barely 0.5–3.0 pF of stray capacitance to a 300 kHz LC radio oscillator! Mixing it",
+      "key_stat": "Your hand adds barely 0.5–3.0 pF of stray capacitance to a 300 kHz LC radio oscillator! Mixing it against a fixed 300 kHz crystal subtracts the carrier away, turning a tiny 0.4% RF shift straight into a screaming 1,200 Hz audible whistle!",
+      "blurb": "Exact LC resonant-tank heterodyne beat calculator turning picofarad hand capacitance into audible audio pitch (Hz).",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 741,
+      "slug": "riffle-shuffle-7-times-total-variation-cliff",
+      "chunk": 65,
+      "section": "BC",
+      "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+      "title": "Why 7 Riffle Shuffles: The Sudden Chaos Cliff",
+      "question": "After 4 crisp riffle shuffles a deck looks totally scrambled — so why did mathematicians prove randomness suddenly snaps in at 7?",
+      "hook": "Bayer & Diaconis (1992) proved total-variation distance obeys a sharp cutoff: 4 riffles = 0.9999",
+      "key_stat": "Bayer & Diaconis (1992) proved total-variation distance obeys a sharp cutoff: 4 riffles = 0.9999 (practically unshuffled!), 6 = 0.61, 7 = 0.33 (sudden cliff!), 9 = 0.08 — and 11+ riffles hit pure noise (< 0.02)!",
+      "blurb": "Exact Bayer–Diaconis asymptotic cutoff TV(k) = erf(c / √8) where c = n^(3/2) / (4·√3·2^k) across deck sizes 24 to 104 cards.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 742,
+      "slug": "elo-rating-win-probability-400-point-curve",
+      "chunk": 65,
+      "section": "BC",
+      "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+      "title": "Elo Rating Math: What +400 Points Actually Means",
+      "question": "In chess, tennis, or esports, how unbeatable is a player rated +200 or +400 Elo points above you?",
+      "hook": "Exact Elo odds make +400 points a brutal 10-to-1 favorite (90.9% expected score!), +200 points wins",
+      "key_stat": "Exact Elo odds make +400 points a brutal 10-to-1 favorite (90.9% expected score!), +200 points wins 76.0% (3.16:1!), and +800 points crushes 99.0% (100:1!) — turning rating differences directly into win odds!",
+      "blurb": "Exact Elo logistic expectation E = 1 / (1 + 10^(−Δ/400)) and K-factor rating-swing calculator for upsets vs favorites.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 743,
+      "slug": "poker-texas-holdem-outs-rule-of-2-and-4",
+      "chunk": 65,
+      "section": "BC",
+      "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+      "title": "Poker Rule of 4: Where the Shortcut Lies to You",
+      "question": "Every Texas Hold’em player multiplies outs × 4 on the flop — how accurate is that pub shortcut when you hold a monster 15-out draw?",
+      "hook": "Exact flop-to-river hit odds equal 1 − ((47−o)/47)·((46−o)/46)! For 9 outs (flush draw), exact is",
+      "key_stat": "Exact flop-to-river hit odds equal 1 − ((47−o)/47)·((46−o)/46)! For 9 outs (flush draw), exact is 35.0% vs 4×9 = 36% (+1 pt error!) — by 15 outs, exact drops to 54.1% while the shortcut yells 60% (+5.9 pts overconfident!)",
+      "blurb": "Exact Hold’em turn/river hit probability compared directly against the famous Rule of 2 and Rule of 4 mental shortcuts.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 744,
+      "slug": "yahtzee-five-of-a-kind-three-roll-odds",
+      "chunk": 65,
+      "section": "BC",
+      "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+      "title": "Yahtzee Odds: How 3 Rolls Multiply Luck 60×",
+      "question": "Rolling five matching dice in ONE toss is a tiny 1-in-1,296 shot — so why do players nail Yahtzees all the time in just 3 rolls?",
+      "hook": "Keeping your best matching set turns Yahtzee into an exact 5-state Markov chain! Roll 1 = 0.077% (1",
+      "key_stat": "Keeping your best matching set turns Yahtzee into an exact 5-state Markov chain! Roll 1 = 0.077% (1 in 1,296), Roll 2 = 1.26% (16× jump!), Roll 3 = 4.603% (60× jump = ~1 in 21.7 tries!)",
+      "blurb": "Exact greedy-hold 5-state Markov chain computing P(five of a kind) across rolls 1 through 10.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 745,
+      "slug": "best-of-7-series-underdog-upset-probability",
+      "chunk": 65,
+      "section": "BC",
+      "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+      "title": "Playoff Series Math: Why Best-of-7 Kills Upsets",
+      "question": "If the underdog steals 40% of individual games, how often do they win a sudden-death final vs a grueling Best-of-7 series?",
+      "hook": "Series length amplifies even tiny skill edges! A 60% favorite wins 60.0% in 1 game, 64.8% in",
+      "key_stat": "Series length amplifies even tiny skill edges! A 60% favorite wins 60.0% in 1 game, 64.8% in Best-of-3, 68.3% in Best-of-5, and 71.0% in Best-of-7 — slashing the underdog’s upset dream from 40% → 29.0%!",
+      "blurb": "Exact negative-binomial playoff series win probability across Best-of-1, 3, 5, 7, 11, and 21 formats.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 746,
+      "slug": "march-madness-63-game-bracket-one-in-quintillion",
+      "chunk": 65,
+      "section": "BC",
+      "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+      "title": "Perfect Bracket Odds: The 1-in-9.2-Quintillion Wall",
+      "question": "If you’re a brilliant basketball analyst who nails 75% of every single game, what are your odds of a perfect 63-game March Madness bracket?",
+      "hook": "Coin-flip guessing yields 0.5⁶³ = 1 in 9.22 × 10¹⁸ (9.2 quintillion!). Even if you pick an inhuman",
+      "key_stat": "Coin-flip guessing yields 0.5⁶³ = 1 in 9.22 × 10¹⁸ (9.2 quintillion!). Even if you pick an inhuman 75% per game, 0.75⁶³ still collapses to 1 in 74.1 million — worse than picking one random person out of Thailand!",
+      "blurb": "Exponential compound-accuracy cliff p^63 across single-game accuracy from 50% (coin flip) to 95% (superhuman oracle).",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 747,
+      "slug": "dungeons-dragons-advantage-2d20-max-bonus",
+      "chunk": 65,
+      "section": "BC",
+      "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+      "title": "D&D Advantage Math: How Much Is 2d20 Worth?",
+      "question": "Roll two 20-sided dice and take the higher — is Advantage worth +2, +3, or a massive +5 on your target roll?",
+      "hook": "Rolling max(2d20) lifts the mean from 10.5 → 13.825 (+3.325!) — yet at a coin-flip DC 11 target",
+      "key_stat": "Rolling max(2d20) lifts the mean from 10.5 → 13.825 (+3.325!) — yet at a coin-flip DC 11 target, success jumps from 50% → 75% (an exact +5.0 flat bonus!) while natural 20 crit odds nearly DOUBLE (5.0% → 9.75%!)",
+      "blurb": "Exact discrete 2d20 keep-highest vs single d20 & disadvantage (keep-lowest) hit probabilities across all DCs 2–20.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 748,
+      "slug": "rock-paper-scissors-nash-mixed-exploit-ev",
+      "chunk": 65,
+      "section": "BC",
+      "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+      "title": "Rock-Paper-Scissors: Nash Defense vs Human Bias",
+      "question": "Against a human who throws Rock 45% of the time, how brutally does pure Paper crush Nash’s safe 1/3-1/3-1/3 coin flip?",
+      "hook": "Playing exact Nash (1/3, 1/3, 1/3) locks expected score at 0.000 against ANY genius or idiot! Pivot",
+      "key_stat": "Playing exact Nash (1/3, 1/3, 1/3) locks expected score at 0.000 against ANY genius or idiot! Pivot 100% to the best counter against a 45% Rock / 30% Paper / 25% Scissors foe and expected edge jumps to +0.20 (+20 wins per 100 games!)",
+      "blurb": "Zero-sum RPS Nash-equilibrium calculator contrasting safe unexploitable mixed defense vs optimal biased counter-play.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 749,
+      "slug": "catan-2d6-settlement-pip-production-odds",
+      "chunk": 65,
+      "section": "BC",
+      "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+      "title": "Catan 2d6 Pip Math: Why 6-8-5 Crushes 3-11-12",
+      "question": "Pick one settlement corner on a Catan board — how violently does choosing 6-8-5 instead of 3-11-12 tilt your entire game?",
+      "hook": "Each dot ('pip') equals 1/36 = 2.78% chance per dice roll! An elite 6-8-5 vertex packs 14 pips",
+      "key_stat": "Each dot ('pip') equals 1/36 = 2.78% chance per dice roll! An elite 6-8-5 vertex packs 14 pips (38.9% payout/roll = ~15.6 cards per 40 rolls!) while a bleak 3-11-12 corner yields just 5 pips (13.9% = 2.8× slower!)",
+      "blurb": "Exact 2d6 triangular distribution calculating per-roll payout, expected resources per game (40–70 rolls), and pip-to-win leverage.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 750,
+      "slug": "blackjack-true-count-deck-penetration-edge",
+      "chunk": 65,
+      "section": "BC",
+      "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+      "title": "Blackjack Hi-Lo Counting: The +0.5% True-Count Line",
+      "question": "Exactly how high must a card counter’s running count climb before blackjack flips from house-losing to player-positive?",
+      "hook": "Classic Hi-Lo gives True Count = Running Count ÷ Decks Left, shifting player EV by roughly +0.50%",
+      "key_stat": "Classic Hi-Lo gives True Count = Running Count ÷ Decks Left, shifting player EV by roughly +0.50% per TC point! Baseline basic strategy sits near −0.50% — crossing breakeven at TC = +1 and reaching +1.5% edge at TC = +4!",
+      "blurb": "Linearized Hi-Lo card-counting EV model EV(TC) = −0.5% + 0.5%·TC showing why deep shoe penetration creates monster swings.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-24",
       "tab_labels": [
         "Overview",
         "Calculator",

@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Violin Bow Math: Why Rosin Makes a Sawtooth</title>
+<meta name="description" content="How does dragging straight horsehair smoothly across a string create that soaring violin sawtooth — and why does bowing near the bridge feel screaming bright?">
+<meta property="og:title" content="Violin Bow Math: Why Rosin Makes a Sawtooth">
+<meta property="og:description" content="How does dragging straight horsehair smoothly across a string create that soaring violin sawtooth — and why does bowing near the bridge feel screaming bright?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #707 · Musical Instruments, Rhythm, Harmonics &amp; Weird Audio Math · RetroEngineering · GLOBAL</div>
+  <h1>How does dragging straight horsehair smoothly across a string create that soaring violin sawtooth — and why does bowing near the bridge feel screaming bright?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Relative Schelleng minimum bow force (1.0× at β = 0.15 sul tasto → ponticello)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard Schelleng (1973) bowed-string window: both F_min and F_max rise sharply approaching the bridge (β → 0).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Bow position β: suppressed harmonic, slip % &amp; relative bow force</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every single cycle of an A440 violin note catches the rosin (sticks!) for 88% of the period, then snaps violently free (slips!) for 12%!</p><p>That&#x27;s why beginners sound scratchy or wispy: stay inside the narrow golden wedge between F_min (whistling surface tone) and F_max (crunching wolf scratch)!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Move closer to the bridge (β ≈ 0.06–0.08) with heavier arm weight for concert-hall projection; float lighter over the fingerboard (β ≈ 0.15–0.20) for velvety whisper.</li><li>Harpsichordists pluck near β ≈ 0.12 to erase the harsh 8th harmonic automatically.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { relFMin, relFMax, missingHarmonic } from './js/model.js';
+renderChrome({"brandMain": "F_min ∝ 1 / β", "brandSub": "Helmholtz Bow", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.betas.map(b => ({ b, fmin: relFMin(b), fmax: relFMax(b), miss: missingHarmonic(b) }));
+document.getElementById('thesis').innerHTML = `Shift the bow from fingerboard (<strong>β = 0.20</strong>) to bridge (<strong>β = 0.05</strong>): minimum force jumps <strong>${fmt.n(rows[0].fmin / rows[5].fmin, 1)}×</strong> while the first cancelled harmonic rockets from <strong>n = 5 → n = 20</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(rows[0].fmin, 1)}×</b><span>F_min @ β=0.05</span></div><div class="kpi warn"><b>1.0×</b><span>Ref β=0.10</span></div><div class="kpi good"><b>${fmt.n(rows[5].fmin, 2)}×</b><span>F_min @ β=0.20</span></div><div class="kpi"><b>n = 20</b><span>First gap @ 0.05</span></div>`;
+const W = 680, H = 205, sx = scale(0.04, 0.21, 56, W - 26), sy = scale(0, 4.3, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.b)},${sy(r.fmax)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.3, 'stroke-dasharray': '5 3' }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.b)},${sy(r.fmin)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">β = x/L</th><th class="n">Stick %</th><th class="n">Rel F_min</th><th class="n">Rel F_max</th><th class="n">Gap n</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.b.toFixed(2)}</td><td class="n">${fmt.pct(1 - r.b, 0)}</td><td class="n">${fmt.n(r.fmin, 2)}×</td><td class="n">${fmt.n(r.fmax, 2)}×</td><td class="n">${fmt.n(r.miss, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

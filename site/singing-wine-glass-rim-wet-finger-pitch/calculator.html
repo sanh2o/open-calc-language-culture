@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Singing Wine Glass: Water Drops the Pitch</title>
+<meta name="description" content="Dial water fill fraction (%) and empty-glass pitch (Hz)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #609 · Wacky music, acoustics, tuning &amp; psychoacoustics math</div>
+  <h1>Dial water fill fraction (%) and empty-glass pitch (Hz)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Water fill (%) <span class="v" id="l-u"></span></label><input id="r-u" type="range" min="0" max="100" step="2" value="70"></div>
+<div class="ctl"><label>Empty pitch f₀ (Hz) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="400" max="1200" step="20" value="800"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Pitch drop curve across fill %</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { glassHz } from './js/model.js';
+renderChrome({"brandMain": "f∝1/√(1+β·h⁴)", "brandSub": "Wine-Glass Harp", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ru = document.getElementById('r-u'), rf = document.getElementById('r-f');
+function render() {
+  const u = +ru.value / 100, f0 = +rf.value, f = glassHz(u, f0, 1.6);
+  const st = 12 * Math.log2(f / f0);
+  document.getElementById('l-u').textContent = `${ru.value}%`;
+  document.getElementById('l-f').textContent = `${f0} Hz`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(f, 1)} Hz</b><span>Singing pitch</span></div><div class="kpi warn"><b>${fmt.n(st, 2)} st</b><span>Semitone shift</span></div><div class="kpi"><b>${fmt.n(f0 - f, 1)} Hz</b><span>Hz drop</span></div><div class="kpi"><b>${fmt.n(Math.pow(u, 4), 2)}</b><span>u⁴ weight</span></div>`;
+  document.getElementById('cc-note').textContent = `Because depth enters as u⁴, pouring water near the top rim bends pitch fast!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(0, 100, 48, W - 24), sy = scale(glassHz(1, f0, 1.6) * 0.9, f0 * 1.05, 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let p = 0; p <= 100; p += 4) pts.push(`${p === 0 ? 'M' : 'L'}${sx(p)},${sy(glassHz(p / 100, f0, 1.6))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(u * 100), cy: sy(f), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[ru, rf].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

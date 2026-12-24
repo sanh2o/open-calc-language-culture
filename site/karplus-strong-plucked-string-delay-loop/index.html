@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Karplus–Strong Audio: Simulating Strings With Noise</title>
+<meta name="description" content="How did a 1983 algorithm turn a tiny burst of random static inside a 100-sample loop into an eerily real acoustic guitar pluck?">
+<meta property="og:title" content="Karplus–Strong Audio: Simulating Strings With Noise">
+<meta property="og:description" content="How did a 1983 algorithm turn a tiny burst of random static inside a 100-sample loop into an eerily real acoustic guitar pluck?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #708 · Musical Instruments, Rhythm, Harmonics &amp; Weird Audio Math · StudioVisual · GLOBAL</div>
+  <h1>How did a 1983 algorithm turn a tiny burst of random static inside a 100-sample loop into an eerily real acoustic guitar pluck?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Uninterpolated pitch quantization error (|cents|) vs note frequency at 44.1 kHz</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard two-point averaging adds exactly 0.5 sample group delay; real synths add all-pass fractional delay filters.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Integer delay length N &amp; tuning error across pitches (f_s = 44,100 Hz)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Two-point averaging y[n] = 0.5·(x[n] + x[n−1]) acts as a gentle low-pass filter — killing harsh high harmonics first, EXACTLY like a real nylon guitar string decaying in air!</p><p>Notice sample-rate physics: pitch error scales straight with f / f_s — treble notes need fractional delay filters or 96 kHz clocks!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Building a retro synth or WebAudio toy? Add a 1-pole all-pass filter after the loop to lock tuning within &lt; 0.1 cents everywhere.</li><li>Remember the famous +0.5 sample shift: skipping it makes high notes go flat noticeably.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ksDelayInt, ksActualHz, ksErrorCents } from './js/model.js';
+renderChrome({"brandMain": "N = f_s/f − 0.5", "brandSub": "Karplus-Strong", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.freqs.map(f => ({ f, n: ksDelayInt(f), act: ksActualHz(f), err: ksErrorCents(f) }));
+const worst = rows.reduce((a, b) => Math.abs(b.err) > Math.abs(a.err) ? b : a);
+document.getElementById('thesis').innerHTML = `At <strong>44.1 kHz</strong>, a low E2 guitar string (82.4 Hz) hits <strong>N = ${rows[0].n} samples</strong> (<strong>${fmt.n(rows[0].err, 1)} ¢</strong>) — by <strong>${worst.f} Hz</strong>, integer rounding pushes pitch off by <strong>${fmt.n(worst.err, 1)} cents</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].n} samp</b><span>E2 (82.4 Hz)</span></div><div class="kpi good"><b>${rows[4].n} samp</b><span>A4 (440 Hz)</span></div><div class="kpi warn"><b>${fmt.n(rows[4].err, 1)} ¢</b><span>A4 error</span></div><div class="kpi bad"><b>${fmt.n(worst.err, 1)} ¢</b><span>Worst error</span></div>`;
+const W = 680, H = 205, sx = scale(0, 2700, 56, W - 26), sy = scale(0, Math.max(25, Math.abs(worst.err) * 1.2), 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach(r => svg('rect', { x: sx(r.f) - 10, y: sy(Math.abs(r.err)), width: 20, height: Math.max(3, 175 - sy(Math.abs(r.err))), rx: 3, fill: Math.abs(r.err) > 10 ? COL.terra : Math.abs(r.err) > 3 ? COL.ochre : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Target Hz</th><th class="n">Delay N</th><th class="n">Actual Hz</th><th class="n">Error (¢)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.f}</td><td class="n">${r.n}</td><td class="n">${fmt.n(r.act, 1)}</td><td class="n">${r.err >= 0 ? '+' : ''}${fmt.n(r.err, 1)} ¢</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

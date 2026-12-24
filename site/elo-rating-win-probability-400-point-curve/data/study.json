@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 742,
+    "slug": "elo-rating-win-probability-400-point-curve",
+    "title": "Elo Rating Math: What +400 Points Actually Means",
+    "question": "In chess, tennis, or esports, how unbeatable is a player rated +200 or +400 Elo points above you?",
+    "parent": "KnowledgeAtlas",
+    "section": "BC",
+    "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "gaps": [
+    0,
+    50,
+    100,
+    200,
+    300,
+    400,
+    600,
+    800
+  ]
+}

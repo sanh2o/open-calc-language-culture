@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 625,
+    "slug": "cycling-climbing-watts-per-kg-gravity-wall",
+    "title": "Cycling Climb Math: Why W/kg Rules Mountains",
+    "question": "Why does shaving 2 kg off your body beat buying a $4,000 aero wheelset the instant the road tilts up to 8%?",
+    "parent": "MargaGrid",
+    "section": "AQ",
+    "section_name": "Outrageous sports, ballistics, bounce & spin physics",
+    "places": [
+      "GLOBAL",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "grades": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12
+  ]
+}

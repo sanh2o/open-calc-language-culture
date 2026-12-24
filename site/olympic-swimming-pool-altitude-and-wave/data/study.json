@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 477,
+    "slug": "olympic-swimming-pool-altitude-and-wave",
+    "title": "Why Paris 2024’s ‘Shallow’ Pool Looked Slow",
+    "question": "Did Paris 2024’s 2.15 m temporary swimming pool really cost Olympians world-record tenths of a second?",
+    "parent": "KnowledgeAtlas",
+    "section": "AB",
+    "section_name": "Absurd sports, games, music & pop-culture physics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "AU",
+      "CN",
+      "FR"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "base_100m_sec": 47.0,
+  "pools": [
+    {
+      "name": "Community lap pool (1.5 m)",
+      "depth_m": 1.5
+    },
+    {
+      "name": "Minimum legal (2.0 m)",
+      "depth_m": 2.0
+    },
+    {
+      "name": "Paris 2024 (2.15 m)",
+      "depth_m": 2.15
+    },
+    {
+      "name": "Fast standard (2.5 m)",
+      "depth_m": 2.5
+    },
+    {
+      "name": "Tokyo / Rio (3.0 m)",
+      "depth_m": 3.0
+    }
+  ]
+}

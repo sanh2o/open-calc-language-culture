@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Helmholtz Bottle Resonator Pitch Math</title>
+<meta name="description" content="Dial remaining air volume (mL), neck radius (cm), and neck length (cm)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #601 · Wacky music, acoustics, tuning &amp; psychoacoustics math</div>
+  <h1>Dial remaining air volume (mL), neck radius (cm), and neck length (cm)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Air volume (mL) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="100" max="1500" step="25" value="500"></div>
+<div class="ctl"><label>Neck radius (cm) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="0.6" max="2.5" step="0.1" value="1.1"></div>
+<div class="ctl"><label>Neck length (cm) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="2" max="10" step="0.5" value="5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Helmholtz pitch vs air volume</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { helmholtzHz } from './js/model.js';
+renderChrome({"brandMain": "f=(c/2π)√(A/VL)", "brandSub": "Bottle Pitch", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rv = document.getElementById('r-v'), rr = document.getElementById('r-r'), rl = document.getElementById('r-l');
+function render() {
+  const v = +rv.value, r = +rr.value, l = +rl.value, hz = helmholtzHz(v, r, l);
+  document.getElementById('l-v').textContent = `${v} mL`;
+  document.getElementById('l-r').textContent = `${r.toFixed(1)} cm`;
+  document.getElementById('l-l').textContent = `${l.toFixed(1)} cm`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(hz, 1)} Hz</b><span>Resonant pitch</span></div><div class="kpi"><b>${fmt.n(343 / hz, 2)} m</b><span>Wavelength</span></div><div class="kpi warn"><b>${fmt.n(l + 1.5 * r, 2)} cm</b><span>Effective neck</span></div><div class="kpi"><b>${fmt.n(helmholtzHz(v / 2, r, l), 1)} Hz</b><span>At half air</span></div>`;
+  document.getElementById('cc-note').textContent = `Quartering air volume lifts pitch exactly one full octave (+12 semitones)!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(100, 1500, 48, W - 24), sy = scale(0, Math.max(250, helmholtzHz(100, r, l) * 1.1), 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let k = 100; k <= 1500; k += 50) pts.push(`${k === 100 ? 'M' : 'L'}${sx(k)},${sy(helmholtzHz(k, r, l))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(v), cy: sy(hz), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rv, rr, rl].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

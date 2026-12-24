@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Polyrhythm Math: Why 3:4 Needs a 12-Step Grid</title>
+<meta name="description" content="Dial cross-rhythm pulses A and B">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #702 · Musical Instruments, Rhythm, Harmonics &amp; Weird Audio Math</div>
+  <h1>Dial cross-rhythm pulses A and B</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Pulses A <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="2" max="9" step="1" value="4"></div>
+<div class="ctl"><label>Pulses B <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="2" max="9" step="1" value="3"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Visual two-track beat grid over one LCM cycle</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { gcd, lcm, uniqueHits, hitDensity } from './js/model.js';
+renderChrome({"brandMain": "Grid = LCM(a,b)", "brandSub": "Polyrhythm LCM", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra = document.getElementById('r-a'), rb = document.getElementById('r-b');
+function render() {
+  const a = +ra.value, b = +rb.value, g0 = gcd(a, b), l = lcm(a, b), h = uniqueHits(a, b);
+  document.getElementById('l-a').textContent = `${a}`;
+  document.getElementById('l-b').textContent = `${b}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${l}</b><span>LCM grid</span></div><div class="kpi"><b>${h}</b><span>Unique attacks</span></div><div class="kpi warn"><b>${g0}</b><span>GCD overlap</span></div><div class="kpi"><b>${fmt.pct(hitDensity(a, b), 0)}</b><span>Fill density</span></div>`;
+  document.getElementById('cc-note').textContent = g0 > 1 ? `Reduces cleanly to ${a / g0}:${b / g0}!` : `Coprime ${a}:${b} — full ${l}-step cycle before hands align again.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 135, sx = scale(0, l, 36, W - 24);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  for (let i = 0; i < l; i++) {
+    const ha = i % (l / a) === 0, hb = i % (l / b) === 0;
+    svg('rect', { x: sx(i) - 2, y: 30, width: Math.max(4, (W - 70) / l - 2), height: 28, rx: 3, fill: ha ? COL.terra : COL.alt }, g);
+    svg('rect', { x: sx(i) - 2, y: 68, width: Math.max(4, (W - 70) / l - 2), height: 28, rx: 3, fill: hb ? COL.teal : COL.alt }, g);
+  }
+}
+[ra, rb].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

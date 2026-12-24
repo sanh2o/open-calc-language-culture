@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · High-Altitude Tennis: Thin Air Speed Boost</title>
+<meta name="description" content="Dial court altitude (m) and serve launch speed (km/h)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #626 · Outrageous sports, ballistics, bounce &amp; spin physics</div>
+  <h1>Dial court altitude (m) and serve launch speed (km/h)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Altitude (m) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="0" max="4000" step="100" value="1600"></div>
+<div class="ctl"><label>Launch serve (km/h) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="140" max="240" step="5" value="200"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Baseline arrival speed (km/h) vs altitude</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { relDensity, serveRetainedKmh } from './js/model.js';
+renderChrome({"brandMain": "ρ∝e^(−h/H)", "brandSub": "Altitude Serve", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra = document.getElementById('r-a'), rv = document.getElementById('r-v');
+function render() {
+  const a = +ra.value, v = +rv.value, rho = relDensity(a), arr = serveRetainedKmh(v, a), sea = serveRetainedKmh(v, 0);
+  document.getElementById('l-a').textContent = `${a} m`;
+  document.getElementById('l-v').textContent = `${v} km/h`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(arr, 1)} km/h</b><span>Arrival speed</span></div><div class="kpi warn"><b>+${fmt.n(arr - sea, 1)} km/h</b><span>vs sea level</span></div><div class="kpi"><b>−${fmt.pct(1 - rho, 1)}</b><span>Drag drop</span></div><div class="kpi"><b>${a >= 1219 ? 'High-Alt Ball' : 'Standard Ball'}</b><span>ITF rule</span></div>`;
+  document.getElementById('cc-note').textContent = `ITF mandates lower-pressure high-altitude tennis balls above 1,219 m (4,000 ft).`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(0, 4000, 48, W - 24), sy = scale(sea * 0.94, serveRetainedKmh(v, 4000) * 1.04, 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let h = 0; h <= 4000; h += 200) pts.push(`${h === 0 ? 'M' : 'L'}${sx(h)},${sy(serveRetainedKmh(v, h))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(a), cy: sy(arr), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[ra, rv].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

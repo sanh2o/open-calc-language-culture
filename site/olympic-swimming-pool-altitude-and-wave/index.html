@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Paris 2024’s ‘Shallow’ Pool Looked Slow</title>
+<meta name="description" content="Did Paris 2024’s 2.15 m temporary swimming pool really cost Olympians world-record tenths of a second?">
+<meta property="og:title" content="Why Paris 2024’s ‘Shallow’ Pool Looked Slow">
+<meta property="og:description" content="Did Paris 2024’s 2.15 m temporary swimming pool really cost Olympians world-record tenths of a second?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #477 · Absurd sports, games, music &amp; pop-culture physics · KnowledgeAtlas · GLOBAL · US · AU · CN · FR</div>
+  <h1>Did Paris 2024’s 2.15 m temporary swimming pool really cost Olympians world-record tenths of a second?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Illustrative 100 m freestyle penalty (seconds) vs. pool depth (m)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">In elite swimming where gold vs. bronze is 0.08 s, even a tiny 0.5% bottom-bounce drag shifts podiums!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Pool depths &amp; illustrative 100 m freestyle time impact</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Fans at Paris 2024 noticed world records barely budged during the first nights of swimming and immediately pointed fingers at the floor: 2.15 m deep instead of Tokyo&#x27;s and Rio&#x27;s plush 3.0 m!</p><p>Why does depth matter? Waves pushed downward bounce straight back off concrete into the swimmer&#x27;s chest and legs — turning a 50 m pool into a slightly choppy bathtub.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>World Aquatics recommends 3.0 m depth for major fast championship pools, even though 2.0 m remains legal.</li><li>Also check pool <em>temperature</em> (25–28 °C): too warm fatigues sprinters; cool water keeps drag crisp.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { depthPenaltySec, totalTimeSec } from './js/model.js';
+renderChrome({"brandMain": "2.15 vs 3.0 m", "brandSub": "Pool-Depth Wave-Drag Audit", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.pools.map(p => ({ ...p, pen: depthPenaltySec(p.depth_m, data.base_100m_sec), tot: totalTimeSec(p.depth_m, data.base_100m_sec) }));
+document.getElementById('thesis').innerHTML = `In a <strong>47.0 s</strong> 100 m freestyle, an illustrative shallow-water wave-reflection model penalizes Paris 2024’s <strong>2.15 m</strong> floor by <strong>+${fmt.n(rows[2].pen, 2)} s</strong> vs. a 3.0 m championship tank — huge when medals are separated by 0.05 s!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>+${fmt.n(rows[0].pen, 2)} s</b><span>1.5 m community pool</span></div><div class="kpi warn"><b>+${fmt.n(rows[2].pen, 2)} s</b><span>Paris 2024 (2.15 m)</span></div><div class="kpi"><b>+${fmt.n(rows[3].pen, 2)} s</b><span>2.5 m standard</span></div><div class="kpi good"><b>0.00 s</b><span>3.0 m fast tank</span></div>`;
+const W = 680, H = 205, sx = scale(0, 0.75, 200, W - 70);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => { const y = 14 + i * 33; text(g, 192, y + 16, r.name, { 'text-anchor': 'end', 'font-size': 10 }); const b = svg('rect', { x: 200, y: y + 2, width: Math.max(3, sx(r.pen) - 200), height: 22, rx: 3, fill: r.pen > 0.35 ? COL.terra : r.pen > 0.1 ? COL.ochre : COL.sage }, g); text(g, sx(r.pen) + 6, y + 16, `+${fmt.n(r.pen, 2)} s (${fmt.n(r.tot, 2)}s)`, { class: 'lbl' }); hover(b, `<b>${r.name}</b><br>Illustrative penalty: +${fmt.n(r.pen, 2)} s`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Pool</th><th class="n">Depth (m)</th><th class="n">Est. Penalty</th><th class="n">100 m Time</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.depth_m.toFixed(2)}</td><td class="n">+${fmt.n(r.pen, 2)} s</td><td class="n">${fmt.n(r.tot, 2)} s</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

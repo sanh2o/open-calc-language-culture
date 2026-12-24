@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 710,
+    "slug": "theremin-lc-heterodyne-hand-capacitance-hz",
+    "title": "Theremin Math: How a 1 pF Hand Plays Sci-Fi Music",
+    "question": "How does waving your hand near an antenna — without touching a single wire — conjure spooky sci-fi vibrato across 3 octaves?",
+    "parent": "RetroEngineering",
+    "section": "AY",
+    "section_name": "Musical Instruments, Rhythm, Harmonics & Weird Audio Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "caps_pf": [
+    0,
+    0.25,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 744,
+    "slug": "yahtzee-five-of-a-kind-three-roll-odds",
+    "title": "Yahtzee Odds: How 3 Rolls Multiply Luck 60×",
+    "question": "Rolling five matching dice in ONE toss is a tiny 1-in-1,296 shot — so why do players nail Yahtzees all the time in just 3 rolls?",
+    "parent": "KnowledgeAtlas",
+    "section": "BC",
+    "section_name": "Cards, Dice, Chess, Brackets & Tabletop Probability",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rolls": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+  ]
+}

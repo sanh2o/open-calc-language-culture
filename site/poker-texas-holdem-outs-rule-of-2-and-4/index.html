@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Poker Rule of 4: Where the Shortcut Lies to You</title>
+<meta name="description" content="Every Texas Hold’em player multiplies outs × 4 on the flop — how accurate is that pub shortcut when you hold a monster 15-out draw?">
+<meta property="og:title" content="Poker Rule of 4: Where the Shortcut Lies to You">
+<meta property="og:description" content="Every Texas Hold’em player multiplies outs × 4 on the flop — how accurate is that pub shortcut when you hold a monster 15-out draw?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #743 · Cards, Dice, Chess, Brackets &amp; Tabletop Probability · KnowledgeAtlas · GLOBAL</div>
+  <h1>Every Texas Hold’em player multiplies outs × 4 on the flop — how accurate is that pub shortcut when you hold a monster 15-out draw?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Exact flop-to-river hit % vs Rule of 4 shortcut (1 → 18 outs)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">47 unseen cards after the flop; 46 unseen after the turn.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact draw odds vs Rule of 2 &amp; Rule of 4 error table</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why does Rule of 4 drift high past 9 outs? It double-counts the tiny probability of hitting BOTH turn AND river (o/47 × (o−1)/46)!</p><p>Refine it in 1 second: above 8 outs, use <strong>4×outs − (outs − 8)</strong> — nails 15 outs to 53% vs exact 54.1%!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>1–8 outs on flop: `4 × outs` is accurate within 1.5 percentage points!</li><li>Turn only (1 card left): `2.1 × outs` is nearly exact across the entire deck.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { turnProb, flopToRiverProb, rule4ErrPct } from './js/model.js';
+renderChrome({"brandMain": "P ≈ 4 · outs %", "brandSub": "Hold’em Outs", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.outs.map(o => ({ o, t: turnProb(o), fr: flopToRiverProb(o), r4: o * 4, err: rule4ErrPct(o) }));
+document.getElementById('thesis').innerHTML = `On a <strong>9-out flush draw</strong>, Rule of 4 nails <strong>36% vs exact ${fmt.pct(rows[4].fr, 1)}</strong> (+${fmt.n(rows[4].err, 1)} pt) — by <strong>15 outs</strong> it exaggerates <strong>60% vs exact ${fmt.pct(rows[6].fr, 1)}</strong> (+<strong>${fmt.n(rows[6].err, 1)} pts</strong>)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.pct(rows[3].fr, 1)}</b><span>8-out straight</span></div><div class="kpi good"><b>${fmt.pct(rows[4].fr, 1)}</b><span>9-out flush</span></div><div class="kpi warn"><b>${fmt.pct(rows[6].fr, 1)}</b><span>15-out monster</span></div><div class="kpi bad"><b>+${fmt.n(rows[7].err, 1)} pt</b><span>18-out bias</span></div>`;
+const W = 680, H = 205, sx = scale(1, 19, 56, W - 26), sy = scale(0, 0.78, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.o)},${sy(r.r4 / 100)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.2, 'stroke-dasharray': '5 3' }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.o)},${sy(r.fr)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Outs</th><th class="n">Turn %</th><th class="n">Exact F→R</th><th class="n">Rule of 4</th><th class="n">Bias</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.o}</td><td class="n">${fmt.pct(r.t, 1)}</td><td class="n">${fmt.pct(r.fr, 1)}</td><td class="n">${r.r4}%</td><td class="n">+${fmt.n(r.err, 1)} pt</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

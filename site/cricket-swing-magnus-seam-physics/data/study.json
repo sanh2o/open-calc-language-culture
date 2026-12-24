@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "num": 471,
+    "slug": "cricket-swing-magnus-seam-physics",
+    "title": "Cricket Swing & Reverse-Swing Physics",
+    "question": "Why does a battered old cricket ball suddenly swing the OPPOSITE way past 140 km/h?",
+    "parent": "KnowledgeAtlas",
+    "section": "AB",
+    "section_name": "Absurd sports, games, music & pop-culture physics",
+    "places": [
+      "IN",
+      "AU",
+      "GB",
+      "ZA",
+      "NZ",
+      "PK"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pitch_m": 20.12,
+  "mass_kg": 0.16,
+  "speeds": [
+    105,
+    120,
+    130,
+    140,
+    150,
+    155
+  ]
+}

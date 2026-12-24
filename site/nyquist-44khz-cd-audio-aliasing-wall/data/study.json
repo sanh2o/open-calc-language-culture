@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 605,
+    "slug": "nyquist-44khz-cd-audio-aliasing-wall",
+    "title": "Nyquist 44.1 kHz Audio & Aliasing Fold-Back",
+    "question": "Why did Sony & Philips pick 44,100 samples per second for CDs — and what weird phantom note appears if you sneak past 22,050 Hz?",
+    "parent": "TeraSurSync",
+    "section": "AO",
+    "section_name": "Wacky music, acoustics, tuning & psychoacoustics math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rates_khz": [
+    8,
+    16,
+    22.05,
+    44.1,
+    48,
+    96
+  ]
+}

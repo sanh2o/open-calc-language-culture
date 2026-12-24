@@ -1,0 +1,10 @@
+index,study_num,slug,param,value
+1,709,active-noise-cancelling-phase-shift-db,phases,1
+2,709,active-noise-cancelling-phase-shift-db,phases,3
+3,709,active-noise-cancelling-phase-shift-db,phases,5
+4,709,active-noise-cancelling-phase-shift-db,phases,10
+5,709,active-noise-cancelling-phase-shift-db,phases,20
+6,709,active-noise-cancelling-phase-shift-db,phases,30
+7,709,active-noise-cancelling-phase-shift-db,phases,60
+8,709,active-noise-cancelling-phase-shift-db,phases,120
+9,709,active-noise-cancelling-phase-shift-db,phases,180
