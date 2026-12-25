@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Wheat &amp; Chessboard: How 64 Doublings Dwarf Earth</title>
+<meta name="description" content="Slide across squares #1 → #64 to feel exponential growth kick in">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #886 · Scripts, Codes, Typography, Games, Sports Scoring &amp; Media Math</div>
+  <h1>Slide across squares #1 → #64 to feel exponential growth kick in</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Square number (1–64) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="1" max="64" step="1" value="44"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Log₁₀ cumulative metric tons across all 64 squares</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { grainsUpTo, tonsUpTo, worldYearsUpTo } from './js/model.js';
+renderChrome({"brandMain": "2⁶⁴ − 1 grains", "brandSub": "Wheat & Chessboard", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs = document.getElementById('r-s');
+function render() {
+  const sq = +rs.value, t = tonsUpTo(sq), y = worldYearsUpTo(sq);
+  document.getElementById('l-s').textContent = `Square #${sq}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${sq >= 54 ? 'bad' : 'good'}"><b>${t < 1000 ? t.toFixed(2) + ' t' : t.toExponential(2) + ' t'}</b><span>Cumulative tons</span></div><div class="kpi warn"><b>${y < 0.1 ? y.toExponential(1) : y.toFixed(2)} yr</b><span>World harvests</span></div><div class="kpi"><b>2^${sq}−1</b><span>Total grains</span></div><div class="kpi"><b>${sq < 64 ? '2^' + (64 - sq) + '× left' : 'Complete'}</b><span>Remaining</span></div>`;
+  document.getElementById('cc-note').textContent = `The single final square #64 holds literally MORE wheat than all 63 earlier squares combined (+1 grain)!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(1, 64, 48, W - 24), sy = scale(-8, 13, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, y1: sy(Math.log10(780e6)), x2: W - 24, y2: sy(Math.log10(780e6)), stroke: COL.terra, 'stroke-dasharray': '4 3' }, g);
+  let d = '';
+  for (let s = 1; s <= 64; s++) d += `${s === 1 ? 'M' : 'L'}${sx(s)},${sy(Math.log10(tonsUpTo(s)))}`;
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(sq), cy: sy(Math.log10(t)), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Chessboard square (1 → 64) — dashed = 1 yr world wheat (~780M t)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rs].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 888,
+    "slug": "film-aspect-ratio-letterbox-pixel-waste",
+    "title": "Aspect Ratios: How Much Screen Vanishes to Black Bars?",
+    "question": "When you watch an ultra-wide 2.39:1 movie on a 16:9 TV — or a vertical 9:16 Short on a laptop — how much screen turns black?",
+    "parent": "StudioVisual",
+    "section": "BQ",
+    "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "formats": [
+    {
+      "name": "Vertical Short (9:16)",
+      "ar": 0.5625
+    },
+    {
+      "name": "Square post (1:1)",
+      "ar": 1.0
+    },
+    {
+      "name": "Classic TV (4:3)",
+      "ar": 1.3333333333333333
+    },
+    {
+      "name": "IMAX film (1.43:1)",
+      "ar": 1.43
+    },
+    {
+      "name": "HD / 4K TV (16:9)",
+      "ar": 1.7777777777777777
+    },
+    {
+      "name": "CinemaScope (2.39:1)",
+      "ar": 2.39
+    }
+  ]
+}

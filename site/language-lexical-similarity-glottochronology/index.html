@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Glottochronology: How Fast Do Sister Languages Drift?</title>
+<meta name="description" content="If Hindi and Marathi (or Spanish and Italian) share 65% of core everyday words, how many centuries ago did they split?">
+<meta property="og:title" content="Glottochronology: How Fast Do Sister Languages Drift?">
+<meta property="og:description" content="If Hindi and Marathi (or Spanish and Italian) share 65% of core everyday words, how many centuries ago did they split?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #890 · Scripts, Codes, Typography, Games, Sports Scoring &amp; Media Math · BharataBhashaAtlas · IN · EU · GLOBAL</div>
+  <h1>If Hindi and Marathi (or Spanish and Italian) share 65% of core everyday words, how many centuries ago did they split?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Estimated divergence time (years) from shared Swadesh core vocabulary % (r = 0.81 / kyr)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative clock! Borrowing, taboo replacements, and sacred texts slow or speed real divergence dramatically.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Shared core cognate % mapped to approximate Swadesh separation years</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why do historical linguists hit a famous <strong>~8,000–10,000 year event horizon</strong>? Because after 10 millennia, shared core cognates shrink below ~2% — indistinguishable from pure accidental sound coincidences!</p><p>Modern Bayesian phylogenetic linguistics improves on raw Swadesh by letting every word class (pronouns, 'two', 'sun') decay at its own calibrated speed.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>c(t) = r^(2t)</strong>: after 10,000 years, barely <strong>~2%</strong> of core words stay cognate!</li><li>Icelandic drifts far slower than English — real cultural history bends the clock.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { sharedCognates, divergenceMillennia } from './js/model.js';
+renderChrome({"brandMain": "t = ln(c) / (2 ln r)", "brandSub": "Language Clock", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const t65 = divergenceMillennia(0.65) * 1000, t25 = divergenceMillennia(0.25) * 1000;
+document.getElementById('thesis').innerHTML = `Just like carbon-14 decay, Swadesh core words erode over time: <strong>65% shared</strong> points to <strong>~${Math.round(t65).toLocaleString()} yr</strong>; <strong>25% shared</strong> stretches to <strong>~${Math.round(t25).toLocaleString()} yr!</strong> Beyond ~8,000 yr, signal fades into noise!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.pct(sharedCognates(1), 0)}</b><span>Shared after 1,000 yr</span></div><div class="kpi warn"><b>${fmt.pct(sharedCognates(2), 0)}</b><span>Shared after 2,000 yr</span></div><div class="kpi bad"><b>${fmt.pct(sharedCognates(5), 1)}</b><span>Shared after 5,000 yr</span></div><div class="kpi bad"><b>${fmt.pct(sharedCognates(10), 1)}</b><span>After 10,000 yr!</span></div>`;
+const W = 680, H = 220, sy = scale(0, 6000, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.pairs.forEach((p, i) => {
+  const yrs = divergenceMillennia(p.c) * 1000, x = 58 + i * 100;
+  svg('rect', { x, y: sy(Math.min(6000, yrs)), width: 48, height: Math.max(2, 180 - sy(Math.min(6000, yrs))), rx: 3, fill: yrs > 3500 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `${Math.round(p.c * 100)}%`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(Math.min(6000, yrs)) - 5, `${(yrs / 1000).toFixed(1)}k`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Similarity Band</th><th class="n">Shared %</th><th class="n">Est. Years (r=0.81)</th><th class="n">Est. (r=0.86)</th></tr></thead><tbody>` + data.pairs.map(p => `<tr><td>${p.name}</td><td class="n">${Math.round(p.c * 100)}%</td><td class="n">${Math.round(divergenceMillennia(p.c, 0.81) * 1000).toLocaleString()} yr</td><td class="n">${Math.round(divergenceMillennia(p.c, 0.86) * 1000).toLocaleString()} yr</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

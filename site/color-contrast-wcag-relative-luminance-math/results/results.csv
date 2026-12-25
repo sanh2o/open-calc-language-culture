@@ -1,0 +1,7 @@
+name,fg,bg
+"Black on White","#000000","#FFFFFF"
+"Ink #1F272D / Paper","#1F272D","#F4F1EA"
+"Teal #1A6B6D / White","#1A6B6D","#FFFFFF"
+"#767676 / White (AA min)","#767676","#FFFFFF"
+"#777777 / White (fail!)","#777777","#FFFFFF"
+"Yellow / White (ouch)","#FFD700","#FFFFFF"

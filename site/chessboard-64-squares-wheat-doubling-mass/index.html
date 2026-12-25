@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Wheat &amp; Chessboard: How 64 Doublings Dwarf Earth</title>
+<meta name="description" content="If you put 1 grain of wheat on square #1 and double it on every square, which square finally passes ALL of humanity&#x27;s yearly harvest?">
+<meta property="og:title" content="Wheat &amp; Chessboard: How 64 Doublings Dwarf Earth">
+<meta property="og:description" content="If you put 1 grain of wheat on square #1 and double it on every square, which square finally passes ALL of humanity&#x27;s yearly harvest?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #886 · Scripts, Codes, Typography, Games, Sports Scoring &amp; Media Math · KnowledgeAtlas · IN · GLOBAL</div>
+  <h1>If you put 1 grain of wheat on square #1 and double it on every square, which square finally passes ALL of humanity&#x27;s yearly harvest?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Log₁₀(Metric tons of wheat cumulative) from square #10 → #64 (dashed = 1 yr world harvest)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">The ENTIRE first half of the board (squares 1–32) is just 279 tons — literally 0.00000002% of the grand total!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Cumulative grains, tons, and years of world wheat across 6 landmark squares</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every exponential story — Moore's Law, pandemics, compound interest, AI compute — starts painfully boring! On Square #32 you think you've mastered it (barely 280 tons). Then the <strong>second half of the chessboard</strong> erupts by 4 billion ×!</p><p>Ray Kurzweil popularized 'entering the second half of the chessboard' to describe technology curves suddenly turning vertical.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>The <strong>first 32 squares</strong> = ~279 tons; the <strong>final square alone</strong> = ~600 billion tons!</li><li>Whenever growth doubles steadily, expect the shocking leap on the <em>second half</em> of the timeline.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { grainsUpTo, tonsUpTo, worldYearsUpTo } from './js/model.js';
+renderChrome({"brandMain": "2⁶⁴ − 1 grains", "brandSub": "Wheat & Chessboard", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const t32 = tonsUpTo(32), t64 = tonsUpTo(64), y64 = worldYearsUpTo(64);
+document.getElementById('thesis').innerHTML = `After <strong>32 squares (half the board!)</strong>, you hold only <strong>${Math.round(t32)} tons</strong>. By <strong>square #64</strong>, it erupts to <strong>${fmt.n(t64 / 1e12, 2)} TRILLION tons</strong> — <strong>${Math.round(y64).toLocaleString()} YEARS</strong> of global wheat harvest!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${Math.round(t32)} t</b><span>First 32 squares</span></div><div class="kpi warn"><b>${fmt.n(tonsUpTo(54) / 1e9, 2)}B t</b><span>By square #54</span></div><div class="kpi bad"><b>${fmt.n(t64 / 1e12, 2)} T t</b><span>All 64 squares</span></div><div class="kpi bad"><b>${Math.round(y64).toLocaleString()} yr</b><span>Global wheat crops</span></div>`;
+const W = 680, H = 220, sy = scale(-5, 13, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 50, y1: sy(Math.log10(780e6)), x2: W - 20, y2: sy(Math.log10(780e6)), stroke: COL.terra, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, g);
+data.squares.forEach((sq, i) => {
+  const lt = Math.log10(tonsUpTo(sq.sq)), x = 44 + i * 92;
+  svg('rect', { x, y: Math.max(22, sy(lt)), width: 48, height: Math.max(2, 180 - Math.max(22, sy(lt))), rx: 3, fill: sq.sq >= 54 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `Sq #${sq.sq}`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Milestone</th><th class="n">Square</th><th class="n">Tons (cumulative)</th><th class="n">World Harvest Yrs</th></tr></thead><tbody>` + data.squares.map(sq => {
+  const t = tonsUpTo(sq.sq), y = worldYearsUpTo(sq.sq);
+  return `<tr><td>${sq.name}</td><td class="n">#${sq.sq}</td><td class="n">${t < 1000 ? t.toFixed(3) : Math.round(t).toExponential(2)}</td><td class="n">${y < 0.01 ? y.toExponential(1) : y.toFixed(2)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

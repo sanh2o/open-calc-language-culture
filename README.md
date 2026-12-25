@@ -1,12 +1,12 @@
-# Language, Education & Media Studies (70)
+# Language, Education & Media Studies (80)
 
-70 interactive open-data calculation studies covering translations, SMS character taxes, cinema loudness, admission selectivity, research integrity, chess Elo, penalties, and DLS curves.
+80 interactive open-data calculation studies covering translations, SMS character taxes, cinema loudness, admission selectivity, research integrity, chess Elo, penalties, and DLS curves.
 
 - **Live Scrollable Hub:** https://sanh2o.github.io/open-calc-language-culture/
 - **Portfolio Index:** https://sanh2o.github.io/
 - **Machine-readable Catalog:** `site/data/catalog.json`
 
-## Studies (70)
+## Studies (80)
 
 | # | Study | Question | Calculator |
 |---:|---|---|---|
@@ -80,7 +80,13 @@
 | #748 | [Rock-Paper-Scissors: Nash Defense vs Human Bias](https://sanh2o.github.io/open-calc-language-culture/rock-paper-scissors-nash-mixed-exploit-ev/) | Against a human who throws Rock 45% of the time, how brutally does pure Paper crush Nash’s safe 1/3-1/3-1/3 coin flip? | [rock-paper-scissors-nash-mixed-exploit-ev](https://sanh2o.github.io/open-calc-language-culture/rock-paper-scissors-nash-mixed-exploit-ev/calculator.html) |
 | #749 | [Catan 2d6 Pip Math: Why 6-8-5 Crushes 3-11-12](https://sanh2o.github.io/open-calc-language-culture/catan-2d6-settlement-pip-production-odds/) | Pick one settlement corner on a Catan board — how violently does choosing 6-8-5 instead of 3-11-12 tilt your entire game? | [catan-2d6-settlement-pip-production-odds](https://sanh2o.github.io/open-calc-language-culture/catan-2d6-settlement-pip-production-odds/calculator.html) |
 | #750 | [Blackjack Hi-Lo Counting: The +0.5% True-Count Line](https://sanh2o.github.io/open-calc-language-culture/blackjack-true-count-deck-penetration-edge/) | Exactly how high must a card counter’s running count climb before blackjack flips from house-losing to player-positive? | [blackjack-true-count-deck-penetration-edge](https://sanh2o.github.io/open-calc-language-culture/blackjack-true-count-deck-penetration-edge/calculator.html) |
-
-## License & Limits
-
-MIT License. All calculators use static client-side JavaScript and open benchmark parameters; each study includes a *What This Calculation Cannot Say* section in its `results/RESULTS.md`.
+| #881 | [Morse Code: Was Samuel Morse an Accidental Huffman Genius?](https://sanh2o.github.io/open-calc-language-culture/morse-code-dit-length-zipf-efficiency-audit/) | Before Claude Shannon was even born, how close did 1844 Morse code get to the theoretical speed limit of English? | [morse-code-dit-length-zipf-efficiency-audit](https://sanh2o.github.io/open-calc-language-culture/morse-code-dit-length-zipf-efficiency-audit/calculator.html) |
+| #882 | [Braille 6-Dot Math: Packing Full Language Into 6 Bits](https://sanh2o.github.io/open-calc-language-culture/braille-6-dot-64-cell-tactile-bandwidth/) | How can just 6 tiny raised bumps encode an entire alphabet, numbers, punctuation, math, AND music sheets by fingertip? | [braille-6-dot-64-cell-tactile-bandwidth](https://sanh2o.github.io/open-calc-language-culture/braille-6-dot-64-cell-tactile-bandwidth/calculator.html) |
+| #883 | [Typography Measure: Why 65 Characters Beats Full-Width](https://sanh2o.github.io/open-calc-language-culture/typography-line-length-65-char-readability/) | Why does a 180-character edge-to-edge desktop article exhaust your eyes — even when the font size is huge? | [typography-line-length-65-char-readability](https://sanh2o.github.io/open-calc-language-culture/typography-line-length-65-char-readability/calculator.html) |
+| #884 | [Tennis Scoring Magic: How 52% Points Wins 70% of Matches](https://sanh2o.github.io/open-calc-language-culture/tennis-deuce-win-probability-amplifier/) | If one player wins 'only' 54% of individual points in tennis, how can they crush their opponent 85% of the time in matches? | [tennis-deuce-win-probability-amplifier](https://sanh2o.github.io/open-calc-language-culture/tennis-deuce-win-probability-amplifier/calculator.html) |
+| #885 | [Scrabble Scores vs. Shannon Surprisal: Fair Pricing?](https://sanh2o.github.io/open-calc-language-culture/scrabble-tile-point-value-vs-frequency-gap/) | Did Alfred Butts actually nail Scrabble letter points using newspaper counts — or are Q, Z, and X underpriced? | [scrabble-tile-point-value-vs-frequency-gap](https://sanh2o.github.io/open-calc-language-culture/scrabble-tile-point-value-vs-frequency-gap/calculator.html) |
+| #886 | [Wheat & Chessboard: How 64 Doublings Dwarf Earth](https://sanh2o.github.io/open-calc-language-culture/chessboard-64-squares-wheat-doubling-mass/) | If you put 1 grain of wheat on square #1 and double it on every square, which square finally passes ALL of humanity's yearly harvest? | [chessboard-64-squares-wheat-doubling-mass](https://sanh2o.github.io/open-calc-language-culture/chessboard-64-squares-wheat-doubling-mass/calculator.html) |
+| #887 | [WCAG Color Contrast: Why '#777 on White' Fails](https://sanh2o.github.io/open-calc-language-culture/color-contrast-wcag-relative-luminance-math/) | Why does 'pure green' look way brighter than 'pure blue' — and what exact math decides readable web text? | [color-contrast-wcag-relative-luminance-math](https://sanh2o.github.io/open-calc-language-culture/color-contrast-wcag-relative-luminance-math/calculator.html) |
+| #888 | [Aspect Ratios: How Much Screen Vanishes to Black Bars?](https://sanh2o.github.io/open-calc-language-culture/film-aspect-ratio-letterbox-pixel-waste/) | When you watch an ultra-wide 2.39:1 movie on a 16:9 TV — or a vertical 9:16 Short on a laptop — how much screen turns black? | [film-aspect-ratio-letterbox-pixel-waste](https://sanh2o.github.io/open-calc-language-culture/film-aspect-ratio-letterbox-pixel-waste/calculator.html) |
+| #889 | [Round-Robin vs. Knockout: The Quadratic Scheduling Wall](https://sanh2o.github.io/open-calc-language-culture/sports-round-robin-vs-knockout-games-math/) | If you double a sports league from 10 teams to 20 teams, why does a single-elimination bracket add just 10 games — yet a round-robin explodes by 145? | [sports-round-robin-vs-knockout-games-math](https://sanh2o.github.io/open-calc-language-culture/sports-round-robin-vs-knockout-games-math/calculator.html) |
+| #890 | [Glottochronology: How Fast Do Sister Languages Drift?](https://sanh2o.github.io/open-calc-language-culture/language-lexical-similarity-glottochronology/) | If Hindi and Marathi (or Spanish and Italian) share 65% of core everyday words, how many centuries ago did they split? | [language-lexical-similarity-glottochronology](https://sanh2o.github.io/open-calc-language-culture/language-lexical-similarity-glottochronology/calculator.html) |

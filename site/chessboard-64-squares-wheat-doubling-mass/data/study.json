@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "num": 886,
+    "slug": "chessboard-64-squares-wheat-doubling-mass",
+    "title": "Wheat & Chessboard: How 64 Doublings Dwarf Earth",
+    "question": "If you put 1 grain of wheat on square #1 and double it on every square, which square finally passes ALL of humanity's yearly harvest?",
+    "parent": "KnowledgeAtlas",
+    "section": "BQ",
+    "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+    "places": [
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "squares": [
+    {
+      "name": "Square #10 (1 pouch)",
+      "sq": 10
+    },
+    {
+      "name": "Square #20 (1 pallet)",
+      "sq": 20
+    },
+    {
+      "name": "Square #32 (1st half!)",
+      "sq": 32
+    },
+    {
+      "name": "Square #40 (71k tons)",
+      "sq": 40
+    },
+    {
+      "name": "Square #50 (73M tons)",
+      "sq": 50
+    },
+    {
+      "name": "Square #54 (1.5× world yr)",
+      "sq": 54
+    },
+    {
+      "name": "Square #64 (full board)",
+      "sq": 64
+    }
+  ]
+}

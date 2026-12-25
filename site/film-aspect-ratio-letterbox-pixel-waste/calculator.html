@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Aspect Ratios: How Much Screen Vanishes to Black Bars?</title>
+<meta name="description" content="Choose display aspect ratio and content aspect ratio to visualize the fit">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #888 · Scripts, Codes, Typography, Games, Sports Scoring &amp; Media Math</div>
+  <h1>Choose display aspect ratio and content aspect ratio to visualize the fit</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Screen ratio <span class="v" id="l-s"></span></label><select id="s-sc"><option value="1.778">16:9 TV / Laptop</option><option value="0.5625">9:16 Phone portrait</option><option value="2.333">21:9 Ultrawide</option><option value="1.333">4:3 iPad / Classic</option></select></div>
+<div class="ctl"><label>Content ratio <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0.50" max="2.80" step="0.02" value="2.39"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Live proportional preview: lit video frame inside black-bar screen</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { activeAreaFrac, blackBarPct, cropLossPct } from './js/model.js';
+renderChrome({"brandMain": "Active = min(s/c, c/s)", "brandSub": "Letterbox Waste", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ssc = document.getElementById('s-sc'), rc = document.getElementById('r-c');
+function render() {
+  const sar = +ssc.value, car = +rc.value;
+  const act = activeAreaFrac(sar, car), bar = blackBarPct(sar, car);
+  document.getElementById('l-s').textContent = `${sar.toFixed(2)}:1`;
+  document.getElementById('l-c').textContent = `${car.toFixed(2)}:1`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${act > 0.8 ? 'good' : act < 0.6 ? 'bad' : 'warn'}"><b>${fmt.pct(act, 1)}</b><span>Screen filled</span></div><div class="kpi bad"><b>${fmt.pct(bar, 1)}</b><span>Black bars / crop</span></div><div class="kpi"><b>${car > sar ? 'Letterbox' : car < sar ? 'Pillarbox' : 'Exact Fit'}</b><span>Bar type</span></div><div class="kpi"><b>${(sar / car).toFixed(2)}×</b><span>Ratio mismatch</span></div>`;
+  document.getElementById('cc-note').textContent = `A 4K TV (8.3 MP) lights only ${(8.3 * act).toFixed(2)} megapixels on this video!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 190;
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  // Fit outer screen inside 420x150 box
+  const maxW = 420, maxH = 148;
+  let sw = maxW, sh = sw / sar;
+  if (sh > maxH) { sh = maxH; sw = sh * sar; }
+  const sx0 = (W - sw) / 2, sy0 = (H - sh) / 2;
+  svg('rect', { x: sx0, y: sy0, width: sw, height: sh, fill: '#1F272D', rx: 4 }, g);
+  let cw = sw, ch = cw / car;
+  if (ch > sh) { ch = sh; cw = ch * car; }
+  svg('rect', { x: sx0 + (sw - cw) / 2, y: sy0 + (sh - ch) / 2, width: cw, height: ch, fill: COL.teal, rx: 2 }, g);
+  text(g, W / 2, H / 2 + 5, `${fmt.pct(act, 1)} lit`, { 'text-anchor': 'middle', 'font-size': 13, fill: '#fff', 'font-weight': 700 });
+}
+[ssc, rc].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "num": 885,
+    "slug": "scrabble-tile-point-value-vs-frequency-gap",
+    "title": "Scrabble Scores vs. Shannon Surprisal: Fair Pricing?",
+    "question": "Did Alfred Butts actually nail Scrabble letter points using newspaper counts — or are Q, Z, and X underpriced?",
+    "parent": "BharataBhashaAtlas",
+    "section": "BQ",
+    "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+    "places": [
+      "US",
+      "GB",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tiles": [
+    {
+      "ch": "E",
+      "freq": 0.127,
+      "pts": 1,
+      "cnt": 12
+    },
+    {
+      "ch": "A",
+      "freq": 0.082,
+      "pts": 1,
+      "cnt": 9
+    },
+    {
+      "ch": "S",
+      "freq": 0.063,
+      "pts": 1,
+      "cnt": 4
+    },
+    {
+      "ch": "D",
+      "freq": 0.043,
+      "pts": 2,
+      "cnt": 4
+    },
+    {
+      "ch": "C",
+      "freq": 0.028,
+      "pts": 3,
+      "cnt": 2
+    },
+    {
+      "ch": "H",
+      "freq": 0.061,
+      "pts": 4,
+      "cnt": 2
+    },
+    {
+      "ch": "K",
+      "freq": 0.008,
+      "pts": 5,
+      "cnt": 1
+    },
+    {
+      "ch": "J",
+      "freq": 0.0015,
+      "pts": 8,
+      "cnt": 1
+    },
+    {
+      "ch": "X",
+      "freq": 0.0015,
+      "pts": 8,
+      "cnt": 1
+    },
+    {
+      "ch": "Q",
+      "freq": 0.00095,
+      "pts": 10,
+      "cnt": 1
+    },
+    {
+      "ch": "Z",
+      "freq": 0.00074,
+      "pts": 10,
+      "cnt": 1
+    }
+  ]
+}

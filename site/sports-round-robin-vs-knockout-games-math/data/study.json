@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 889,
+    "slug": "sports-round-robin-vs-knockout-games-math",
+    "title": "Round-Robin vs. Knockout: The Quadratic Scheduling Wall",
+    "question": "If you double a sports league from 10 teams to 20 teams, why does a single-elimination bracket add just 10 games — yet a round-robin explodes by 145?",
+    "parent": "KnowledgeAtlas",
+    "section": "BQ",
+    "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sizes": [
+    {
+      "name": "8 teams (mini)",
+      "n": 8
+    },
+    {
+      "name": "10 teams (IPL)",
+      "n": 10
+    },
+    {
+      "name": "16 teams (Euros)",
+      "n": 16
+    },
+    {
+      "name": "20 teams (EPL)",
+      "n": 20
+    },
+    {
+      "name": "32 teams (WC)",
+      "n": 32
+    },
+    {
+      "name": "48 teams (WC26)",
+      "n": 48
+    }
+  ]
+}

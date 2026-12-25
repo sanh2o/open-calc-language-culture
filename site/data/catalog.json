@@ -1,9 +1,9 @@
 {
   "schema": "open-calc-theme-v1",
-  "repo": "sanh2o/open-calc-language-culture",
+  "repo": "open-calc-language-culture",
   "theme": "Language, education & media",
-  "title": "Language, Education & Media Studies (70)",
-  "count": 70,
+  "title": "Language, Education & Media Studies (80)",
+  "count": 80,
   "studies": [
     {
       "num": 185,
@@ -1754,6 +1754,264 @@
       "tone": "plum",
       "status": "published",
       "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 881,
+      "slug": "morse-code-dit-length-zipf-efficiency-audit",
+      "chunk": 79,
+      "section": "BQ",
+      "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+      "title": "Morse Code: Was Samuel Morse an Accidental Huffman Genius?",
+      "question": "Before Claude Shannon was even born, how close did 1844 Morse code get to the theoretical speed limit of English?",
+      "hook": "Samuel Morse counted printer type bins in Philadelphia! Giving ‘E’ 1 dit and ‘T’ 1 dah puts",
+      "key_stat": "Samuel Morse counted printer type bins in Philadelphia! Giving ‘E’ 1 dit and ‘T’ 1 dah puts average English letter cost at ~5.5 dits (including intra-letter gaps) — beating fixed-length 5-bit-equivalent encoding by ~32%!",
+      "blurb": "Measures exact International Morse dit-duration of English letters weighted by frequency against a naive fixed-length uniform code.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 882,
+      "slug": "braille-6-dot-64-cell-tactile-bandwidth",
+      "chunk": 79,
+      "section": "BQ",
+      "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+      "title": "Braille 6-Dot Math: Packing Full Language Into 6 Bits",
+      "question": "How can just 6 tiny raised bumps encode an entire alphabet, numbers, punctuation, math, AND music sheets by fingertip?",
+      "hook": "Six binary dot positions hold 2⁶ = 64 states (63 raised + 1 blank space)! Adding shift prefixes",
+      "key_stat": "Six binary dot positions hold 2⁶ = 64 states (63 raised + 1 blank space)! Adding shift prefixes (capital, number) stretches 6 bits indefinitely — and Grade 2 contracted Braille cuts book thickness & page count by ~25–30%!",
+      "blurb": "Exact binary combinatorics of 6-dot (64-cell) and 8-dot (256-cell) Braille, showing Grade 1 vs. Grade 2 contracted reading speed and page volume.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 883,
+      "slug": "typography-line-length-65-char-readability",
+      "chunk": 79,
+      "section": "BQ",
+      "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+      "title": "Typography Measure: Why 65 Characters Beats Full-Width",
+      "question": "Why does a 180-character edge-to-edge desktop article exhaust your eyes — even when the font size is huge?",
+      "hook": "Classic print typography (Bringhurst) targets 45–75 characters per line (~66 ch ideal)! On a",
+      "key_stat": "Classic print typography (Bringhurst) targets 45–75 characters per line (~66 ch ideal)! On a 1920 px wide screen at 16 px font, full-width runs ~210 characters — creating a 19° eye return-sweep angle that causes line-skipping errors!",
+      "blurb": "Calculates characters-per-line (measure), visual return-sweep angle (deg), and recommended max-width CSS px from font size and reading distance.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 884,
+      "slug": "tennis-deuce-win-probability-amplifier",
+      "chunk": 79,
+      "section": "BQ",
+      "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+      "title": "Tennis Scoring Magic: How 52% Points Wins 70% of Matches",
+      "question": "If one player wins 'only' 54% of individual points in tennis, how can they crush their opponent 85% of the time in matches?",
+      "hook": "Nested scoring (point → game → set → match) acts as a MASSIVE probability amplifier! Winning",
+      "key_stat": "Nested scoring (point → game → set → match) acts as a MASSIVE probability amplifier! Winning 55% of points jumps to 62% of games, 73% of sets, and 88%+ of best-of-5 Grand Slam matches!",
+      "blurb": "Exact recursive Markov scoring engine mapping point win probability p through deuce game, 6-game set, and best-of-3 / best-of-5 match win odds.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "AU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 885,
+      "slug": "scrabble-tile-point-value-vs-frequency-gap",
+      "chunk": 79,
+      "section": "BQ",
+      "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+      "title": "Scrabble Scores vs. Shannon Surprisal: Fair Pricing?",
+      "question": "Did Alfred Butts actually nail Scrabble letter points using newspaper counts — or are Q, Z, and X underpriced?",
+      "hook": "Shannon self-information I = −log₂(p) matches English Scrabble scores remarkably tightly (r ≈",
+      "key_stat": "Shannon self-information I = −log₂(p) matches English Scrabble scores remarkably tightly (r ≈ 0.90!) — yet ‘S’ (1 pt, ultra-valuable hook!) and ‘Q/Z’ (10 pts = ~10 bits!) show clever game-design nudges!",
+      "blurb": "Compares official English Scrabble tile point values and tile counts directly against Shannon self-information I = −log₂(p) bits.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "US",
+        "GB",
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 886,
+      "slug": "chessboard-64-squares-wheat-doubling-mass",
+      "chunk": 79,
+      "section": "BQ",
+      "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+      "title": "Wheat & Chessboard: How 64 Doublings Dwarf Earth",
+      "question": "If you put 1 grain of wheat on square #1 and double it on every square, which square finally passes ALL of humanity's yearly harvest?",
+      "hook": "One wheat grain weighs ~0.065 g! Square #40 alone holds ~35,700 tons, square #54 crosses the",
+      "key_stat": "One wheat grain weighs ~0.065 g! Square #40 alone holds ~35,700 tons, square #54 crosses the entire 780M t global annual harvest — and all 64 squares total 18.45 quintillion grains ≈ 1.2 TRILLION metric tons (~1,537 YEARS of world wheat!)",
+      "blurb": "Exact BigInt geometric-series calculator for the classic Indian chessboard doubling legend converting square N into grain count, metric tons, and years of world wheat.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 887,
+      "slug": "color-contrast-wcag-relative-luminance-math",
+      "chunk": 79,
+      "section": "BQ",
+      "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+      "title": "WCAG Color Contrast: Why '#777 on White' Fails",
+      "question": "Why does 'pure green' look way brighter than 'pure blue' — and what exact math decides readable web text?",
+      "hook": "WCAG relative luminance weights sRGB channels as 0.2126·R + 0.7152·G + 0.0722·B after gamma",
+      "key_stat": "WCAG relative luminance weights sRGB channels as 0.2126·R + 0.7152·G + 0.0722·B after gamma linearization! Pure green (#00FF00) radiates 10× more human brightness than pure blue (#0000FF) — and ‘#777’ on white hits 4.48:1, barely failing AA (4.5:1)!",
+      "blurb": "Exact W3C WCAG 2.1 relative-luminance and contrast-ratio calculator evaluating text/background pairs against AA (4.5:1), AA-Large (3.0:1), and AAA (7.0:1).",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 888,
+      "slug": "film-aspect-ratio-letterbox-pixel-waste",
+      "chunk": 79,
+      "section": "BQ",
+      "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+      "title": "Aspect Ratios: How Much Screen Vanishes to Black Bars?",
+      "question": "When you watch an ultra-wide 2.39:1 movie on a 16:9 TV — or a vertical 9:16 Short on a laptop — how much screen turns black?",
+      "hook": "Fraction of pixels actually lit equals min(R_screen / R_content, R_content / R_screen)! A",
+      "key_stat": "Fraction of pixels actually lit equals min(R_screen / R_content, R_content / R_screen)! A 2.39:1 cinema film blacks out 25.6% of a 16:9 TV — and a 9:16 vertical Short wastes 68.4% of a widescreen monitor!",
+      "blurb": "Exact letterbox/pillarbox screen-fill and black-bar pixel-waste calculator across classic 4:3, 16:9, 2.39:1 scope, IMAX 1.43:1, and 9:16 vertical video.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 889,
+      "slug": "sports-round-robin-vs-knockout-games-math",
+      "chunk": 79,
+      "section": "BQ",
+      "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+      "title": "Round-Robin vs. Knockout: The Quadratic Scheduling Wall",
+      "question": "If you double a sports league from 10 teams to 20 teams, why does a single-elimination bracket add just 10 games — yet a round-robin explodes by 145?",
+      "hook": "Knockout needs strictly N − 1 matches (every match eliminates 1 team!), while single",
+      "key_stat": "Knockout needs strictly N − 1 matches (every match eliminates 1 team!), while single round-robin explodes quadratically as N(N−1)/2! At 32 teams: knockout plays 31 games; single round-robin demands 496 (16× more!)",
+      "blurb": "Compares total match counts and scheduling rounds across single-elimination, double-elimination, Swiss, single round-robin, and home-and-away leagues.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 890,
+      "slug": "language-lexical-similarity-glottochronology",
+      "chunk": 79,
+      "section": "BQ",
+      "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+      "title": "Glottochronology: How Fast Do Sister Languages Drift?",
+      "question": "If Hindi and Marathi (or Spanish and Italian) share 65% of core everyday words, how many centuries ago did they split?",
+      "hook": "Morris Swadesh’s exponential retention model c = r^(2t) (r ≈ 0.81 per 1,000 yr!) predicts 66%",
+      "key_stat": "Morris Swadesh’s exponential retention model c = r^(2t) (r ≈ 0.81 per 1,000 yr!) predicts 66% shared core vocabulary after 1,000 yr, 43% after 2,000 yr — and just 1.9% after 10,000 yr (explaining the 'deep-time wall' in linguistics!)",
+      "blurb": "Swadesh glottochronology exponential-decay clock converting shared core cognate fraction into estimated divergence millennia (with wide caveats!).",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "IN",
+        "EU",
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
       "tab_labels": [
         "Overview",
         "Calculator",

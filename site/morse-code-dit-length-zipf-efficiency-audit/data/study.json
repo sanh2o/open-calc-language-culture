@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "num": 881,
+    "slug": "morse-code-dit-length-zipf-efficiency-audit",
+    "title": "Morse Code: Was Samuel Morse an Accidental Huffman Genius?",
+    "question": "Before Claude Shannon was even born, how close did 1844 Morse code get to the theoretical speed limit of English?",
+    "parent": "BharataBhashaAtlas",
+    "section": "BQ",
+    "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "letters": [
+    {
+      "ch": "E",
+      "freq": 0.127,
+      "code": "."
+    },
+    {
+      "ch": "T",
+      "freq": 0.091,
+      "code": "-"
+    },
+    {
+      "ch": "A",
+      "freq": 0.082,
+      "code": ".-"
+    },
+    {
+      "ch": "O",
+      "freq": 0.075,
+      "code": "---"
+    },
+    {
+      "ch": "I",
+      "freq": 0.07,
+      "code": ".."
+    },
+    {
+      "ch": "N",
+      "freq": 0.067,
+      "code": "-."
+    },
+    {
+      "ch": "S",
+      "freq": 0.063,
+      "code": "..."
+    },
+    {
+      "ch": "R",
+      "freq": 0.06,
+      "code": ".-."
+    },
+    {
+      "ch": "Q",
+      "freq": 0.001,
+      "code": "--.-"
+    },
+    {
+      "ch": "Z",
+      "freq": 0.0007,
+      "code": "--.."
+    }
+  ]
+}

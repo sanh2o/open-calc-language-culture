@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 882,
+    "slug": "braille-6-dot-64-cell-tactile-bandwidth",
+    "title": "Braille 6-Dot Math: Packing Full Language Into 6 Bits",
+    "question": "How can just 6 tiny raised bumps encode an entire alphabet, numbers, punctuation, math, AND music sheets by fingertip?",
+    "parent": "BharataBhashaAtlas",
+    "section": "BQ",
+    "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "formats": [
+    {
+      "name": "5-dot Baudot (1870)",
+      "dots": 5,
+      "wpm": 60
+    },
+    {
+      "name": "6-dot Braille (Gr 1)",
+      "dots": 6,
+      "wpm": 90
+    },
+    {
+      "name": "6-dot Braille (Gr 2)",
+      "dots": 6,
+      "wpm": 125
+    },
+    {
+      "name": "8-dot Computer Br.",
+      "dots": 8,
+      "wpm": 115
+    },
+    {
+      "name": "ASCII (7-bit)",
+      "dots": 7,
+      "wpm": 250
+    },
+    {
+      "name": "Visual Byte (8-bit)",
+      "dots": 8,
+      "wpm": 250
+    }
+  ]
+}

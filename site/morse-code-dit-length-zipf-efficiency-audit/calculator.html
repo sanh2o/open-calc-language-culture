@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Morse Code: Was Samuel Morse an Accidental Huffman Genius?</title>
+<meta name="description" content="Dial operator speed (WPM) using standard 50-dit &#x27;PARIS&#x27; timing">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #881 · Scripts, Codes, Typography, Games, Sports Scoring &amp; Media Math</div>
+  <h1>Dial operator speed (WPM) using standard 50-dit &#x27;PARIS&#x27; timing</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Speed (PARIS WPM) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="5" max="45" step="1" value="20"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Transmission time (ms) per letter at your chosen WPM speed</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { morseDits, parisWpmToDitMs } from './js/model.js';
+renderChrome({"brandMain": "E = 1 dit · T = 10 dits", "brandSub": "Morse Compression", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rw = document.getElementById('r-w');
+function render() {
+  const wpm = +rw.value, ditMs = parisWpmToDitMs(wpm);
+  document.getElementById('l-w').textContent = `${wpm} WPM`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${ditMs.toFixed(0)} ms</b><span>1 dot (dit)</span></div><div class="kpi"><b>${(ditMs * 3).toFixed(0)} ms</b><span>1 dash (dah)</span></div><div class="kpi warn"><b>${(ditMs * 13).toFixed(0)} ms</b><span>Letter 'Q'</span></div><div class="kpi"><b>${((wpm * 50) / 60).toFixed(1)}/s</b><span>Dits per sec</span></div>`;
+  document.getElementById('cc-note').textContent = `Standard telegraph formula: dit length (ms) = 1,200 ÷ WPM (based on 'PARIS' = exactly 50 dits)!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, mx = morseDits('--.-') * ditMs * 1.1;
+  const sy = scale(0, mx, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  data.letters.forEach((l, i) => {
+    const ms = morseDits(l.code) * ditMs, x = 40 + i * 50;
+    svg('rect', { x, y: sy(ms), width: 32, height: Math.max(2, 145 - sy(ms)), rx: 3, fill: l.ch === 'Q' || l.ch === 'Z' ? COL.terra : COL.teal }, g);
+    text(g, x + 16, 162, l.ch, { 'text-anchor': 'middle', 'font-size': 10 });
+  });
+}
+[rw].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Round-Robin vs. Knockout: The Quadratic Scheduling Wall</title>
+<meta name="description" content="If you double a sports league from 10 teams to 20 teams, why does a single-elimination bracket add just 10 games — yet a round-robin explodes by 145?">
+<meta property="og:title" content="Round-Robin vs. Knockout: The Quadratic Scheduling Wall">
+<meta property="og:description" content="If you double a sports league from 10 teams to 20 teams, why does a single-elimination bracket add just 10 games — yet a round-robin explodes by 145?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #889 · Scripts, Codes, Typography, Games, Sports Scoring &amp; Media Math · KnowledgeAtlas · GLOBAL · IN · US · EU</div>
+  <h1>If you double a sports league from 10 teams to 20 teams, why does a single-elimination bracket add just 10 games — yet a round-robin explodes by 145?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total matches required: single round-robin (terracotta) vs. Swiss (ochre) vs. knockout (teal)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Why FIFA&#x27;s 48-team World Cup can&#x27;t run a round-robin: 1,128 games would take over a year to play!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Total match counts across 5 tournament formats (N = 8 → 48 teams)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time someone designs a league, they run straight into computer science complexity classes! <strong>Knockout = O(N)</strong>, <strong>Swiss = O(N log N)</strong>, and <strong>Round-Robin = O(N²)</strong>!</p><p>That is literally why UEFA Champions League swapped old group stages for a Swiss-style table in 2024–25: more top matchups without quadratic match bloat.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Knockout = N−1</strong> · <strong>Swiss ≈ ½ N log₂N</strong> · <strong>Round-Robin = ½ N(N−1)</strong>!</li><li>Even 48 teams takes 1,128 games for a single round-robin — vs. 47 for pure knockout!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { knockoutGames, doubleElimMax, roundRobinGames, swissGames } from './js/model.js';
+renderChrome({"brandMain": "N(N−1)/2 vs. N−1", "brandSub": "Tournament Math", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rr32 = roundRobinGames(32, 1), ko32 = knockoutGames(32);
+document.getElementById('thesis').innerHTML = `At <strong>32 teams</strong>: single-elimination plays just <strong>${ko32} games</strong>, Swiss needs <strong>${swissGames(32)}</strong>, and single round-robin explodes to <strong>${rr32} games</strong> (${fmt.n(rr32 / ko32, 0)}× larger!) — double round-robin hits <strong>${rr32 * 2}!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>31</b><span>Knockout (32 teams)</span></div><div class="kpi warn"><b>${swissGames(32)}</b><span>Swiss (32 teams)</span></div><div class="kpi bad"><b>496</b><span>Single RR (32 teams)</span></div><div class="kpi bad"><b>1,128</b><span>Single RR (48 teams)</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1200, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.sizes.forEach((s, i) => {
+  const x = 58 + i * 100;
+  svg('rect', { x, y: sy(roundRobinGames(s.n)), width: 20, height: Math.max(2, 180 - sy(roundRobinGames(s.n))), fill: COL.terra }, g);
+  svg('rect', { x: x + 22, y: sy(swissGames(s.n)), width: 20, height: Math.max(2, 180 - sy(swissGames(s.n))), fill: COL.ochre }, g);
+  svg('rect', { x: x + 44, y: sy(knockoutGames(s.n)), width: 20, height: Math.max(2, 180 - sy(knockoutGames(s.n))), fill: COL.teal }, g);
+  text(g, x + 32, 198, `${s.n}t`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Size</th><th class="n">Knockout</th><th class="n">Double Elim</th><th class="n">Swiss</th><th class="n">Single RR</th><th class="n">Home &amp; Away</th></tr></thead><tbody>` + data.sizes.map(s => `<tr><td>${s.name}</td><td class="n">${knockoutGames(s.n)}</td><td class="n">${doubleElimMax(s.n)}</td><td class="n">${swissGames(s.n)}</td><td class="n">${roundRobinGames(s.n, 1)}</td><td class="n">${roundRobinGames(s.n, 2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

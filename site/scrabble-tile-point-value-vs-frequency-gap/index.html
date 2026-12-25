@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Scrabble Scores vs. Shannon Surprisal: Fair Pricing?</title>
+<meta name="description" content="Did Alfred Butts actually nail Scrabble letter points using newspaper counts — or are Q, Z, and X underpriced?">
+<meta property="og:title" content="Scrabble Scores vs. Shannon Surprisal: Fair Pricing?">
+<meta property="og:description" content="Did Alfred Butts actually nail Scrabble letter points using newspaper counts — or are Q, Z, and X underpriced?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #885 · Scripts, Codes, Typography, Games, Sports Scoring &amp; Media Math · BharataBhashaAtlas · US · GB · GLOBAL</div>
+  <h1>Did Alfred Butts actually nail Scrabble letter points using newspaper counts — or are Q, Z, and X underpriced?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Actual Scrabble points (teal) vs. Shannon surprisal −log₂(p) bits (ochre)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">1 bit of rarity maps almost 1-for-1 to 1 point on the wooden tile — except ‘H’ and ‘Q/Z’!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Official English Scrabble points, bag count, frequency %, and Shannon bits</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every classic Scrabble player knows <strong>'S' is massively undervalued at 1 point</strong> because it turns almost any noun into a plural hook across two words at once — something pure single-letter frequency ignores!</p><p>Meanwhile 'Q' is famously risky (10 pts) because it depends almost exclusively on drawing 'U' or memorizing 2-letter oddballs like QI.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>−log₂(p) ≈ Scrabble Points!</strong> 1 bit of rarity equals ~1 point on the wooden tile.</li><li>Single-letter stats miss <strong>hook value</strong> — why 'S' (1 pt) is actually worth a small fortune!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { surprisalBits, bagShare } from './js/model.js';
+renderChrome({"brandMain": "I = −log₂(p_letter)", "brandSub": "Scrabble Surprisal", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const qBits = surprisalBits(0.00095), eBits = surprisalBits(0.127);
+document.getElementById('thesis').innerHTML = `In 1938, architect Alfred Butts tallied <em>New York Times</em> front pages — matching <strong>Shannon surprisal −log₂(p)</strong> remarkably well! <strong>Q</strong> holds <strong>${qBits.toFixed(1)} bits → 10 pts</strong>; <strong>E</strong> holds <strong>${eBits.toFixed(1)} bits → 1 pt!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${eBits.toFixed(1)} bits</b><span>E surprisal (1 pt)</span></div><div class="kpi warn"><b>${qBits.toFixed(1)} bits</b><span>Q surprisal (10 pts)</span></div><div class="kpi"><b>100 tiles</b><span>Standard EN bag</span></div><div class="kpi bad"><b>10 pts</b><span>Q / Z max value</span></div>`;
+const W = 680, H = 220, sy = scale(0, 12, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.tiles.forEach((t, i) => {
+  const b = surprisalBits(t.freq), x = 36 + i * 58;
+  svg('rect', { x, y: sy(t.pts), width: 20, height: Math.max(2, 180 - sy(t.pts)), rx: 2, fill: COL.teal }, g);
+  svg('rect', { x: x + 22, y: sy(b), width: 20, height: Math.max(2, 180 - sy(b)), rx: 2, fill: COL.ochre }, g);
+  text(g, x + 21, 198, t.ch, { 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Tile</th><th class="n">Bag #</th><th class="n">Freq %</th><th class="n">Scrabble Pts</th><th class="n">−log₂(p) bits</th></tr></thead><tbody>` + data.tiles.map(t => `<tr><td><strong>${t.ch}</strong></td><td class="n">${t.cnt}</td><td class="n">${(t.freq * 100).toFixed(2)}%</td><td class="n">${t.pts}</td><td class="n">${surprisalBits(t.freq).toFixed(2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

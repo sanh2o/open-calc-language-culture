@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Braille 6-Dot Math: Packing Full Language Into 6 Bits</title>
+<meta name="description" content="How can just 6 tiny raised bumps encode an entire alphabet, numbers, punctuation, math, AND music sheets by fingertip?">
+<meta property="og:title" content="Braille 6-Dot Math: Packing Full Language Into 6 Bits">
+<meta property="og:description" content="How can just 6 tiny raised bumps encode an entire alphabet, numbers, punctuation, math, AND music sheets by fingertip?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #882 · Scripts, Codes, Typography, Games, Sports Scoring &amp; Media Math · BharataBhashaAtlas · GLOBAL · IN · US · EU</div>
+  <h1>How can just 6 tiny raised bumps encode an entire alphabet, numbers, punctuation, math, AND music sheets by fingertip?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total distinct symbol states (log₂ = dots!) — 6 dots = 64, 8 dots = 256!</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Louis Braille invented a complete 6-bit binary encoding in 1824 at age 15 — before telegraphy!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Combinatorial capacity, expansion ratio, and tactile throughput benchmarks</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>At age 15, Louis Braille compressed a messy 12-dot military night-writing code down to a <strong>6-dot tactile matrix that fits perfectly under one human fingertip pad</strong> — inventing binary fixed-width character encoding decades ahead of computers!</p><p>Each extra dot doubles the codebook size exponentially: 6 dots = 64, 8 dots = 256 (matching modern Unicode Braille block U+2800–U+28FF!).</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>2⁶ = 64 cells</strong> fits neatly under one fingertip — invented by a 15-year-old in 1824!</li><li>Grade 2 contractions save ~25% of physical paper volume across multi-volume books.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { cellStates, effectivePages, infoBitsPerSec } from './js/model.js';
+renderChrome({"brandMain": "2⁶ = 64 cells", "brandSub": "Braille Combinatorics", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const s6 = cellStates(6), s8 = cellStates(8);
+document.getElementById('thesis').innerHTML = `A <strong>6-dot Braille cell</strong> yields <strong>${s6} distinct patterns</strong> (63 raised + blank space!). Upgrading to <strong>8-dot computer Braille</strong> quadruples capacity to <strong>${s8} cells</strong> — matching an entire byte!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>64 cells</b><span>6-dot (2⁶)</span></div><div class="kpi warn"><b>256 cells</b><span>8-dot (2⁸)</span></div><div class="kpi"><b>~125 WPM</b><span>Skilled Grade 2</span></div><div class="kpi"><b>~2.5×</b><span>Book page expansion</span></div>`;
+const W = 680, H = 220, sy = scale(0, 275, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.formats.forEach((f, i) => {
+  const st = cellStates(f.dots), x = 58 + i * 100;
+  svg('rect', { x, y: sy(st), width: 48, height: Math.max(2, 180 - sy(st)), rx: 3, fill: f.dots >= 8 ? COL.indigo : COL.teal }, g);
+  text(g, x + 24, 198, f.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(st) - 5, String(st), { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Encoding</th><th class="n">Bits / Dots</th><th class="n">States (2ⁿ)</th><th class="n">Typ. WPM</th><th class="n">Bits / s</th></tr></thead><tbody>` + data.formats.map(f => `<tr><td>${f.name}</td><td class="n">${f.dots}</td><td class="n">${cellStates(f.dots)}</td><td class="n">${f.wpm}</td><td class="n">${infoBitsPerSec(f.wpm).toFixed(1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

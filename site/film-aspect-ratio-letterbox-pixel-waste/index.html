@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Aspect Ratios: How Much Screen Vanishes to Black Bars?</title>
+<meta name="description" content="When you watch an ultra-wide 2.39:1 movie on a 16:9 TV — or a vertical 9:16 Short on a laptop — how much screen turns black?">
+<meta property="og:title" content="Aspect Ratios: How Much Screen Vanishes to Black Bars?">
+<meta property="og:description" content="When you watch an ultra-wide 2.39:1 movie on a 16:9 TV — or a vertical 9:16 Short on a laptop — how much screen turns black?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #888 · Scripts, Codes, Typography, Games, Sports Scoring &amp; Media Math · StudioVisual · GLOBAL · US · IN</div>
+  <h1>When you watch an ultra-wide 2.39:1 movie on a 16:9 TV — or a vertical 9:16 Short on a laptop — how much screen turns black?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Lit picture area (%) when played inside a standard 16:9 (1.78:1) TV or laptop</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Notice the symmetry: zooming to fill instead of letterboxing crops away the EXACT same percentage of the frame!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Active % and wasted black-bar % on a 16:9 display across 6 video formats</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That exact pixel-waste formula explains why <strong>2.00:1 (Univisium)</strong> won the streaming wars! On a 16:9 TV it loses only 11%, and on a 2.39:1 cinema screen it loses only 16% — splitting the pain cleanly down the middle!</p><p>Meanwhile turning a phone sideways for 16:9 vs. 9:16 flips screen fill straight from 31.6% → 100%!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Exact symmetry:</strong> letterboxing black bars and zooming-to-fill lose the <strong>exact same %!</strong></li><li>Watching a vertical 9:16 Short on a laptop wastes <strong>68.4% of your display</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { activeAreaFrac, blackBarPct } from './js/model.js';
+renderChrome({"brandMain": "Active = min(s/c, c/s)", "brandSub": "Letterbox Waste", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const scope = blackBarPct(16 / 9, 2.39), vert = blackBarPct(16 / 9, 9 / 16);
+document.getElementById('thesis').innerHTML = `On a <strong>16:9 screen</strong>: a <strong>2.39:1 cinema film</strong> turns <strong>${fmt.pct(scope, 1)}</strong> into black bars! Watching a <strong>9:16 vertical Short</strong> wastes a staggering <strong>${fmt.pct(vert, 1)} of your pixels!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>100%</b><span>16:9 native fit</span></div><div class="kpi warn"><b>−${fmt.pct(scope, 1)}</b><span>2.39:1 letterbox</span></div><div class="kpi"><b>−${fmt.pct(blackBarPct(16 / 9, 4 / 3), 1)}</b><span>4:3 pillarbox</span></div><div class="kpi bad"><b>−${fmt.pct(vert, 1)}</b><span>9:16 vertical on TV!</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1.08, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.formats.forEach((f, i) => {
+  const act = activeAreaFrac(16 / 9, f.ar), x = 58 + i * 100;
+  svg('rect', { x, y: sy(act), width: 48, height: Math.max(2, 180 - sy(act)), rx: 3, fill: act < 0.65 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, f.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(act) - 5, fmt.pct(act, 0), { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Format</th><th class="n">Aspect Ratio</th><th class="n">Lit Area %</th><th class="n">Black Bars %</th></tr></thead><tbody>` + data.formats.map(f => `<tr><td>${f.name}</td><td class="n">${f.ar.toFixed(2)}:1</td><td class="n">${fmt.pct(activeAreaFrac(16 / 9, f.ar), 1)}</td><td class="n">${fmt.pct(blackBarPct(16 / 9, f.ar), 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,7 @@
+name,dots,wpm
+"5-dot Baudot (1870)",5,60
+"6-dot Braille (Gr 1)",6,90
+"6-dot Braille (Gr 2)",6,125
+"8-dot Computer Br.",8,115
+"ASCII (7-bit)",7,250
+"Visual Byte (8-bit)",8,250

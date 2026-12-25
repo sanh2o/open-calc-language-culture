@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 883,
+    "slug": "typography-line-length-65-char-readability",
+    "title": "Typography Measure: Why 65 Characters Beats Full-Width",
+    "question": "Why does a 180-character edge-to-edge desktop article exhaust your eyes — even when the font size is huge?",
+    "parent": "StudioVisual",
+    "section": "BQ",
+    "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "layouts": [
+    {
+      "name": "Newspaper column",
+      "px": 260,
+      "fontPx": 14
+    },
+    {
+      "name": "Phone portrait",
+      "px": 350,
+      "fontPx": 16
+    },
+    {
+      "name": "Bringhurst ideal",
+      "px": 560,
+      "fontPx": 17
+    },
+    {
+      "name": "Wide blog (750 px)",
+      "px": 750,
+      "fontPx": 16
+    },
+    {
+      "name": "Laptop raw (1,200 px)",
+      "px": 1200,
+      "fontPx": 16
+    },
+    {
+      "name": "Monitor raw (1,700 px)",
+      "px": 1700,
+      "fontPx": 16
+    }
+  ]
+}

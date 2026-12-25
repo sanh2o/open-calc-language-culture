@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Typography Measure: Why 65 Characters Beats Full-Width</title>
+<meta name="description" content="Dial CSS column width, font size, and viewing distance">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #883 · Scripts, Codes, Typography, Games, Sports Scoring &amp; Media Math</div>
+  <h1>Dial CSS column width, font size, and viewing distance</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Column width (px) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="240" max="1600" step="20" value="620"></div>
+<div class="ctl"><label>Font size (px) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="12" max="24" step="1" value="17"></div>
+<div class="ctl"><label>View distance (cm) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="35" max="90" step="5" value="60"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Reading comfort band (45–75 chars/line) vs. your column width</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { charsPerLine, idealWidthPx, sweepAngleDeg } from './js/model.js';
+renderChrome({"brandMain": "45–75 ch / line", "brandSub": "Measure Math", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rw = document.getElementById('r-w'), rf = document.getElementById('r-f'), rd = document.getElementById('r-d');
+function render() {
+  const w = +rw.value, f = +rf.value, d = +rd.value;
+  const c = charsPerLine(w, f), ang = sweepAngleDeg(w / 37.8, d), idl = idealWidthPx(65, f);
+  document.getElementById('l-w').textContent = `${w} px`;
+  document.getElementById('l-f').textContent = `${f} px`;
+  document.getElementById('l-d').textContent = `${d} cm`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${c >= 45 && c <= 75 ? 'good' : 'bad'}"><b>${Math.round(c)} ch</b><span>Chars / line</span></div><div class="kpi warn"><b>${ang.toFixed(1)}°</b><span>Eye sweep angle</span></div><div class="kpi"><b>${Math.round(idl)} px</b><span>Ideal 65-ch width</span></div><div class="kpi"><b>${c < 45 ? 'Too Narrow' : c > 75 ? 'Too Wide' : 'Optimal'}</b><span>Verdict</span></div>`;
+  document.getElementById('cc-note').textContent = `CSS cheat code: set max-width: 65ch on prose paragraphs — it auto-scales to any font size!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 150, sx = scale(0, 220, 48, W - 24);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('rect', { x: sx(45), y: 40, width: sx(75) - sx(45), height: 42, fill: COL.sageS }, g);
+  svg('rect', { x: 48, y: 50, width: Math.max(2, sx(Math.min(220, c)) - 48), height: 22, rx: 3, fill: c >= 45 && c <= 75 ? COL.teal : COL.terra }, g);
+  text(g, W / 2, 118, 'Characters per line (green band = 45–75 ch reading comfort)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rw, rf, rd].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

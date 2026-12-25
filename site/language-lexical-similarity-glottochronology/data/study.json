@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 890,
+    "slug": "language-lexical-similarity-glottochronology",
+    "title": "Glottochronology: How Fast Do Sister Languages Drift?",
+    "question": "If Hindi and Marathi (or Spanish and Italian) share 65% of core everyday words, how many centuries ago did they split?",
+    "parent": "BharataBhashaAtlas",
+    "section": "BQ",
+    "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+    "places": [
+      "IN",
+      "EU",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pairs": [
+    {
+      "name": "Close dialect (90%)",
+      "c": 0.9
+    },
+    {
+      "name": "Sister tongues (75%)",
+      "c": 0.75
+    },
+    {
+      "name": "Romance-like (65%)",
+      "c": 0.65
+    },
+    {
+      "name": "2-millennia split (45%)",
+      "c": 0.45
+    },
+    {
+      "name": "Distant cousin (25%)",
+      "c": 0.25
+    },
+    {
+      "name": "Deep ceiling (10%)",
+      "c": 0.1
+    }
+  ]
+}

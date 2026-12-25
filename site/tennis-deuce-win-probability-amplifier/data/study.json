@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 884,
+    "slug": "tennis-deuce-win-probability-amplifier",
+    "title": "Tennis Scoring Magic: How 52% Points Wins 70% of Matches",
+    "question": "If one player wins 'only' 54% of individual points in tennis, how can they crush their opponent 85% of the time in matches?",
+    "parent": "KnowledgeAtlas",
+    "section": "BQ",
+    "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "AU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "edges": [
+    {
+      "name": "Even (50% pts)",
+      "p": 0.5
+    },
+    {
+      "name": "Tiny edge (52%)",
+      "p": 0.52
+    },
+    {
+      "name": "Solid edge (54%)",
+      "p": 0.54
+    },
+    {
+      "name": "Big edge (56%)",
+      "p": 0.56
+    },
+    {
+      "name": "Dominant (58%)",
+      "p": 0.58
+    },
+    {
+      "name": "All-time peak (60%)",
+      "p": 0.6
+    }
+  ]
+}

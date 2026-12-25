@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 887,
+    "slug": "color-contrast-wcag-relative-luminance-math",
+    "title": "WCAG Color Contrast: Why '#777 on White' Fails",
+    "question": "Why does 'pure green' look way brighter than 'pure blue' — and what exact math decides readable web text?",
+    "parent": "StudioVisual",
+    "section": "BQ",
+    "section_name": "Scripts, Codes, Typography, Games, Sports Scoring & Media Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pairs": [
+    {
+      "name": "Black on White",
+      "fg": "#000000",
+      "bg": "#FFFFFF"
+    },
+    {
+      "name": "Ink #1F272D / Paper",
+      "fg": "#1F272D",
+      "bg": "#F4F1EA"
+    },
+    {
+      "name": "Teal #1A6B6D / White",
+      "fg": "#1A6B6D",
+      "bg": "#FFFFFF"
+    },
+    {
+      "name": "#767676 / White (AA min)",
+      "fg": "#767676",
+      "bg": "#FFFFFF"
+    },
+    {
+      "name": "#777777 / White (fail!)",
+      "fg": "#777777",
+      "bg": "#FFFFFF"
+    },
+    {
+      "name": "Yellow / White (ouch)",
+      "fg": "#FFD700",
+      "bg": "#FFFFFF"
+    }
+  ]
+}
