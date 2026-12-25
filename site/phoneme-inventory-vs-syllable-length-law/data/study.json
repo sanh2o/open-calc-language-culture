@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 989,
+    "slug": "phoneme-inventory-vs-syllable-length-law",
+    "title": "The 39 Bits/Second Law: Why Fast Languages Carry Less Per Syllable",
+    "question": "Spanish and Japanese rattle off ~7.8 syllables/second while English ticks at ~6.2 — why do ALL languages still convey information at almost the exact same speed?",
+    "parent": "BharataBhashaAtlas",
+    "section": "CA",
+    "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "JP",
+      "ES"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "languages": [
+    {
+      "name": "Vietnamese",
+      "bitsPerSyl": 8.0,
+      "sylPerSec": 5.3
+    },
+    {
+      "name": "English",
+      "bitsPerSyl": 6.3,
+      "sylPerSec": 6.2
+    },
+    {
+      "name": "Mandarin",
+      "bitsPerSyl": 7.0,
+      "sylPerSec": 5.2
+    },
+    {
+      "name": "French",
+      "bitsPerSyl": 5.7,
+      "sylPerSec": 6.9
+    },
+    {
+      "name": "Spanish",
+      "bitsPerSyl": 5.1,
+      "sylPerSec": 7.8
+    },
+    {
+      "name": "Japanese",
+      "bitsPerSyl": 4.9,
+      "sylPerSec": 7.8
+    }
+  ]
+}

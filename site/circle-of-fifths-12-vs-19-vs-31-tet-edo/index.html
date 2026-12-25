@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>12-EDO vs. 19-EDO vs. 31-EDO vs. 53-EDO: Hunting Pure Harmony</title>
+<meta name="description" content="If 12 piano keys leave major thirds 13.7¢ sharp, how many equal notes per octave unlock near-perfect acoustics?">
+<meta property="og:title" content="12-EDO vs. 19-EDO vs. 31-EDO vs. 53-EDO: Hunting Pure Harmony">
+<meta property="og:description" content="If 12 piano keys leave major thirds 13.7¢ sharp, how many equal notes per octave unlock near-perfect acoustics?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #985 · Linguistics, Music Theory, Cinema, Education &amp; Sports Math · StudioVisual · GLOBAL</div>
+  <h1>If 12 piano keys leave major thirds 13.7¢ sharp, how many equal notes per octave unlock near-perfect acoustics?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>RMS error (cents) across pure fifth (3:2) &amp; major third (5:4)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Lower is cleaner; 31-EDO beats 12-EDO decisively on thirds, and 53-EDO crushes both.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact best-step approximations for fifth and major third by N-EDO</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Music theory secretly hides number theory! 12, 19, 31, and 53 pop straight out of the continued-fraction convergents of log₂(3) = [1; 1, 1, 2, 2, 3, 1, 5, …]!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>31-EDO</strong> trims major-third error 18× down to <strong>+0.78¢</strong>.</li><li><strong>53-EDO</strong> achieves an astonishing <strong>−0.07¢</strong> fifth error.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { bestEdoError, rmsHarmonyError } from './js/model.js';
+renderChrome({"brandMain": "1200·k / N", "brandSub": "N-EDO Tunings", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const e12 = bestEdoError(12, 5/4).err, e31 = bestEdoError(31, 5/4).err, e53 = bestEdoError(53, 3/2).err;
+document.getElementById('thesis').innerHTML = `Standard <strong>12-EDO</strong> sacrifices major thirds by <strong>+${e12.toFixed(2)}¢</strong>. Switching to <strong>31-EDO</strong> slashes that error to <strong>+${e31.toFixed(2)}¢</strong>, while <strong>53-EDO</strong> nails the fifth to <strong>${e53.toFixed(2)}¢</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>+${e12.toFixed(2)}¢</b><span>12-EDO 3rd err</span></div><div class="kpi good"><b>+${e31.toFixed(2)}¢</b><span>31-EDO 3rd err</span></div><div class="kpi good"><b>${e53.toFixed(2)}¢</b><span>53-EDO 5th err</span></div><div class="kpi warn"><b>${rmsHarmonyError(53).toFixed(2)}¢</b><span>53-EDO RMS</span></div>`;
+const W = 680, H = 220, sy = scale(0, 12, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.edos.forEach((ed, i) => {
+  const rms = rmsHarmonyError(ed.n), x = 52 + i * 102;
+  svg('rect', { x, y: sy(rms), width: 46, height: Math.max(2, 180 - sy(rms)), rx: 3, fill: rms < 4 ? COL.teal : COL.terra }, g);
+  text(g, x + 23, 198, `${ed.n}-EDO`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(rms) - 5, `${rms.toFixed(1)}¢`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>System</th><th class="n">5th err (¢)</th><th class="n">3rd err (¢)</th><th class="n">RMS (¢)</th></tr></thead><tbody>` + data.edos.map(ed => {
+  const a=bestEdoError(ed.n,1.5).err, b=bestEdoError(ed.n,1.25).err;
+  return `<tr><td>${ed.name}</td><td class="n">${a>=0?'+':''}${a.toFixed(2)}</td><td class="n">${b>=0?'+':''}${b.toFixed(2)}</td><td class="n">${rmsHarmonyError(ed.n).toFixed(2)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

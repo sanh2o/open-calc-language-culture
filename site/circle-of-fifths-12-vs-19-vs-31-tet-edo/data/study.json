@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 985,
+    "slug": "circle-of-fifths-12-vs-19-vs-31-tet-edo",
+    "title": "12-EDO vs. 19-EDO vs. 31-EDO vs. 53-EDO: Hunting Pure Harmony",
+    "question": "If 12 piano keys leave major thirds 13.7¢ sharp, how many equal notes per octave unlock near-perfect acoustics?",
+    "parent": "StudioVisual",
+    "section": "CA",
+    "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "edos": [
+    {
+      "name": "12-EDO (piano)",
+      "n": 12
+    },
+    {
+      "name": "19-EDO",
+      "n": 19
+    },
+    {
+      "name": "24-EDO (quarter)",
+      "n": 24
+    },
+    {
+      "name": "31-EDO (Huygens)",
+      "n": 31
+    },
+    {
+      "name": "41-EDO",
+      "n": 41
+    },
+    {
+      "name": "53-EDO (Mercator)",
+      "n": 53
+    }
+  ]
+}

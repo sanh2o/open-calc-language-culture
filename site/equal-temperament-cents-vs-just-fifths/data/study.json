@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "num": 981,
+    "slug": "equal-temperament-cents-vs-just-fifths",
+    "title": "Equal Temperament vs. Just Intonation: The 23.5-Cent Comma",
+    "question": "Why can't a piano tune both perfect fifths (3:2) and pure major thirds (5:4) across all 12 keys at once?",
+    "parent": "StudioVisual",
+    "section": "CA",
+    "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "intervals": [
+    {
+      "name": "Minor third",
+      "semitones": 3,
+      "num": 6,
+      "den": 5
+    },
+    {
+      "name": "Major third",
+      "semitones": 4,
+      "num": 5,
+      "den": 4
+    },
+    {
+      "name": "Perfect fourth",
+      "semitones": 5,
+      "num": 4,
+      "den": 3
+    },
+    {
+      "name": "Perfect fifth",
+      "semitones": 7,
+      "num": 3,
+      "den": 2
+    },
+    {
+      "name": "Major sixth",
+      "semitones": 9,
+      "num": 5,
+      "den": 3
+    },
+    {
+      "name": "Octave",
+      "semitones": 12,
+      "num": 2,
+      "den": 1
+    }
+  ]
+}

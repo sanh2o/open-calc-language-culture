@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Equal Temperament vs. Just Intonation: The 23.5-Cent Comma</title>
+<meta name="description" content="Why can&#x27;t a piano tune both perfect fifths (3:2) and pure major thirds (5:4) across all 12 keys at once?">
+<meta property="og:title" content="Equal Temperament vs. Just Intonation: The 23.5-Cent Comma">
+<meta property="og:description" content="Why can&#x27;t a piano tune both perfect fifths (3:2) and pure major thirds (5:4) across all 12 keys at once?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #981 · Linguistics, Music Theory, Cinema, Education &amp; Sports Math · StudioVisual · GLOBAL</div>
+  <h1>Why can&#x27;t a piano tune both perfect fifths (3:2) and pure major thirds (5:4) across all 12 keys at once?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>12-TET tuning error vs. pure harmonic ratio (cents)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Positive = piano is sharp; negative = piano is flat relative to pure integer ratios.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Pure harmonic ratios vs. 12-tone equal temperament</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Because no powers of 3/2 ever equal a power of 2 (unique prime factorization!), perfect acoustic tuning is mathematically impossible — every keyboard compromise is a geometry trade-off!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>23.46¢ Pythagorean comma</strong> proves pure fifths never close the circle.</li><li>12-TET keeps fifths within <strong>1.96¢</strong> at the cost of <strong>+13.69¢</strong> major thirds.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ratioToCents, tetErrorCents, pythagoreanCommaCents } from './js/model.js';
+renderChrome({"brandMain": "1200·log₂(r)", "brandSub": "Musical Cents", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const fifthErr = tetErrorCents(7, 3, 2), thirdErr = tetErrorCents(4, 5, 4), comma = pythagoreanCommaCents();
+document.getElementById('thesis').innerHTML = `Twelve stacked pure fifths overshoot seven octaves by <strong>${comma.toFixed(2)} cents</strong> — the Pythagorean comma. 12-TET spreads that mismatch across every key: fifths sit just <strong>${fifthErr.toFixed(2)}¢</strong> flat, while major thirds shimmer <strong>+${thirdErr.toFixed(2)}¢</strong> sharp!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${comma.toFixed(2)}¢</b><span>Pythagorean comma</span></div><div class="kpi good"><b>${fifthErr.toFixed(2)}¢</b><span>Fifth error</span></div><div class="kpi bad"><b>+${thirdErr.toFixed(2)}¢</b><span>Major 3rd error</span></div><div class="kpi"><b>12×100¢</b><span>1 octave</span></div>`;
+const W = 680, H = 220, sy = scale(-20, 20, 180, 24), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: y0, x2: W - 20, y2: y0, stroke: COL.line2 }, g);
+data.intervals.forEach((iv, i) => {
+  const err = tetErrorCents(iv.semitones, iv.num, iv.den), x = 58 + i * 100;
+  const top = err >= 0 ? sy(err) : y0, h = Math.max(2, Math.abs(sy(err) - y0));
+  svg('rect', { x, y: top, width: 48, height: h, rx: 3, fill: Math.abs(err) > 10 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, iv.name, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, err >= 0 ? top - 5 : top + h + 11, `${err >= 0 ? '+' : ''}${err.toFixed(1)}¢`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Interval</th><th class="n">Ratio</th><th class="n">Just (¢)</th><th class="n">12-TET (¢)</th><th class="n">Error (¢)</th></tr></thead><tbody>` + data.intervals.map(iv => `<tr><td>${iv.name}</td><td class="n">${iv.num}:${iv.den}</td><td class="n">${ratioToCents(iv.num/iv.den).toFixed(2)}</td><td class="n">${iv.semitones*100}</td><td class="n">${tetErrorCents(iv.semitones,iv.num,iv.den)>=0?'+':''}${tetErrorCents(iv.semitones,iv.num,iv.den).toFixed(2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

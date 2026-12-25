@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-language-culture",
   "theme": "Language, education & media",
-  "title": "Language, Education & Media Studies (80)",
-  "count": 80,
+  "title": "Language, Education & Media Studies (90)",
+  "count": 90,
   "studies": [
     {
       "num": 185,
@@ -2010,6 +2010,255 @@
         "GLOBAL"
       ],
       "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 981,
+      "slug": "equal-temperament-cents-vs-just-fifths",
+      "chunk": 89,
+      "section": "CA",
+      "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+      "title": "Equal Temperament vs. Just Intonation: The 23.5-Cent Comma",
+      "question": "Why can't a piano tune both perfect fifths (3:2) and pure major thirds (5:4) across all 12 keys at once?",
+      "hook": "Stacking 12 pure fifths (3/2)¹² overshoots 7 octaves 2⁷ by the Pythagorean comma: 23.46 cents",
+      "key_stat": "Stacking 12 pure fifths (3/2)¹² overshoots 7 octaves 2⁷ by the Pythagorean comma: 23.46 cents (~1/4 of a semitone). Equal temperament shaves 1.96¢ off every fifth — leaving major thirds +13.69¢ sharp!",
+      "blurb": "Musical cents calculator comparing 12-tone equal temperament against pure harmonic ratios and tracking the Pythagorean comma.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 982,
+      "slug": "readability-flesch-kincaid-grade-trap",
+      "chunk": 89,
+      "section": "CA",
+      "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+      "title": "Flesch–Kincaid Readability: Why One Syllable Beats Three Short Words",
+      "question": "In readability formulas, which hurts comprehension scores faster — longer sentences or denser polysyllabic vocabulary?",
+      "hook": "Adding just 0.3 syllables per word jumps Flesch–Kincaid Grade by +3.54 full school years!",
+      "key_stat": "Adding just 0.3 syllables per word jumps Flesch–Kincaid Grade by +3.54 full school years! Adding 0.3 words per sentence moves it by only +0.12 years — vocabulary density carries 30× more slope per unit!",
+      "blurb": "Flesch Reading Ease and Flesch–Kincaid Grade Level calculator quantifying sentence-length vs. syllable-density penalties.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 983,
+      "slug": "video-bitrate-resolution-4k-vs-1080p-mb",
+      "chunk": 89,
+      "section": "CA",
+      "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+      "title": "4K vs. 1080p Bitrate: Why Streaming Eats Gigabytes by the Hour",
+      "question": "How much raw video data hits your screen every second — and how violently does H.264/HEVC compression shrink it?",
+      "hook": "Uncompressed 4K at 60 fps (24-bit RGB) blasts 11.9 Gbps (5.37 TB/hour!). Streaming Netflix 4K",
+      "key_stat": "Uncompressed 4K at 60 fps (24-bit RGB) blasts 11.9 Gbps (5.37 TB/hour!). Streaming Netflix 4K compresses that 740× down to ~16 Mbps — only 7.2 GB per hour, or 0.032 bits per pixel!",
+      "blurb": "Video bandwidth and storage calculator converting resolution, frame rate, and bits-per-pixel into Mbps and GB/hour.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 984,
+      "slug": "pythagorean-expectation-sports-win-pct",
+      "chunk": 89,
+      "section": "CA",
+      "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+      "title": "Pythagorean Expectation: Predicting Season Wins From Point Differential",
+      "question": "Why does outscoring opponents by +10% translate to completely different win rates in baseball vs. basketball?",
+      "hook": "Bill James' formula PFᵏ / (PFᵏ + PAᵏ) reveals sport variance! A 1.10× scoring edge yields",
+      "key_stat": "Bill James' formula PFᵏ / (PFᵏ + PAᵏ) reveals sport variance! A 1.10× scoring edge yields ~54.8% wins in baseball (k=2), ~58.2% in football (k=2.37), and a crushing ~79.0% win rate in basketball (k=13.91)!",
+      "blurb": "Sports analytics calculator modeling Pythagorean win expectation across scoring exponents from soccer/baseball to basketball.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 985,
+      "slug": "circle-of-fifths-12-vs-19-vs-31-tet-edo",
+      "chunk": 89,
+      "section": "CA",
+      "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+      "title": "12-EDO vs. 19-EDO vs. 31-EDO vs. 53-EDO: Hunting Pure Harmony",
+      "question": "If 12 piano keys leave major thirds 13.7¢ sharp, how many equal notes per octave unlock near-perfect acoustics?",
+      "hook": "31-EDO nails the pure major third (5:4) to within +0.78 cents (18× cleaner than 12-TET!). Go",
+      "key_stat": "31-EDO nails the pure major third (5:4) to within +0.78 cents (18× cleaner than 12-TET!). Go all the way to 53-EDO and the pure fifth (3:2) drops to just −0.07 cents — essentially indistinguishable from perfection!",
+      "blurb": "Microtonal equal-division-of-octave (N-EDO) explorer scoring best-fit fifths (3:2) and major thirds (5:4) up to 53 notes.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 986,
+      "slug": "flashcard-sm2-spaced-interval-retention",
+      "chunk": 89,
+      "section": "CA",
+      "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+      "title": "SM-2 Spaced Repetition: 6 Reviews to Remember a Fact for a Year",
+      "question": "How does Anki's classic SM-2 ease factor turn a handful of seconds per card into multi-year memory?",
+      "hook": "Starting at EF = 2.50, rating 'Good' (q=4) explodes a card's interval from 1 day → 6 → 15 → 38",
+      "key_stat": "Starting at EF = 2.50, rating 'Good' (q=4) explodes a card's interval from 1 day → 6 → 15 → 38 → 95 → 238 → 595 days in just 7 reviews — less than 2 minutes total study time over nearly 2 years!",
+      "blurb": "Exact SuperMemo-2 (SM-2) ease-factor and interval growth simulator comparing quality grades q = 3, 4, and 5.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 987,
+      "slug": "book-word-count-reading-speed-hours-map",
+      "chunk": 89,
+      "section": "CA",
+      "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+      "title": "Reading Speed & Book Hours: How Many Classics Fit in One Year?",
+      "question": "At 250 words per minute, how many hours separate The Great Gatsby from War and Peace — and how much does 20 minutes a day finish?",
+      "hook": "Just 20 minutes a day at 250 wpm adds up to 1.825 million words per year — enough to finish ~38",
+      "key_stat": "Just 20 minutes a day at 250 wpm adds up to 1.825 million words per year — enough to finish ~38 Great Gatsbys, 3 full War & Peaces, or 20 average 90k-word novels without ever rushing!",
+      "blurb": "Reading-time and annual-books calculator mapping classic word counts against reading speed and daily habit minutes.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 988,
+      "slug": "cricket-run-rate-net-rr-tournament-math",
+      "chunk": 89,
+      "section": "CA",
+      "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+      "title": "Cricket Net Run Rate: Why Getting Bowled Out Hurts Like Facing Full Overs",
+      "question": "Why does chasing a target 3 overs early spike your tournament NRR — and why does getting bowled out in 15 overs doom your denominator?",
+      "hook": "ICC Net Run Rate uses total runs ÷ total overs across a tournament, NOT average per-match run",
+      "key_stat": "ICC Net Run Rate uses total runs ÷ total overs across a tournament, NOT average per-match run rate — and if a team is bowled out early, its denominator is forced to the FULL quota (20 overs in T20, 50 in ODI)!",
+      "blurb": "Cricket tournament Net Run Rate calculator handling base-6 over notation, all-out denominator penalties, and margin-of-victory swings.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "AU",
+        "GB"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 989,
+      "slug": "phoneme-inventory-vs-syllable-length-law",
+      "chunk": 89,
+      "section": "CA",
+      "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+      "title": "The 39 Bits/Second Law: Why Fast Languages Carry Less Per Syllable",
+      "question": "Spanish and Japanese rattle off ~7.8 syllables/second while English ticks at ~6.2 — why do ALL languages still convey information at almost the exact same speed?",
+      "hook": "Coupé et al. (2019) discovered an astonishing linguistic trade-off across 17 languages",
+      "key_stat": "Coupé et al. (2019) discovered an astonishing linguistic trade-off across 17 languages: information-per-syllable × syllable rate converges tightly near ~39.15 bits/second everywhere on Earth!",
+      "blurb": "Information-theoretic speech-rate calculator illustrating the inverse trade-off between syllable density (bits/syllable) and speaking tempo.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "JP",
+        "ES"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 990,
+      "slug": "citation-h-index-vs-total-papers-curve",
+      "chunk": 89,
+      "section": "CA",
+      "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+      "title": "h-index vs. g-index: Why One Nobel Paper Can't Rescue a Low h-index",
+      "question": "Why does an author with 50,000 citations from 5 landmark papers score a lower h-index than someone with 20 modest 20-citation papers?",
+      "hook": "Hirsch's h-index caps a landmark paper's contribution at h! Five 10,000-citation breakthroughs",
+      "key_stat": "Hirsch's h-index caps a landmark paper's contribution at h! Five 10,000-citation breakthroughs give h = 5 — whereas g-index (sum ≥ g²) rewards blockbuster impact, and i10 counts papers ≥ 10 citations!",
+      "blurb": "Bibliometrics calculator comparing h-index, g-index, i10-index, and total citations across skewed academic portfolios.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "slate",
       "status": "published",
       "built_at": "2026-12-25",
       "tab_labels": [

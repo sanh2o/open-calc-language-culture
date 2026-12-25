@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 982,
+    "slug": "readability-flesch-kincaid-grade-trap",
+    "title": "Flesch–Kincaid Readability: Why One Syllable Beats Three Short Words",
+    "question": "In readability formulas, which hurts comprehension scores faster — longer sentences or denser polysyllabic vocabulary?",
+    "parent": "BharataBhashaAtlas",
+    "section": "CA",
+    "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "UK"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "styles": [
+    {
+      "name": "Children's book",
+      "wps": 8,
+      "spw": 1.2
+    },
+    {
+      "name": "Hemingway prose",
+      "wps": 10,
+      "spw": 1.3
+    },
+    {
+      "name": "News wire",
+      "wps": 18,
+      "spw": 1.5
+    },
+    {
+      "name": "Quality magazine",
+      "wps": 20,
+      "spw": 1.65
+    },
+    {
+      "name": "Legal contract",
+      "wps": 34,
+      "spw": 1.85
+    },
+    {
+      "name": "Academic journal",
+      "wps": 28,
+      "spw": 2.0
+    }
+  ]
+}

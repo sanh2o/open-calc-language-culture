@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "num": 983,
+    "slug": "video-bitrate-resolution-4k-vs-1080p-mb",
+    "title": "4K vs. 1080p Bitrate: Why Streaming Eats Gigabytes by the Hour",
+    "question": "How much raw video data hits your screen every second — and how violently does H.264/HEVC compression shrink it?",
+    "parent": "StudioVisual",
+    "section": "CA",
+    "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "formats": [
+    {
+      "name": "480p SD",
+      "w": 854,
+      "h": 480,
+      "fps": 30,
+      "mbps": 1.5
+    },
+    {
+      "name": "720p HD",
+      "w": 1280,
+      "h": 720,
+      "fps": 30,
+      "mbps": 3.0
+    },
+    {
+      "name": "1080p Full HD",
+      "w": 1920,
+      "h": 1080,
+      "fps": 30,
+      "mbps": 5.5
+    },
+    {
+      "name": "1080p 60 fps",
+      "w": 1920,
+      "h": 1080,
+      "fps": 60,
+      "mbps": 8.0
+    },
+    {
+      "name": "1440p QHD",
+      "w": 2560,
+      "h": 1440,
+      "fps": 60,
+      "mbps": 12.0
+    },
+    {
+      "name": "4K UHD Stream",
+      "w": 3840,
+      "h": 2160,
+      "fps": 60,
+      "mbps": 16.0
+    }
+  ]
+}

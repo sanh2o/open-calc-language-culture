@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · The 39 Bits/Second Law: Why Fast Languages Carry Less Per Syllable</title>
+<meta name="description" content="Explore the inverse trade-off along the 39.15 bits/second channel">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #989 · Linguistics, Music Theory, Cinema, Education &amp; Sports Math</div>
+  <h1>Explore the inverse trade-off along the 39.15 bits/second channel</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Syllable density (bits/syllable) <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="4.0" max="9.0" step="0.2" value="6.3"></div>
+<div class="ctl"><label>Target channel rate (bits/sec) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="30" max="50" step="1" value="39"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Implied speaking rate (syllables/sec) vs. bits/syllable</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { speechBitsPerSec, impliedSylRate, syllabusEntropyBits } from './js/model.js';
+renderChrome({"brandMain": "IR = H · rate", "brandSub": "Speech Bitrate", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rb=document.getElementById('r-b'), rt=document.getElementById('r-t');
+function render() {
+  const b=+rb.value, t=+rt.value, rate=impliedSylRate(t,b);
+  document.getElementById('l-b').textContent=`${b.toFixed(1)} bits`; document.getElementById('l-t').textContent=`${t} b/s`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${rate.toFixed(2)}</b><span>Implied syl/sec</span></div><div class="kpi"><b>${b.toFixed(1)}</b><span>bits / syllable</span></div><div class="kpi warn"><b>${t} b/s</b><span>Channel rate</span></div><div class="kpi"><b>${Math.round(Math.pow(2,b))}</b><span>Eff. syllables</span></div>`;
+  document.getElementById('cc-note').textContent = `Because listeners share one brain bottleneck, every dense syllable slows the tongue proportionally!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(4,9,48,W-20), sy=scale(3,12,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let bx=4;bx<=9.01;bx+=0.2) d+=`${bx===4?'M':'L'}${sx(bx)},${sy(Math.min(12,impliedSylRate(t,bx)))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(b),cy:sy(Math.min(12,rate)),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Information per syllable (4 → 9 bits)',{'text-anchor':'middle','font-size':10});
+}
+[rb,rt].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 987,
+    "slug": "book-word-count-reading-speed-hours-map",
+    "title": "Reading Speed & Book Hours: How Many Classics Fit in One Year?",
+    "question": "At 250 words per minute, how many hours separate The Great Gatsby from War and Peace — and how much does 20 minutes a day finish?",
+    "parent": "BharataBhashaAtlas",
+    "section": "CA",
+    "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "books": [
+    {
+      "name": "The Great Gatsby",
+      "words": 47094
+    },
+    {
+      "name": "1984",
+      "words": 88942
+    },
+    {
+      "name": "Pride & Prejudice",
+      "words": 122189
+    },
+    {
+      "name": "Dune",
+      "words": 188000
+    },
+    {
+      "name": "Moby-Dick",
+      "words": 209117
+    },
+    {
+      "name": "War and Peace",
+      "words": 587287
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "num": 986,
+    "slug": "flashcard-sm2-spaced-interval-retention",
+    "title": "SM-2 Spaced Repetition: 6 Reviews to Remember a Fact for a Year",
+    "question": "How does Anki's classic SM-2 ease factor turn a handful of seconds per card into multi-year memory?",
+    "parent": "KnowledgeAtlas",
+    "section": "CA",
+    "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "grades": [
+    {
+      "name": "Hard pass (q=3)",
+      "q": 3
+    },
+    {
+      "name": "Good (q=4)",
+      "q": 4
+    },
+    {
+      "name": "Easy (q=5)",
+      "q": 5
+    }
+  ]
+}

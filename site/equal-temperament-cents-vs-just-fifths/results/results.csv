@@ -1,0 +1,7 @@
+name,semitones,num,den
+"Minor third",3,6,5
+"Major third",4,5,4
+"Perfect fourth",5,4,3
+"Perfect fifth",7,3,2
+"Major sixth",9,5,3
+"Octave",12,2,1

@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "num": 990,
+    "slug": "citation-h-index-vs-total-papers-curve",
+    "title": "h-index vs. g-index: Why One Nobel Paper Can't Rescue a Low h-index",
+    "question": "Why does an author with 50,000 citations from 5 landmark papers score a lower h-index than someone with 20 modest 20-citation papers?",
+    "parent": "ScienceLedger",
+    "section": "CA",
+    "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "authors": [
+    {
+      "name": "5 Breakthroughs",
+      "cites": [
+        10000,
+        8000,
+        5000,
+        2000,
+        1000
+      ]
+    },
+    {
+      "name": "Balanced Senior",
+      "cites": [
+        80,
+        65,
+        50,
+        42,
+        35,
+        30,
+        25,
+        22,
+        18,
+        16,
+        14,
+        12,
+        10,
+        8,
+        5
+      ]
+    },
+    {
+      "name": "Early PhD",
+      "cites": [
+        18,
+        12,
+        9,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "name": "One-Hit Wonder",
+      "cites": [
+        5000,
+        3,
+        2,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Steady Lab",
+      "cites": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · h-index vs. g-index: Why One Nobel Paper Can&#x27;t Rescue a Low h-index</title>
+<meta name="description" content="Test a synthetic author with power-law or flat citation counts">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #990 · Linguistics, Music Theory, Cinema, Education &amp; Sports Math</div>
+  <h1>Test a synthetic author with power-law or flat citation counts</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Total papers published <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="5" max="60" step="1" value="25"></div>
+<div class="ctl"><label>Blockbuster top paper cites <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="20" max="1000" step="20" value="200"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Citation curve and h-index square intersection</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hIndex, gIndex, i10Index } from './js/model.js';
+renderChrome({"brandMain": "h: c(h) ≥ h", "brandSub": "h-index vs g-index", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn=document.getElementById('r-n'), rb=document.getElementById('r-b');
+function render() {
+  const n=+rn.value, b=+rb.value;
+  const cites=Array.from({length:n},(_,i)=>Math.round(b/Math.pow(i+1,1.1)));
+  const hv=hIndex(cites), gv=gIndex(cites), i10=i10Index(cites);
+  document.getElementById('l-n').textContent=n; document.getElementById('l-b').textContent=b;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>h = ${hv}</b><span>h-index</span></div><div class="kpi warn"><b>g = ${gv}</b><span>g-index</span></div><div class="kpi"><b>${i10}</b><span>i10-index</span></div><div class="kpi"><b>${cites.reduce((s,c)=>s+c,0).toLocaleString()}</b><span>Total cites</span></div>`;
+  document.getElementById('cc-note').textContent = `The h-index is literally the side length of the largest square tucked under the ranked citation curve!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(0,n,48,W-20), sy=scale(0,Math.max(40,Math.min(b,150)),135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('rect',{x:sx(0),y:sy(hv),width:Math.max(2,sx(hv)-sx(0)),height:Math.max(2,135-sy(hv)),fill:'rgba(15,118,110,0.2)',stroke:COL.teal},g);
+  cites.slice(0,n).forEach((c,i)=>svg('circle',{cx:sx(i+1),cy:sy(Math.min(Math.max(40,Math.min(b,150)),c)),r:2.5,fill:COL.terra},g));
+  text(g,W/2,155,'Paper rank (1 → N)',{'text-anchor':'middle','font-size':10});
+}
+[rn,rb].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

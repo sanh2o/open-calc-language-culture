@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "num": 984,
+    "slug": "pythagorean-expectation-sports-win-pct",
+    "title": "Pythagorean Expectation: Predicting Season Wins From Point Differential",
+    "question": "Why does outscoring opponents by +10% translate to completely different win rates in baseball vs. basketball?",
+    "parent": "KnowledgeAtlas",
+    "section": "CA",
+    "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+    "places": [
+      "GLOBAL",
+      "US"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sports": [
+    {
+      "name": "Baseball (MLB)",
+      "k": 1.83,
+      "games": 162
+    },
+    {
+      "name": "Baseball (classic)",
+      "k": 2.0,
+      "games": 162
+    },
+    {
+      "name": "Hockey (NHL)",
+      "k": 2.15,
+      "games": 82
+    },
+    {
+      "name": "Football (NFL)",
+      "k": 2.37,
+      "games": 17
+    },
+    {
+      "name": "Soccer (EPL)",
+      "k": 1.25,
+      "games": 38
+    },
+    {
+      "name": "Basketball (NBA)",
+      "k": 13.91,
+      "games": 82
+    }
+  ]
+}

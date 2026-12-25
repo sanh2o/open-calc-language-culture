@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 988,
+    "slug": "cricket-run-rate-net-rr-tournament-math",
+    "title": "Cricket Net Run Rate: Why Getting Bowled Out Hurts Like Facing Full Overs",
+    "question": "Why does chasing a target 3 overs early spike your tournament NRR — and why does getting bowled out in 15 overs doom your denominator?",
+    "parent": "KnowledgeAtlas",
+    "section": "CA",
+    "section_name": "Linguistics, Music Theory, Cinema, Education & Sports Math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "AU",
+      "UK"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "matches": [
+    {
+      "name": "Close win (+6 runs)",
+      "rf": 176,
+      "of": 20,
+      "ra": 170,
+      "oa": 20
+    },
+    {
+      "name": "Fast chase (15.0 ov)",
+      "rf": 162,
+      "of": 15,
+      "ra": 160,
+      "oa": 20
+    },
+    {
+      "name": "All-out collapse",
+      "rf": 120,
+      "of": 20,
+      "ra": 121,
+      "oa": 12
+    },
+    {
+      "name": "Crushing win (+50)",
+      "rf": 200,
+      "of": 20,
+      "ra": 150,
+      "oa": 20
+    },
+    {
+      "name": "Blowout chase (10 ov)",
+      "rf": 141,
+      "of": 10,
+      "ra": 140,
+      "oa": 20
+    },
+    {
+      "name": "Dead-heat tie",
+      "rf": 165,
+      "of": 20,
+      "ra": 165,
+      "oa": 20
+    }
+  ]
+}
