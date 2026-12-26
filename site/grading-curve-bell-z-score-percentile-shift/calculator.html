@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Exam Curves &amp; Percentiles: Why +1.5σ Beats 93% of the Class</title>
+<meta name="description" content="Compare any exam score against the class mean μ and spread σ">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1084 · Acoustics, Linguistics, Games &amp; Cultural Math II</div>
+  <h1>Compare any exam score against the class mean μ and spread σ</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Your score x <span class="v" id="l-x"></span></label><input id="r-x" type="range" min="20" max="100" step="1" value="82"></div>
+<div class="ctl"><label>Class mean μ <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="35" max="90" step="1" value="68"></div>
+<div class="ctl"><label>Std deviation σ <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="4" max="20" step="1" value="12"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Bell curve with your z-score position highlighted</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { normalCdf, zScore, percentile } from './js/model.js';
+renderChrome({"brandMain": "z = (x − μ) / σ", "brandSub": "Bell-Curve Grades", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rx=document.getElementById('r-x'), rm=document.getElementById('r-m'), rs=document.getElementById('r-s');
+function render() {
+  const x=+rx.value, m=+rm.value, s=+rs.value, z=zScore(x,m,s), pc=percentile(x,m,s);
+  document.getElementById('l-x').textContent=x; document.getElementById('l-m').textContent=m; document.getElementById('l-s').textContent=s;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${z>=0?'good':'bad'}"><b>${z>=0?'+':''}${z.toFixed(2)}σ</b><span>z-score</span></div><div class="kpi warn"><b>${pc.toFixed(1)}%</b><span>Percentile</span></div><div class="kpi"><b>${(100-pc).toFixed(1)}%</b><span>Students above</span></div><div class="kpi"><b>1 in ${Math.max(1,Math.round(100/Math.max(0.01,100-pc)))}</b><span>Top tail rank</span></div>`;
+  document.getElementById('cc-note').textContent = `A tight σ = 6 turns just +6 marks into a +1σ leap — beating 34% more classmates!`;
+  const host=clear(document.getElementById('cc')), W=560, H=165, sx=scale(-3.5,3.5,35,W-35), sy=scale(0,0.42,135,20);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let zx=-3.5;zx<=3.51;zx+=0.15) d+=`${zx===-3.5?'M':'L'}${sx(zx)},${sy(Math.exp(-0.5*zx*zx)/Math.sqrt(2*Math.PI))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  const cz=Math.max(-3.5,Math.min(3.5,z));
+  svg('line',{x1:sx(cz),y1:20,x2:sx(cz),y2:135,stroke:COL.terra,'stroke-width':2.5},g);
+  text(g,W/2,155,'Standard deviations z (−3.5σ → +3.5σ)',{'text-anchor':'middle','font-size':10});
+}
+[rx,rm,rs].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1089,
+    "slug": "typographic-modular-scale-ratio-font-ladder",
+    "title": "Typographic Scales: Why Music Ratios Harmonize Font Ladders",
+    "question": "If body copy is 16 px, why does a geometric Major Third (1.25×) scale feel effortlessly balanced while Golden Ratio (1.618×) blows up H1 headings?",
+    "parent": "StudioVisual",
+    "section": "CK",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scales": [
+    {
+      "name": "Major Second",
+      "ratio": 1.125,
+      "note": "Dense UI / data"
+    },
+    {
+      "name": "Minor Third",
+      "ratio": 1.2,
+      "note": "Apps & docs"
+    },
+    {
+      "name": "Major Third",
+      "ratio": 1.25,
+      "note": "Classic web"
+    },
+    {
+      "name": "Perfect Fourth",
+      "ratio": 1.333,
+      "note": "Editorial"
+    },
+    {
+      "name": "Augmented Fourth",
+      "ratio": 1.414,
+      "note": "ISO A-paper √2"
+    },
+    {
+      "name": "Golden Ratio",
+      "ratio": 1.618,
+      "note": "Poster / hero"
+    }
+  ]
+}

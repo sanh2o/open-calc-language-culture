@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Unicode Byte Tax: Why Devanagari &amp; CJK Cost 3× English in UTF-8</title>
+<meta name="description" content="If you store the exact same 100 characters in English vs. Hindi vs. Arabic vs. Emoji, how many bytes does UTF-8 vs. UTF-16 charge?">
+<meta property="og:title" content="The Unicode Byte Tax: Why Devanagari &amp; CJK Cost 3× English in UTF-8">
+<meta property="og:description" content="If you store the exact same 100 characters in English vs. Hindi vs. Arabic vs. Emoji, how many bytes does UTF-8 vs. UTF-16 charge?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1085 · Acoustics, Linguistics, Games &amp; Cultural Math II · BharataBhashaAtlas · GLOBAL · IN · CN · JP</div>
+  <h1>If you store the exact same 100 characters in English vs. Hindi vs. Arabic vs. Emoji, how many bytes does UTF-8 vs. UTF-16 charge?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Bytes per Unicode code point: UTF-8 (terracotta) vs. UTF-16 (teal)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">HTML/JSON/CSS ASCII markup tilts the web heavily toward UTF-8 — even for non-Latin pages!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Sample code point, UTF-8 bytes, UTF-16 bytes, and 1,000-char size</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That 3-byte UTF-8 cost hits token budgets AND SMS/tweet limits historically too — until Unicode/BPE compression levels part of the playing field!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>UTF-8 = 1/2/3/4 bytes</strong>; <strong>UTF-16 = 2/4 bytes</strong>.</li><li><strong>50% ASCII + 50% Indic/CJK</strong> ties identically at <strong>2.0 bytes/char</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { utf8BytesPerCp, utf16BytesPerCp, docBytes } from './js/model.js';
+renderChrome({"brandMain": "UTF-8: 1 / 2 / 3 / 4 B", "brandSub": "Script Byte Tax", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+document.getElementById('thesis').innerHTML = `One Unicode character is NOT one byte! <strong>English ASCII</strong> costs <strong>1 byte in UTF-8</strong>. <strong>Arabic &amp; Cyrillic</strong> cost <strong>2 bytes</strong>. Every major <strong>Indic script (Devanagari, Tamil, Bengali) and CJK</strong> pays <strong>3 bytes in UTF-8</strong> — <strong>50% larger than UTF-16</strong> and <strong>3× larger than English!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>1 B</b><span>ASCII UTF-8</span></div><div class="kpi warn"><b>2 B</b><span>Arabic / Cyrillic</span></div><div class="kpi bad"><b>3 B</b><span>Indic / CJK UTF-8</span></div><div class="kpi bad"><b>4 B</b><span>Emoji (both!)</span></div>`;
+const W = 680, H = 220, sy = scale(0, 4.5, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.scripts.forEach((sc, i) => {
+  const x = 50 + i * 102;
+  svg('rect', { x, y: sy(sc.utf8B), width: 24, height: Math.max(2, 180 - sy(sc.utf8B)), rx: 3, fill: COL.terra }, g);
+  svg('rect', { x: x + 28, y: sy(sc.utf16B), width: 24, height: Math.max(2, 180 - sy(sc.utf16B)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 26, 198, sc.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 12, sy(sc.utf8B) - 4, `${sc.utf8B}B`, { 'text-anchor': 'middle', 'font-size': 9 });
+  text(g, x + 40, sy(sc.utf16B) - 4, `${sc.utf16B}B`, { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Script</th><th>Sample</th><th class="n">UTF-8 B</th><th class="n">UTF-16 B</th><th class="n">1k chars U8</th></tr></thead><tbody>` + data.scripts.map(sc => `<tr><td>${sc.name}</td><td>${sc.sample}</td><td class="n">${sc.utf8B}</td><td class="n">${sc.utf16B}</td><td class="n">${(sc.utf8B*1000).toLocaleString()} B</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

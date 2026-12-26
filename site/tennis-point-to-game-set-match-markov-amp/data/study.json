@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 1083,
+    "slug": "tennis-point-to-game-set-match-markov-amp",
+    "title": "Tennis Scoring Amplification: How 55% of Points Wins ~88% of Matches",
+    "question": "If one player wins just 55% of individual rallies — only 5 points ahead per 100 — why do they dominate a best-of-5 match almost 9 times out of 10?",
+    "parent": "KnowledgeAtlas",
+    "section": "CK",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "edges": [
+    {
+      "label": "Even (50%)",
+      "p": 0.5
+    },
+    {
+      "label": "Slight (52%)",
+      "p": 0.52
+    },
+    {
+      "label": "Solid (55%)",
+      "p": 0.55
+    },
+    {
+      "label": "Elite (58%)",
+      "p": 0.58
+    },
+    {
+      "label": "Dominant (62%)",
+      "p": 0.62
+    }
+  ]
+}

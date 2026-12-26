@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-language-culture",
   "theme": "Language, education & media",
-  "title": "Language, Education & Media Studies (90)",
-  "count": 90,
+  "title": "Language, Education & Media Studies (100)",
+  "count": 100,
   "studies": [
     {
       "num": 185,
@@ -2261,6 +2261,270 @@
       "tone": "slate",
       "status": "published",
       "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1081,
+      "slug": "sabine-room-reverberation-rt60-acoustics",
+      "chunk": 99,
+      "section": "CK",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+      "title": "Sabine Room Acoustics: Why Cathedrals Echo for 6 Seconds",
+      "question": "Why does a bare concrete lobby drown out speech while the exact same volume lined with acoustic foam sounds crisp like a recording booth?",
+      "hook": "Sabine's classic law gives RT60 = 0.161 · V / A (seconds for sound to fall 60 dB)! Doubling",
+      "key_stat": "Sabine's classic law gives RT60 = 0.161 · V / A (seconds for sound to fall 60 dB)! Doubling total absorption area A cuts reverberation time exactly in HALF — turning an unreadable 3.0 s echo chamber into a clear 0.7 s classroom!",
+      "blurb": "Sabine room-reverberation (RT60) calculator linking room volume, surface absorption area, and clarity for speech vs. symphony halls.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1082,
+      "slug": "heaps-law-vocabulary-growth-token-corpus",
+      "chunk": 99,
+      "section": "CK",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+      "title": "Heaps' Law: Why Reading 10× More Words Only ~3× Your Vocabulary",
+      "question": "If you scan 1 million words instead of 100,000, do you discover 10× more unique words — or does vocabulary slow down sharply?",
+      "hook": "Heaps' Law says distinct words grow as V(n) = K · n^β with β ≈ 0.45–0.65! At K = 15, β = 0.50",
+      "key_stat": "Heaps' Law says distinct words grow as V(n) = K · n^β with β ≈ 0.45–0.65! At K = 15, β = 0.50, 10,000 tokens hold 1,500 unique words; jump 100× to 1,000,000 tokens and vocabulary only grows 10× to 15,000!",
+      "blurb": "Quantitative-linguistics Heaps' Law calculator showing sub-linear unique-vocabulary growth and marginal new-word rate.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1083,
+      "slug": "tennis-point-to-game-set-match-markov-amp",
+      "chunk": 99,
+      "section": "CK",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+      "title": "Tennis Scoring Amplification: How 55% of Points Wins ~88% of Matches",
+      "question": "If one player wins just 55% of individual rallies — only 5 points ahead per 100 — why do they dominate a best-of-5 match almost 9 times out of 10?",
+      "hook": "Exact iid Markov chain! Win p = 55% of points → 62.3% of games → 75.5% of tiebreak sets → 84.5%",
+      "key_stat": "Exact iid Markov chain! Win p = 55% of points → 62.3% of games → 75.5% of tiebreak sets → 84.5% of best-of-3 → 90.2% of best-of-5 Grand Slam matches!",
+      "blurb": "Exact analytical tennis probability cascade converting single-point win rate p into game, set, best-of-3, and best-of-5 match odds.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1084,
+      "slug": "grading-curve-bell-z-score-percentile-shift",
+      "chunk": 99,
+      "section": "CK",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+      "title": "Exam Curves & Percentiles: Why +1.5σ Beats 93% of the Class",
+      "question": "If two exams have averages of 55 and 82, how does converting to a z-score reveal who actually ranked higher?",
+      "hook": "Standardizing z = (x − μ)/σ puts any bell-shaped exam on one universal ruler! Scoring 78 on a",
+      "key_stat": "Standardizing z = (x − μ)/σ puts any bell-shaped exam on one universal ruler! Scoring 78 on a tough test (μ=55, σ=12 → z = +1.92, 97.2nd percentile!) crushes scoring 90 on an easy test (μ=82, σ=8 → z = +1.00, 84.1st percentile)!",
+      "blurb": "Normal-distribution exam z-score and percentile converter with Abramowitz–Stegun error-function precision.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1085,
+      "slug": "unicode-utf8-vs-utf16-script-byte-tax-map",
+      "chunk": 99,
+      "section": "CK",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+      "title": "The Unicode Byte Tax: Why Devanagari & CJK Cost 3× English in UTF-8",
+      "question": "If you store the exact same 100 characters in English vs. Hindi vs. Arabic vs. Emoji, how many bytes does UTF-8 vs. UTF-16 charge?",
+      "hook": "UTF-8 charges 1 byte for ASCII (English), 2 bytes for Cyrillic/Arabic/Greek, 3 bytes for ALL",
+      "key_stat": "UTF-8 charges 1 byte for ASCII (English), 2 bytes for Cyrillic/Arabic/Greek, 3 bytes for ALL Indic & CJK scripts (Hindi, Tamil, Telugu, Chinese, Japanese!), and 4 bytes for Emoji — 3× heavier than English on the web!",
+      "blurb": "Unicode UTF-8 vs. UTF-16 encoding byte-size comparator across world scripts showing where UTF-16 actually beats UTF-8!",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CN",
+        "JP"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1086,
+      "slug": "shannon-english-letter-entropy-redundancy",
+      "chunk": 99,
+      "section": "CK",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+      "title": "Shannon's Language Entropy: Why English Is ~75% Redundant",
+      "question": "If a random 27-symbol alphabet packs 4.75 bits per letter, how many bits of REAL surprise does each English letter actually carry?",
+      "hook": "Uniform A–Z + space = log₂(27) = 4.755 bits/char! Letter frequencies alone drop it to ~4.07",
+      "key_stat": "Uniform A–Z + space = log₂(27) = 4.755 bits/char! Letter frequencies alone drop it to ~4.07 bits. Word & grammar context crush it all the way down to ~1.1–1.3 bits/char — making English ~75% redundant!",
+      "blurb": "Information-theory Shannon entropy comparator across random alphabets, English unigrams, word bigrams, and Shannon's guessing game.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1087,
+      "slug": "chess-swiss-pairing-rounds-log2-players-law",
+      "chunk": 99,
+      "section": "CK",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+      "title": "Swiss Chess Tournaments: Why 1,000 Players Only Need 10 Rounds",
+      "question": "How can a 1,024-player chess open crown a clear undefeated champion in just 10 rounds — instead of 1,023 rounds of round-robin?",
+      "hook": "Round-robin demands N−1 rounds (1,023 for 1,024 players — 523,776 total games!). Swiss pairing",
+      "key_stat": "Round-robin demands N−1 rounds (1,023 for 1,024 players — 523,776 total games!). Swiss pairing halves the undefeated pool every round: R = ⌈log₂(N)⌉ = just 10 rounds — a 102× speedup!",
+      "blurb": "Tournament-format comparator contrasting round-robin, Swiss log₂(N), and single-elimination total rounds and games.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU",
+        "US"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1088,
+      "slug": "dolby-inverse-square-concert-spl-distance-db",
+      "chunk": 99,
+      "section": "CK",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+      "title": "Concert Sound & Inverse-Square: −6 dB Point Source vs. −3 dB Line Array",
+      "question": "If a speaker hits 110 dB at 1 meter, why does a stadium line array stay loud far longer than a classic single speaker box?",
+      "hook": "Classic point-source speakers lose exact 6.02 dB every doubling of distance (1/r² intensity)!",
+      "key_stat": "Classic point-source speakers lose exact 6.02 dB every doubling of distance (1/r² intensity)! Hanging vertical line arrays approximate a cylindrical wave — losing just 3.01 dB per doubling (1/r), keeping row 50 much closer to row 1!",
+      "blurb": "Acoustic SPL distance-attenuation calculator contrasting point-source (−6 dB/doubling) vs. line-array (−3 dB/doubling) sound fields.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1089,
+      "slug": "typographic-modular-scale-ratio-font-ladder",
+      "chunk": 99,
+      "section": "CK",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+      "title": "Typographic Scales: Why Music Ratios Harmonize Font Ladders",
+      "question": "If body copy is 16 px, why does a geometric Major Third (1.25×) scale feel effortlessly balanced while Golden Ratio (1.618×) blows up H1 headings?",
+      "hook": "Modular typography mirrors musical intervals! Step 5 (H1) from a 16 px base hits 39.1 px under",
+      "key_stat": "Modular typography mirrors musical intervals! Step 5 (H1) from a 16 px base hits 39.1 px under Minor Third (1.20×), 48.8 px under Major Third (1.25×), 67.1 px under Perfect Fourth (1.333×), and a towering 177.6 px under Golden Ratio (1.618×)!",
+      "blurb": "Geometric modular-scale typography calculator linking classical musical interval ratios (1.125 → 1.618) to CSS heading hierarchies.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1090,
+      "slug": "stadium-sightline-c-value-bowl-rake-geometry",
+      "chunk": 99,
+      "section": "CK",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+      "title": "Stadium Bowl Geometry: The C-Value Law That Lets Row 40 See the Ball",
+      "question": "Why do stadium upper decks curve steeply like a parabola instead of rising as a straight staircase?",
+      "hook": "Classic architectural C-value formula: C = D·(N+R)/(D+T) − R! To keep clear sightlines (C ≥",
+      "key_stat": "Classic architectural C-value formula: C = D·(N+R)/(D+T) − R! To keep clear sightlines (C ≥ 90–120 mm) over the head directly in front of you, every row back forces a STEEPER step riser R — building the famous curved bowl!",
+      "blurb": "Architectural stadium sightline calculator computing vertical clearance C (mm) and progressive parabolic bowl risers across seating rows.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
       "tab_labels": [
         "Overview",
         "Calculator",

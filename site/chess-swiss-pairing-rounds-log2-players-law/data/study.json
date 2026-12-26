@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1087,
+    "slug": "chess-swiss-pairing-rounds-log2-players-law",
+    "title": "Swiss Chess Tournaments: Why 1,000 Players Only Need 10 Rounds",
+    "question": "How can a 1,024-player chess open crown a clear undefeated champion in just 10 rounds — instead of 1,023 rounds of round-robin?",
+    "parent": "KnowledgeAtlas",
+    "section": "CK",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sizes": [
+    {
+      "name": "8 players",
+      "n": 8
+    },
+    {
+      "name": "32 players",
+      "n": 32
+    },
+    {
+      "name": "128 players",
+      "n": 128
+    },
+    {
+      "name": "512 players",
+      "n": 512
+    },
+    {
+      "name": "1,024 players",
+      "n": 1024
+    },
+    {
+      "name": "4,096 players",
+      "n": 4096
+    }
+  ]
+}

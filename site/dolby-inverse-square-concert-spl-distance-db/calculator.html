@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Concert Sound &amp; Inverse-Square: −6 dB Point Source vs. −3 dB Line Array</title>
+<meta name="description" content="Vary source SPL @ 1 m and listener distance">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1088 · Acoustics, Linguistics, Games &amp; Cultural Math II</div>
+  <h1>Vary source SPL @ 1 m and listener distance</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Source SPL @ 1 m (dB) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="85" max="135" step="1" value="120"></div>
+<div class="ctl"><label>Listener distance (m) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="1" max="100" step="1" value="32"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">SPL falloff curve across 1 → 100 m: Line array (teal) vs. Point (terracotta)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { splPointSource, splLineArray } from './js/model.js';
+renderChrome({"brandMain": "−6.02 dB per 2× r", "brandSub": "Sound Falloff", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs=document.getElementById('r-s'), rd=document.getElementById('r-d');
+function render() {
+  const s=+rs.value, d=+rd.value, p=splPointSource(s,d), l=splLineArray(s,d);
+  document.getElementById('l-s').textContent=`${s} dB`; document.getElementById('l-d').textContent=`${d} m`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>${p.toFixed(1)} dB</b><span>Point source</span></div><div class="kpi good"><b>${l.toFixed(1)} dB</b><span>Line array</span></div><div class="kpi warn"><b>+${(l-p).toFixed(1)} dB</b><span>Array edge</span></div><div class="kpi"><b>${(Math.log2(d)).toFixed(1)}</b><span>Doublings</span></div>`;
+  document.getElementById('cc-note').textContent = `Without vertical J-shaped line arrays, front-row fans would go deaf just to let the back lawn hear a whisper!`;
+  const host=clear(document.getElementById('cc')), W=560, H=165, sx=scale(1,100,48,W-20), sy=scale(s-45,s+3,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let dp='', dl=''; for(let rx=1;rx<=100;rx+=2){dp+=`${rx===1?'M':'L'}${sx(rx)},${sy(splPointSource(s,rx))}`; dl+=`${rx===1?'M':'L'}${sx(rx)},${sy(splLineArray(s,rx))}`;}
+  svg('path',{d:dp,fill:'none',stroke:COL.terra,'stroke-width':2.5},g);
+  svg('path',{d:dl,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(d),cy:sy(p),r:4.5,fill:COL.terra},g);
+  svg('circle',{cx:sx(d),cy:sy(l),r:4.5,fill:COL.teal},g);
+  text(g,W/2,155,'Distance from stage (1 → 100 m)',{'text-anchor':'middle','font-size':10});
+}
+[rs,rd].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Typographic Scales: Why Music Ratios Harmonize Font Ladders</title>
+<meta name="description" content="Choose body font size and modular ratio r">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1089 · Acoustics, Linguistics, Games &amp; Cultural Math II</div>
+  <h1>Choose body font size and modular ratio r</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Base body size (px) <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="12" max="20" step="1" value="16"></div>
+<div class="ctl"><label>Scale ratio r <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="1.10" max="1.62" step="0.02" value="1.25"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Complete CSS heading ladder (caption −1 → display +5)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { scaleStepPx, ratioFromEndpoints } from './js/model.js';
+renderChrome({"brandMain": "sₙ = s₀ · rⁿ", "brandSub": "Modular Type Scale", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rb=document.getElementById('r-b'), rr=document.getElementById('r-r');
+function render() {
+  const b=+rb.value, r=+rr.value;
+  document.getElementById('l-b').textContent=`${b} px`; document.getElementById('l-r').textContent=`${r.toFixed(2)}×`;
+  document.getElementById('ck').innerHTML = `<div class="kpi"><b>${scaleStepPx(b,r,-1).toFixed(1)} px</b><span>Caption (−1)</span></div><div class="kpi good"><b>${scaleStepPx(b,r,2).toFixed(1)} px</b><span>H3 (+2)</span></div><div class="kpi warn"><b>${scaleStepPx(b,r,4).toFixed(1)} px</b><span>H1 (+4)</span></div><div class="kpi bad"><b>${scaleStepPx(b,r,5).toFixed(1)} px</b><span>Hero (+5)</span></div>`;
+  document.getElementById('cc-note').textContent = `Desktop uses wider ratios (1.25–1.333) while compact phones look cleaner on tighter ladders (1.125–1.20)!`;
+  const host=clear(document.getElementById('cc')), W=560, H=165, sy=scale(0,Math.max(80,scaleStepPx(b,r,5)*1.1),135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  [-1,0,1,2,3,4,5].forEach((st,i)=>{
+    const px=scaleStepPx(b,r,st), x=42+i*72;
+    svg('rect',{x,y:sy(px),width:44,height:Math.max(2,135-sy(px)),rx:3,fill:st===0?COL.indigo:COL.teal},g);
+    text(g,x+22,152,`${st>=0?'+':''}${st}`,{'text-anchor':'middle','font-size':10});
+    text(g,x+22,sy(px)-4,`${px.toFixed(0)}`,{'text-anchor':'middle','font-size':9});
+  });
+}
+[rb,rr].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

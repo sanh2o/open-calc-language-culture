@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 1088,
+    "slug": "dolby-inverse-square-concert-spl-distance-db",
+    "title": "Concert Sound & Inverse-Square: −6 dB Point Source vs. −3 dB Line Array",
+    "question": "If a speaker hits 110 dB at 1 meter, why does a stadium line array stay loud far longer than a classic single speaker box?",
+    "parent": "StudioVisual",
+    "section": "CK",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "distances": [
+    {
+      "label": "1 m (rig)",
+      "r": 1
+    },
+    {
+      "label": "2 m",
+      "r": 2
+    },
+    {
+      "label": "4 m",
+      "r": 4
+    },
+    {
+      "label": "8 m",
+      "r": 8
+    },
+    {
+      "label": "16 m",
+      "r": 16
+    },
+    {
+      "label": "32 m (back)",
+      "r": 32
+    },
+    {
+      "label": "64 m (lawn)",
+      "r": 64
+    }
+  ]
+}

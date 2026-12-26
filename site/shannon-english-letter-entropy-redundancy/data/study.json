@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1086,
+    "slug": "shannon-english-letter-entropy-redundancy",
+    "title": "Shannon's Language Entropy: Why English Is ~75% Redundant",
+    "question": "If a random 27-symbol alphabet packs 4.75 bits per letter, how many bits of REAL surprise does each English letter actually carry?",
+    "parent": "BharataBhashaAtlas",
+    "section": "CK",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "levels": [
+    {
+      "name": "Uniform 27 chars",
+      "bits": 4.755,
+      "note": "log₂(27) max"
+    },
+    {
+      "name": "English unigrams",
+      "bits": 4.07,
+      "note": "Letter freq only"
+    },
+    {
+      "name": "English bigrams",
+      "bits": 3.32,
+      "note": "Pairs (th, qu...)"
+    },
+    {
+      "name": "English trigrams",
+      "bits": 2.77,
+      "note": "3-char context"
+    },
+    {
+      "name": "Word-level 8-gram",
+      "bits": 1.75,
+      "note": "Short phrases"
+    },
+    {
+      "name": "Shannon human est.",
+      "bits": 1.25,
+      "note": "Full context"
+    }
+  ]
+}

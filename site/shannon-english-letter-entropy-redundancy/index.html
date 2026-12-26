@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Shannon&#x27;s Language Entropy: Why English Is ~75% Redundant</title>
+<meta name="description" content="If a random 27-symbol alphabet packs 4.75 bits per letter, how many bits of REAL surprise does each English letter actually carry?">
+<meta property="og:title" content="Shannon&#x27;s Language Entropy: Why English Is ~75% Redundant">
+<meta property="og:description" content="If a random 27-symbol alphabet packs 4.75 bits per letter, how many bits of REAL surprise does each English letter actually carry?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1086 · Acoustics, Linguistics, Games &amp; Cultural Math II · BharataBhashaAtlas · GLOBAL · GB · US</div>
+  <h1>If a random 27-symbol alphabet packs 4.75 bits per letter, how many bits of REAL surprise does each English letter actually carry?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Entropy (bits per character) as longer language context is revealed</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Redundancy isn&#x27;t waste — it&#x27;s error-correction that lets you read typo-filled texts effortlessly!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Context depth, entropy (bits/char), redundancy %, and max compression ratio</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Redundancy is why 'Ths sntnc s stll rdbl wthout vwls' works instantly — language evolved built-in error correction for noisy rooms!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>log₂(27) = 4.755 bits/char</strong> drops to <strong>~1.25 bits</strong> with context.</li><li><strong>~74% redundancy</strong> powers both zip compression and human typo tolerance.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { maxEntropy, redundancyPct } from './js/model.js';
+renderChrome({"brandMain": "H = −Σ pᵢ log₂ pᵢ", "brandSub": "Shannon Entropy", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const hMax = maxEntropy(27), rHum = redundancyPct(1.25, hMax);
+document.getElementById('thesis').innerHTML = `A flat 27-symbol alphabet packs <strong>${hMax.toFixed(2)} bits/character</strong>. Plain letter frequencies dip to <strong>4.07 bits</strong>. Once grammar, spelling, and meaning kick in, Claude Shannon estimated just <strong>~1.25 bits/char</strong> — meaning <strong>${rHum.toFixed(0)}% of English is predictable structure!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${hMax.toFixed(2)} b</b><span>Uniform 27-char</span></div><div class="kpi warn"><b>4.07 b</b><span>Letter freq</span></div><div class="kpi good"><b>1.25 b</b><span>Full context</span></div><div class="kpi good"><b>${rHum.toFixed(0)}%</b><span>Redundancy</span></div>`;
+const W = 680, H = 220, sy = scale(0, 5.2, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.levels.forEach((lv, i) => {
+  const x = 52 + i * 102;
+  svg('rect', { x, y: sy(lv.bits), width: 46, height: Math.max(2, 180 - sy(lv.bits)), rx: 3, fill: lv.bits < 2 ? COL.teal : COL.indigo }, g);
+  text(g, x + 23, 198, lv.name.split(' ')[1] || lv.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(lv.bits) - 5, `${lv.bits.toFixed(2)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Model</th><th class="n">Bits / char</th><th class="n">Redundancy %</th><th class="n">Ratio vs max</th><th>Source</th></tr></thead><tbody>` + data.levels.map(lv => `<tr><td>${lv.name}</td><td class="n">${lv.bits.toFixed(3)}</td><td class="n">${redundancyPct(lv.bits,hMax).toFixed(1)}%</td><td class="n">${(hMax/lv.bits).toFixed(2)}×</td><td>${lv.note}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

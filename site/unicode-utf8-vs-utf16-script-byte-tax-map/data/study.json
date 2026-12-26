@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1085,
+    "slug": "unicode-utf8-vs-utf16-script-byte-tax-map",
+    "title": "The Unicode Byte Tax: Why Devanagari & CJK Cost 3× English in UTF-8",
+    "question": "If you store the exact same 100 characters in English vs. Hindi vs. Arabic vs. Emoji, how many bytes does UTF-8 vs. UTF-16 charge?",
+    "parent": "BharataBhashaAtlas",
+    "section": "CK",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CN",
+      "JP"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scripts": [
+    {
+      "name": "English (ASCII)",
+      "utf8B": 1,
+      "utf16B": 2,
+      "sample": "U+0041"
+    },
+    {
+      "name": "Greek / Cyrillic",
+      "utf8B": 2,
+      "utf16B": 2,
+      "sample": "U+0410"
+    },
+    {
+      "name": "Arabic / Hebrew",
+      "utf8B": 2,
+      "utf16B": 2,
+      "sample": "U+0627"
+    },
+    {
+      "name": "Devanagari / Tamil",
+      "utf8B": 3,
+      "utf16B": 2,
+      "sample": "U+0915"
+    },
+    {
+      "name": "CJK / Hangul",
+      "utf8B": 3,
+      "utf16B": 2,
+      "sample": "U+4E2D"
+    },
+    {
+      "name": "Emoji (SMP)",
+      "utf8B": 4,
+      "utf16B": 4,
+      "sample": "U+1F600"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Concert Sound &amp; Inverse-Square: −6 dB Point Source vs. −3 dB Line Array</title>
+<meta name="description" content="If a speaker hits 110 dB at 1 meter, why does a stadium line array stay loud far longer than a classic single speaker box?">
+<meta property="og:title" content="Concert Sound &amp; Inverse-Square: −6 dB Point Source vs. −3 dB Line Array">
+<meta property="og:description" content="If a speaker hits 110 dB at 1 meter, why does a stadium line array stay loud far longer than a classic single speaker box?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1088 · Acoustics, Linguistics, Games &amp; Cultural Math II · StudioVisual · GLOBAL · US · EU</div>
+  <h1>If a speaker hits 110 dB at 1 meter, why does a stadium line array stay loud far longer than a classic single speaker box?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>SPL (dB) from a 120 dB source: Point source (terracotta) vs. Line array (teal)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">By 64 m, a cylindrical line array is 18.1 dB louder — equivalent to 64× more acoustic intensity!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Distance (m), point-source dB, line-array dB, and advantage (dB)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That's why modern concerts hang giant curved banana stacks of speakers — destructive interference off-axis squashes sound vertically into a tight flat pancake that only falls −3 dB per doubling!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Point source</strong>: <strong>−6.02 dB</strong> per 2× distance (1/r²).</li><li><strong>Line array</strong>: <strong>−3.01 dB</strong> per 2× distance (1/r) — <strong>+18 dB @ 64 m</strong>!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { splPointSource, splLineArray } from './js/model.js';
+renderChrome({"brandMain": "−6.02 dB per 2× r", "brandSub": "Sound Falloff", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const p64 = splPointSource(120, 64), l64 = splLineArray(120, 64);
+document.getElementById('thesis').innerHTML = `Walk from <strong>1 m to 64 m</strong> (6 distance doublings) in front of a <strong>120 dB</strong> speaker! A classic <strong>point source</strong> loses <strong>6.02 dB per doubling</strong>, falling to <strong>${p64.toFixed(1)} dB</strong>. A vertical <strong>line array</strong> spreads in a cylinder (<strong>−3.01 dB/doubling</strong>) — arriving <strong>${(l64-p64).toFixed(1)} dB stronger</strong> at <strong>${l64.toFixed(1)} dB!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>−6.02 dB</b><span>Point / 2× dist</span></div><div class="kpi good"><b>−3.01 dB</b><span>Line array / 2×</span></div><div class="kpi"><b>${p64.toFixed(1)} dB</b><span>Point @ 64 m</span></div><div class="kpi good"><b>${l64.toFixed(1)} dB</b><span>Line @ 64 m</span></div>`;
+const W = 680, H = 220, sy = scale(75, 125, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.distances.forEach((ds, i) => {
+  const sp = splPointSource(120, ds.r), sl = splLineArray(120, ds.r), x = 44 + i * 90;
+  svg('rect', { x, y: sy(sp), width: 22, height: Math.max(2, 180 - sy(sp)), rx: 3, fill: COL.terra }, g);
+  svg('rect', { x: x + 25, y: sy(sl), width: 22, height: Math.max(2, 180 - sy(sl)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 23, 198, `${ds.r}m`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 36, sy(sl) - 4, `${sl.toFixed(0)}`, { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Distance</th><th class="n">Point source dB</th><th class="n">Line array dB</th><th class="n">Line gain (dB)</th></tr></thead><tbody>` + data.distances.map(ds => {
+  const p = splPointSource(120,ds.r), l = splLineArray(120,ds.r);
+  return `<tr><td>${ds.label}</td><td class="n">${p.toFixed(1)}</td><td class="n">${l.toFixed(1)}</td><td class="n">+${(l-p).toFixed(1)} dB</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Exam Curves &amp; Percentiles: Why +1.5σ Beats 93% of the Class</title>
+<meta name="description" content="If two exams have averages of 55 and 82, how does converting to a z-score reveal who actually ranked higher?">
+<meta property="og:title" content="Exam Curves &amp; Percentiles: Why +1.5σ Beats 93% of the Class">
+<meta property="og:description" content="If two exams have averages of 55 and 82, how does converting to a z-score reveal who actually ranked higher?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1084 · Acoustics, Linguistics, Games &amp; Cultural Math II · KnowledgeAtlas · GLOBAL · US · IN</div>
+  <h1>If two exams have averages of 55 and 82, how does converting to a z-score reveal who actually ranked higher?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Cumulative percentile (%) across standard-normal z-score cutoffs (−1.5σ → +2.0σ)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">The steepest rank jumps happen right around the crowded mean (z = 0): +1σ leaps 50th → 84th!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Z-score, raw score (μ=70, σ=12), percentile, and top-tail %</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Strict bell-curve grading turns classmates into zero-sum competitors even when everybody learns well — whereas criterion-referenced grading rewards absolute mastery!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>±1σ = 68.3%</strong>, <strong>±2σ = 95.4%</strong> of a Gaussian class.</li><li><strong>78 on a tough exam</strong> can easily beat <strong>90 on an easy exam</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { normalCdf, zScore, percentile } from './js/model.js';
+renderChrome({"brandMain": "z = (x − μ) / σ", "brandSub": "Bell-Curve Grades", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const pEasy = percentile(90, 82, 8), pHard = percentile(78, 55, 12);
+document.getElementById('thesis').innerHTML = `Raw percentages fool everyone! A <strong>78%</strong> on a brutal exam (μ=55, σ=12, <strong>z = +1.92</strong>) lands in the <strong>${pHard.toFixed(1)}st percentile</strong> — blowing past a <strong>90%</strong> on an easy exam (μ=82, σ=8, <strong>z = +1.00, ${pEasy.toFixed(1)}st percentile</strong>)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${pHard.toFixed(1)}%</b><span>78 on hard test</span></div><div class="kpi warn"><b>${pEasy.toFixed(1)}%</b><span>90 on easy test</span></div><div class="kpi"><b>68.3%</b><span>Within ±1σ</span></div><div class="kpi"><b>95.4%</b><span>Within ±2σ</span></div>`;
+const W = 680, H = 220, sy = scale(0, 100, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.cutoffs.forEach((c, i) => {
+  const pc = normalCdf(c.z) * 100, x = 52 + i * 102;
+  svg('rect', { x, y: sy(pc), width: 46, height: Math.max(2, 180 - sy(pc)), rx: 3, fill: c.z >= 1.5 ? COL.teal : COL.ochre }, g);
+  text(g, x + 23, 198, `${c.z >= 0 ? '+' : ''}${c.z}σ`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(pc) - 5, `${pc.toFixed(1)}%`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Band</th><th class="n">z</th><th class="n">Score (70±12)</th><th class="n">Percentile</th><th class="n">Top %</th></tr></thead><tbody>` + data.cutoffs.map(c => {
+  const pc = normalCdf(c.z) * 100;
+  return `<tr><td>${c.grade}</td><td class="n">${c.z.toFixed(1)}</td><td class="n">${(70 + c.z * 12).toFixed(1)}</td><td class="n">${pc.toFixed(2)}%</td><td class="n">${(100 - pc).toFixed(2)}%</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

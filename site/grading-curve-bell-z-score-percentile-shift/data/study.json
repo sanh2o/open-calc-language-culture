@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 1084,
+    "slug": "grading-curve-bell-z-score-percentile-shift",
+    "title": "Exam Curves & Percentiles: Why +1.5σ Beats 93% of the Class",
+    "question": "If two exams have averages of 55 and 82, how does converting to a z-score reveal who actually ranked higher?",
+    "parent": "KnowledgeAtlas",
+    "section": "CK",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cutoffs": [
+    {
+      "grade": "D / Floor",
+      "z": -1.5
+    },
+    {
+      "grade": "C- / Low",
+      "z": -1.0
+    },
+    {
+      "grade": "C+ / Avg",
+      "z": 0.0
+    },
+    {
+      "grade": "B+ / Strong",
+      "z": 1.0
+    },
+    {
+      "grade": "A / Top 7%",
+      "z": 1.5
+    },
+    {
+      "grade": "A+ / Top 2.3%",
+      "z": 2.0
+    }
+  ]
+}

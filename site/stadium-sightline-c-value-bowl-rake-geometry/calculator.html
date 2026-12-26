@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Stadium Bowl Geometry: The C-Value Law That Lets Row 40 See the Ball</title>
+<meta name="description" content="Test viewer distance D, height N above field, and step riser R">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1090 · Acoustics, Linguistics, Games &amp; Cultural Math II</div>
+  <h1>Test viewer distance D, height N above field, and step riser R</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Distance D to touchline (m) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="8" max="60" step="2" value="25"></div>
+<div class="ctl"><label>Eye height N above field (m) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="2" max="22" step="1" value="10"></div>
+<div class="ctl"><label>Row riser R (cm) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="20" max="60" step="2" value="40"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Sightline clearance C (mm) vs. UK Green Guide thresholds (60 / 90 / 120 mm)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { greenGuideCMm, requiredRiserM } from './js/model.js';
+renderChrome({"brandMain": "C = D·(N+R)/(D+T) − R", "brandSub": "Stadium Sightlines", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd=document.getElementById('r-d'), rn=document.getElementById('r-n'), rr=document.getElementById('r-r');
+function render() {
+  const d=+rd.value, n=+rn.value, r=+rr.value/100;
+  const c=greenGuideCMm(d,n,r,0.80), need90=requiredRiserM(d,n,90,0.80)*100;
+  document.getElementById('l-d').textContent=`${d} m`; document.getElementById('l-n').textContent=`${n} m`; document.getElementById('l-r').textContent=`${rr.value} cm`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${c>=90?'good':'bad'}"><b>${c.toFixed(0)} mm</b><span>Sightline C</span></div><div class="kpi warn"><b>${need90.toFixed(1)} cm</b><span>Riser for 90mm</span></div><div class="kpi"><b>${(Math.atan(r/0.8)*180/Math.PI).toFixed(1)}°</b><span>Bowl rake angle</span></div><div class="kpi"><b>0.80 m</b><span>Row tread T</span></div>`;
+  document.getElementById('cc-note').textContent = `C = 60 mm is minimum, 90 mm is standard good view, and 120 mm is premium unobstructed seating!`;
+  const host=clear(document.getElementById('cc')), W=560, H=160, sx=scale(0,160,110,W-30);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  [['Minimum 60',60,COL.ochre],['Good 90',90,COL.indigo],['Superb 120',120,COL.teal],['Your seat',Math.max(0,Math.min(160,c)),c>=90?COL.teal:COL.terra]].forEach(([nm,val,col],i)=>{
+    const y=18+i*32;
+    svg('rect',{x:110,y,width:Math.max(3,sx(val)-110),height:22,rx:3,fill:col},g);
+    text(g,102,y+15,nm,{'text-anchor':'end','font-size':10});
+    text(g,sx(val)+6,y+15,`${val.toFixed(0)} mm`,{'font-size':9.5});
+  });
+}
+[rd,rn,rr].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

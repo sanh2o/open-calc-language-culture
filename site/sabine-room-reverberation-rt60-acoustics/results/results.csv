@@ -1,0 +1,7 @@
+name,volM3,absSabin,target
+"Vocal booth",12,10,"Speech <0.3s"
+"Living room",90,32,"Warm ~0.45s"
+"Classroom",220,50,"Speech ~0.7s"
+"Concert hall",15000,1200,"Symphony ~2.0s"
+"Bare gym",6000,240,"Echo ~4.0s"
+"Stone cathedral",60000,1500,"Choir ~6.4s"

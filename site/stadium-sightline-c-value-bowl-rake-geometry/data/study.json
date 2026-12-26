@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1090,
+    "slug": "stadium-sightline-c-value-bowl-rake-geometry",
+    "title": "Stadium Bowl Geometry: The C-Value Law That Lets Row 40 See the Ball",
+    "question": "Why do stadium upper decks curve steeply like a parabola instead of rising as a straight staircase?",
+    "parent": "StudioVisual",
+    "section": "CK",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tiers": [
+    {
+      "name": "Row 5 (pitchside)",
+      "row": 5,
+      "distM": 12,
+      "riserM": 0.25
+    },
+    {
+      "name": "Row 15 (lower)",
+      "row": 15,
+      "distM": 20,
+      "riserM": 0.32
+    },
+    {
+      "name": "Row 25 (mid)",
+      "row": 25,
+      "distM": 28,
+      "riserM": 0.39
+    },
+    {
+      "name": "Row 35 (upper)",
+      "row": 35,
+      "distM": 36,
+      "riserM": 0.45
+    },
+    {
+      "name": "Row 45 (top deck)",
+      "row": 45,
+      "distM": 44,
+      "riserM": 0.52
+    }
+  ]
+}

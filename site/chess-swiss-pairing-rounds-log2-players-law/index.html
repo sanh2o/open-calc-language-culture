@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Swiss Chess Tournaments: Why 1,000 Players Only Need 10 Rounds</title>
+<meta name="description" content="How can a 1,024-player chess open crown a clear undefeated champion in just 10 rounds — instead of 1,023 rounds of round-robin?">
+<meta property="og:title" content="Swiss Chess Tournaments: Why 1,000 Players Only Need 10 Rounds">
+<meta property="og:description" content="How can a 1,024-player chess open crown a clear undefeated champion in just 10 rounds — instead of 1,023 rounds of round-robin?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1087 · Acoustics, Linguistics, Games &amp; Cultural Math II · KnowledgeAtlas · GLOBAL · IN · EU · US</div>
+  <h1>How can a 1,024-player chess open crown a clear undefeated champion in just 10 rounds — instead of 1,023 rounds of round-robin?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Rounds required: Swiss ⌈log₂ N⌉ (teal) vs. Round-Robin N−1 (log bar note)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Doubling the tournament field adds just ONE extra Swiss round — everyone plays every round!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Players, Swiss rounds, Round-Robin rounds, Swiss games, and RR games</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Swiss pairing is the ultimate real-world algorithm: you get single-elimination speed (log₂ N), full weekend participation (no instant knockouts), and solid mid-table rankings all at once!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Swiss = ⌈log₂ N⌉ rounds</strong>: 1,024 players finish in <strong>10 rounds</strong>.</li><li><strong>Round-Robin</strong> blows up as <strong>N(N−1)/2 games</strong> (523,776!).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { swissRounds, roundRobinRounds, roundRobinGames, swissGames } from './js/model.js';
+renderChrome({"brandMain": "R = ⌈log₂(N)⌉", "brandSub": "Swiss vs Round-Robin", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const s1k = swissRounds(1024), rr1k = roundRobinRounds(1024);
+document.getElementById('thesis').innerHTML = `In a <strong>1,024-player chess open</strong>, full round-robin requires <strong>${rr1k.toLocaleString()} rounds</strong> and <strong>${roundRobinGames(1024).toLocaleString()} games!</strong> Swiss pairing keeps EVERYONE playing all weekend while still finding a unique undefeated winner in just <strong>${s1k} rounds</strong> (<strong>${(rr1k/s1k).toFixed(0)}× fewer rounds!</strong>).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${s1k} rds</b><span>Swiss @ 1,024</span></div><div class="kpi bad"><b>${rr1k.toLocaleString()} rds</b><span>Round-Robin @ 1,024</span></div><div class="kpi good"><b>${(roundRobinGames(1024)/swissGames(1024)).toFixed(0)}×</b><span>Game savings</span></div><div class="kpi warn"><b>+1 rd</b><span>Per 2× players</span></div>`;
+const W = 680, H = 220, sy = scale(0, 14, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.sizes.forEach((sz, i) => {
+  const sr = swissRounds(sz.n), x = 52 + i * 102;
+  svg('rect', { x, y: sy(sr), width: 46, height: Math.max(2, 180 - sy(sr)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 23, 198, `${sz.n.toLocaleString()}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(sr) - 5, `${sr} rds`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Field</th><th class="n">Swiss rds</th><th class="n">RR rds</th><th class="n">Swiss games</th><th class="n">RR games</th></tr></thead><tbody>` + data.sizes.map(sz => `<tr><td>${sz.name}</td><td class="n">${swissRounds(sz.n)}</td><td class="n">${roundRobinRounds(sz.n).toLocaleString()}</td><td class="n">${swissGames(sz.n).toLocaleString()}</td><td class="n">${roundRobinGames(sz.n).toLocaleString()}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,7 @@
+name,bits,note
+"Uniform 27 chars",4.755,"log₂(27) max"
+"English unigrams",4.07,"Letter freq only"
+"English bigrams",3.32,"Pairs (th, qu...)"
+"English trigrams",2.77,"3-char context"
+"Word-level 8-gram",1.75,"Short phrases"
+"Shannon human est.",1.25,"Full context"

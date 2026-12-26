@@ -1,0 +1,7 @@
+name,tokens,note
+"Short essay",1000,"Compact"
+"Novella",25000,"Single author"
+"Novel",100000,"Classic length"
+"Encyclopedia vol",1000000,"Multi-topic"
+"News year",10000000,"Names + places"
+"Web crawl slice",100000000,"Rare typos/jargon"

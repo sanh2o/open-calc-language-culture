@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Sabine Room Acoustics: Why Cathedrals Echo for 6 Seconds</title>
+<meta name="description" content="Vary room volume and total acoustic absorption (metric Sabins)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1081 · Acoustics, Linguistics, Games &amp; Cultural Math II</div>
+  <h1>Vary room volume and total acoustic absorption (metric Sabins)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Room volume V (m³) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="20" max="2000" step="20" value="220"></div>
+<div class="ctl"><label>Absorption A (m² Sabins) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="10" max="250" step="5" value="50"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">RT60 (seconds) dropping hyperbolically as absorption A increases</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { sabineRt60, neededSabins } from './js/model.js';
+renderChrome({"brandMain": "RT60 = 0.161 · V / A", "brandSub": "Sabine Acoustics", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rv=document.getElementById('r-v'), ra=document.getElementById('r-a');
+function render() {
+  const v=+rv.value, a=+ra.value, rt=sabineRt60(v,a), need06=neededSabins(v,0.6);
+  document.getElementById('l-v').textContent=`${v} m³`; document.getElementById('l-a').textContent=`${a} m²`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${rt>1.2?'bad':'good'}"><b>${rt.toFixed(2)} s</b><span>Current RT60</span></div><div class="kpi warn"><b>${need06.toFixed(0)} m²</b><span>Needed for 0.6s</span></div><div class="kpi"><b>${Math.max(0,need06-a).toFixed(0)} m²</b><span>Extra panels</span></div><div class="kpi"><b>${(0.161*v/Math.max(1,a)).toFixed(2)}</b><span>Sabine ratio</span></div>`;
+  document.getElementById('cc-note').textContent = `Because RT60 falls as 1/A, the FIRST acoustic panels do huge work — later panels give diminishing returns!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(10,250,48,W-20), sy=scale(0,Math.min(5,sabineRt60(v,10)*1.05),135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let ax=10;ax<=250;ax+=10) d+=`${ax===10?'M':'L'}${sx(ax)},${sy(Math.min(5,sabineRt60(v,ax)))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(a),cy:sy(Math.min(5,rt)),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Equivalent absorption area A (10 → 250 m² Sabins)',{'text-anchor':'middle','font-size':10});
+}
+[rv,ra].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

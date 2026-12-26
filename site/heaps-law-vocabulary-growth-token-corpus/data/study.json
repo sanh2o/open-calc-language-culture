@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1082,
+    "slug": "heaps-law-vocabulary-growth-token-corpus",
+    "title": "Heaps' Law: Why Reading 10× More Words Only ~3× Your Vocabulary",
+    "question": "If you scan 1 million words instead of 100,000, do you discover 10× more unique words — or does vocabulary slow down sharply?",
+    "parent": "BharataBhashaAtlas",
+    "section": "CK",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "corpora": [
+    {
+      "name": "Short essay",
+      "tokens": 1000,
+      "note": "Compact"
+    },
+    {
+      "name": "Novella",
+      "tokens": 25000,
+      "note": "Single author"
+    },
+    {
+      "name": "Novel",
+      "tokens": 100000,
+      "note": "Classic length"
+    },
+    {
+      "name": "Encyclopedia vol",
+      "tokens": 1000000,
+      "note": "Multi-topic"
+    },
+    {
+      "name": "News year",
+      "tokens": 10000000,
+      "note": "Names + places"
+    },
+    {
+      "name": "Web crawl slice",
+      "tokens": 100000000,
+      "note": "Rare typos/jargon"
+    }
+  ]
+}

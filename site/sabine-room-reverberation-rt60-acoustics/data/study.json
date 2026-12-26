@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 1081,
+    "slug": "sabine-room-reverberation-rt60-acoustics",
+    "title": "Sabine Room Acoustics: Why Cathedrals Echo for 6 Seconds",
+    "question": "Why does a bare concrete lobby drown out speech while the exact same volume lined with acoustic foam sounds crisp like a recording booth?",
+    "parent": "StudioVisual",
+    "section": "CK",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math II",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rooms": [
+    {
+      "name": "Vocal booth",
+      "volM3": 12,
+      "absSabin": 10.0,
+      "target": "Speech <0.3s"
+    },
+    {
+      "name": "Living room",
+      "volM3": 90,
+      "absSabin": 32.0,
+      "target": "Warm ~0.45s"
+    },
+    {
+      "name": "Classroom",
+      "volM3": 220,
+      "absSabin": 50.0,
+      "target": "Speech ~0.7s"
+    },
+    {
+      "name": "Concert hall",
+      "volM3": 15000,
+      "absSabin": 1200.0,
+      "target": "Symphony ~2.0s"
+    },
+    {
+      "name": "Bare gym",
+      "volM3": 6000,
+      "absSabin": 240.0,
+      "target": "Echo ~4.0s"
+    },
+    {
+      "name": "Stone cathedral",
+      "volM3": 60000,
+      "absSabin": 1500.0,
+      "target": "Choir ~6.4s"
+    }
+  ]
+}

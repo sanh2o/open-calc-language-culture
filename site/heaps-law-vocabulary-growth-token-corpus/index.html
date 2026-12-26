@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Heaps&#x27; Law: Why Reading 10× More Words Only ~3× Your Vocabulary</title>
+<meta name="description" content="If you scan 1 million words instead of 100,000, do you discover 10× more unique words — or does vocabulary slow down sharply?">
+<meta property="og:title" content="Heaps&#x27; Law: Why Reading 10× More Words Only ~3× Your Vocabulary">
+<meta property="og:description" content="If you scan 1 million words instead of 100,000, do you discover 10× more unique words — or does vocabulary slow down sharply?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1082 · Acoustics, Linguistics, Games &amp; Cultural Math II · BharataBhashaAtlas · GLOBAL · IN · US</div>
+  <h1>If you scan 1 million words instead of 100,000, do you discover 10× more unique words — or does vocabulary slow down sharply?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Unique vocabulary V(n) = 15 · n^0.50 vs. corpus length (1k → 100M tokens)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Sub-linear growth explains why every dictionary stays tiny compared to the river of text written in it!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Corpus tokens, expected unique types, type-token ratio %, and new word per 100 tokens</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Heaps' Law and Zipf's Law are mathematical twins: when word frequencies follow Zipf's 1/r^s law, the number of distinct words seen in n tokens automatically obeys n^(1/s)!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>V(n) = K·n^β</strong>: at β=0.5, <strong>100× text → 10× vocabulary</strong>.</li><li>Inflection-rich scripts (Tamil, Telugu, Turkish) push β higher than English.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { heapsVocab, marginalNewWordRate } from './js/model.js';
+renderChrome({"brandMain": "V(n) = K · n^β", "brandSub": "Heaps' Law", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const v1k = heapsVocab(1e3), v100k = heapsVocab(1e5), v100m = heapsVocab(1e8);
+document.getElementById('thesis').innerHTML = `Under classic <strong>Heaps' Law (K=15, β=0.50)</strong>, a <strong>1,000-word essay</strong> holds <strong>${Math.round(v1k)} unique words</strong> (${fmt.pct(v1k/1000,0)} novel!). Scale <strong>100,000×</strong> to a <strong>100M-token web crawl</strong> and unique words only grow <strong>316×</strong> to <strong>${Math.round(v100m).toLocaleString()}</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${Math.round(v1k)}</b><span>1k tokens</span></div><div class="kpi"><b>${Math.round(v100k).toLocaleString()}</b><span>100k novel</span></div><div class="kpi warn"><b>${Math.round(heapsVocab(1e6)).toLocaleString()}</b><span>1M tokens</span></div><div class="kpi bad"><b>${(marginalNewWordRate(1e6)*100).toFixed(2)}%</b><span>New @ 1M tokens</span></div>`;
+const W = 680, H = 220, sy = scale(0, 160000, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.corpora.forEach((cp, i) => {
+  const v = heapsVocab(cp.tokens), x = 52 + i * 102;
+  svg('rect', { x, y: sy(v), width: 46, height: Math.max(2, 180 - sy(v)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 23, 198, cp.tokens >= 1e6 ? `${cp.tokens/1e6}M` : `${cp.tokens/1e3}k`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(v) - 5, v >= 1000 ? `${(v/1000).toFixed(0)}k` : `${Math.round(v)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Corpus</th><th class="n">Tokens n</th><th class="n">Unique V(n)</th><th class="n">TTR %</th><th class="n">New / 100</th></tr></thead><tbody>` + data.corpora.map(cp => {
+  const v = heapsVocab(cp.tokens);
+  return `<tr><td>${cp.name}</td><td class="n">${cp.tokens.toLocaleString()}</td><td class="n">${Math.round(v).toLocaleString()}</td><td class="n">${(v/cp.tokens*100).toFixed(2)}%</td><td class="n">${(marginalNewWordRate(cp.tokens)*100).toFixed(3)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>
