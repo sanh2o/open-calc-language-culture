@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · The Acoustic Mass Law: Why Bass Punches Right Through Apartment Drywall</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1287</div>
+  <h1>How The Acoustic Mass Law: Why Bass Punches Right Through Apartment Drywall is computed</h1>
+  <p class="thesis">Exact limp-wall acoustic Mass Law for field-incidence (0°–78° diffuse sound field) and normal-incidence plane waves in air (ρc = 415 Pa·s/m).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">TL_norm = 20·log₁₀(π·f·m / 415)  |  TL_field ≈ 20·log₁₀(m·f) − 47.4 dB</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Beranek, L. L. &amp; Vér, I. L. (1992):</strong> Noise and Vibration Control Engineering, Wiley (Acoustic Mass Law).</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Real stiff panels suffer a &#x27;coincidence dip&#x27; of 5–15 dB at the critical frequency where bending waves match airborne wavelength (e.g. ~2–3 kHz in 12 mm drywall).</li><li>Flanking paths (electrical outlets, door gaps, HVAC ducts) cap practical apartment walls well below monolithic concrete predictions.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Mass Law +6 dB", "brandSub": "Wall Acoustic Loss", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

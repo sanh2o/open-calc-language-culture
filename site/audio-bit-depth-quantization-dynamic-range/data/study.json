@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1288,
+    "slug": "audio-bit-depth-quantization-dynamic-range",
+    "title": "Digital Audio Bit Depth (6.02N + 1.76 dB): Why 16-Bit CD Is Plenty for Listening and 24-Bit Is for Recording",
+    "question": "What does every extra bit of digital audio actually buy you in noise-floor silence — and can any real microphone or human ear ever hear the bottom 4 bits of a 24-bit file?",
+    "parent": "ANS",
+    "section": "DE",
+    "section_name": "Language, Acoustics, Media & Cultural Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "8-bit Retro (22.05 kHz)",
+      "bitDepth": 8,
+      "sampleRateKhz": 22.05
+    },
+    {
+      "name": "12-bit Sampler (32 kHz)",
+      "bitDepth": 12,
+      "sampleRateKhz": 32.0
+    },
+    {
+      "name": "16-bit Audio CD (44.1 kHz)",
+      "bitDepth": 16,
+      "sampleRateKhz": 44.1
+    },
+    {
+      "name": "16-bit Broadcast (48 kHz)",
+      "bitDepth": 16,
+      "sampleRateKhz": 48.0
+    },
+    {
+      "name": "24-bit Studio (48 kHz)",
+      "bitDepth": 24,
+      "sampleRateKhz": 48.0
+    },
+    {
+      "name": "24-bit Hi-Res (192 kHz)",
+      "bitDepth": 24,
+      "sampleRateKhz": 192.0
+    }
+  ]
+}

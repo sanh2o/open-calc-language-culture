@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1286,
+    "slug": "dolly-zoom-focal-length-perspective-ratio",
+    "title": "The Hitchcock Dolly Zoom: Why Telephoto Lenses Make the Background Swell 16x in Area",
+    "question": "When a cinematographer keeps an actor the exact same height in the frame while dollying backward from a 24 mm wide lens to a 200 mm telephoto, how much bigger does a landmark 20 m behind them become?",
+    "parent": "StudioVisual",
+    "section": "DE",
+    "section_name": "Language, Acoustics, Media & Cultural Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "FR"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Ultra-Wide 16 mm",
+      "focalMm": 16,
+      "subjectFillPct": 50,
+      "bgOffsetM": 20
+    },
+    {
+      "name": "Wide Cinema 24 mm",
+      "focalMm": 24,
+      "subjectFillPct": 50,
+      "bgOffsetM": 20
+    },
+    {
+      "name": "Standard 50 mm",
+      "focalMm": 50,
+      "subjectFillPct": 50,
+      "bgOffsetM": 20
+    },
+    {
+      "name": "Portrait 85 mm",
+      "focalMm": 85,
+      "subjectFillPct": 50,
+      "bgOffsetM": 20
+    },
+    {
+      "name": "Telephoto 200 mm",
+      "focalMm": 200,
+      "subjectFillPct": 50,
+      "bgOffsetM": 20
+    },
+    {
+      "name": "Super-Tele 400 mm",
+      "focalMm": 400,
+      "subjectFillPct": 50,
+      "bgOffsetM": 20
+    }
+  ]
+}

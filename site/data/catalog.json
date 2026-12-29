@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-language-culture",
   "theme": "Language, education & media",
-  "title": "Language, Education & Media Studies (110)",
-  "count": 110,
+  "title": "Language, Education & Media Studies (120)",
+  "count": 120,
   "studies": [
     {
       "num": 185,
@@ -2793,6 +2793,276 @@
         "EU"
       ],
       "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1281,
+      "slug": "bpe-tokenizer-fertility-indic-latin-tax",
+      "chunk": 119,
+      "section": "DE",
+      "section_name": "Language, Acoustics, Media & Cultural Math IV",
+      "title": "BPE Tokenizer Fertility Tax: Why Hindi and Tamil Cost 3x to 5x More LLM Tokens Than English",
+      "question": "If you feed the exact same 10,000-word document into a frontier LLM in English vs. Hindi, Tamil, or Burmese, how much more do you pay — and how fast does your context window shrink?",
+      "hook": "Subword BPE tokenizers trained on English-heavy corpora average ~1.30 tokens per English",
+      "key_stat": "Subword BPE tokenizers trained on English-heavy corpora average ~1.30 tokens per English word, but explode to ~3.1 tokens/word in Hindi Devanagari, ~4.5 in Tamil, and ~6.2 in Burmese — slashing a 128k-token context window from 98,500 English words down to just 28,400 Tamil words while multiplying API costs 3.5x–4.8x!",
+      "blurb": "First-principles BPE subword fertility calculator quantifying LLM token inflation, context-window shrinkage, and API cost penalty across Latin and Indic scripts.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "BD",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1282,
+      "slug": "fletcher-munson-equal-loudness-bass-drop",
+      "chunk": 119,
+      "section": "DE",
+      "section_name": "Language, Acoustics, Media & Cultural Math IV",
+      "title": "Fletcher-Munson Equal Loudness: Why Turning Down the Volume Kills the Bass First",
+      "question": "Why does a song that sounds punchy and balanced at 80 dB suddenly sound thin and tinny when you turn the dial down to 40 dB at midnight?",
+      "hook": "Under the exact ISO 226 equal-loudness model, matching a 1,000 Hz tone at 80 phons requires",
+      "key_stat": "Under the exact ISO 226 equal-loudness model, matching a 1,000 Hz tone at 80 phons requires +16.7 dB extra SPL at 63 Hz — turn listening down to 40 phons and 63 Hz needs +29.4 dB extra, creating a brutal 12.7 dB perceived bass collapse (~19x acoustic power deficit)!",
+      "blurb": "Exact ISO 226:2003 parametric equal-loudness calculator computing required sound pressure level (dB SPL), bass boost penalty vs. 1 kHz, and low-volume bass loss.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1283,
+      "slug": "chroma-subsampling-420-vs-444-bandwidth-math",
+      "chunk": 119,
+      "section": "DE",
+      "section_name": "Language, Acoustics, Media & Cultural Math IV",
+      "title": "Chroma Subsampling (4:4:4 vs. 4:2:0): How Video Cuts Half Its Color Data Before Compression",
+      "question": "Why does every Blu-ray, Netflix 4K stream, and HDMI game console quietly throw away 75% of color resolution using 4:2:0 chroma subsampling?",
+      "hook": "In a 4x2 pixel block, 4:4:4 stores 24 samples (8 Y + 8 Cb + 8 Cr = 3.0/px), whereas 4:2:0",
+      "key_stat": "In a 4x2 pixel block, 4:4:4 stores 24 samples (8 Y + 8 Cb + 8 Cr = 3.0/px), whereas 4:2:0 keeps all 8 brightness samples but just 2 Cb + 2 Cr (1.5/px) — slashing raw bandwidth an exact 50.0% so 8K 60fps 10-bit video drops from 59.7 Gbps (breaking HDMI 2.1's 48 Gbps wall!) down to 29.9 Gbps!",
+      "blurb": "Exact Y'CbCr chroma-subsampling bandwidth calculator comparing 4:4:4, 4:2:2, 4:2:0, and 4:1:0 sample rates, data savings, and HDMI 2.1 headroom.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "KR"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1284,
+      "slug": "guitar-string-mersenne-law-tension-gauge",
+      "chunk": 119,
+      "section": "DE",
+      "section_name": "Language, Acoustics, Media & Cultural Math IV",
+      "title": "Mersenne's Law of Vibrating Strings: Why Thicker Strings Don't Stop a High E From Snapping",
+      "question": "If you swap from .009\" to .011\" guitar strings, how much harder do they pull on the neck — and why does tuning too high snap a thick string at the exact same pitch as a thin one?",
+      "hook": "Under Mersenne's Law T = 4·L²·f²·μ, stepping a 25.5\" Fender high-E string from .009\" to",
+      "key_stat": "Under Mersenne's Law T = 4·L²·f²·μ, stepping a 25.5\" Fender high-E string from .009\" to .011\" jumps tension 49.4% (from 13.2 to 19.7 lb) — yet tensile stress σ = 4·ρ·L²·f² cancels diameter completely, meaning EVERY solid steel string hits its ~2,200 MPa snapping wall at the exact same frequency!",
+      "blurb": "Exact Mersenne's Law vibrating-string physics calculator computing tension (N and lbf), steel tensile stress (MPa), and breaking margin across gauge, scale length, and pitch.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "JP"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1285,
+      "slug": "wordle-shannon-entropy-eliminated-words",
+      "chunk": 119,
+      "section": "DE",
+      "section_name": "Language, Acoustics, Media & Cultural Math IV",
+      "title": "Wordle Information Theory: How One Optimal 5-Letter Opener Kills 98.3% of All Answers",
+      "question": "Why does an information-theoretic opener like SALET or CRANE shatter a 2,315-word puzzle down to ~40 survivors in a single turn while a weak opener leaves hundreds?",
+      "hook": "Each 5-letter Wordle guess outputs one of 3⁵ = 243 gray/yellow/green patterns, capping",
+      "key_stat": "Each 5-letter Wordle guess outputs one of 3⁵ = 243 gray/yellow/green patterns, capping theoretical information at log₂(243) = 7.92 bits. Top openers harvest ~5.86 bits (74% of the channel limit!), dividing 2,315 answers by 2^5.86 = 58x in turn 1 — leaving just ~40 candidate words!",
+      "blurb": "Exact Shannon channel-capacity calculator for Wordle-style deduction games computing pattern ceiling 3^L, bits harvested per turn, survivor count, and solve horizon.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1286,
+      "slug": "dolly-zoom-focal-length-perspective-ratio",
+      "chunk": 119,
+      "section": "DE",
+      "section_name": "Language, Acoustics, Media & Cultural Math IV",
+      "title": "The Hitchcock Dolly Zoom: Why Telephoto Lenses Make the Background Swell 16x in Area",
+      "question": "When a cinematographer keeps an actor the exact same height in the frame while dollying backward from a 24 mm wide lens to a 200 mm telephoto, how much bigger does a landmark 20 m behind them become?",
+      "hook": "Perspective compression is pure distance geometry, NOT lens distortion! Keeping a 1.75 m",
+      "key_stat": "Perspective compression is pure distance geometry, NOT lens distortion! Keeping a 1.75 m actor at 50% of a full-frame sensor forces camera distance D = f·(1.75/12 mm): zooming 24 mm → 200 mm pushes the camera from 3.5 m back to 29.2 m, swelling a background 20 m behind the actor 4.0x taller — a dizzying 15.9x jump in screen area!",
+      "blurb": "Exact thin-lens perspective & field-of-view calculator quantifying Hitchcock dolly-zoom camera distance, horizontal FOV, and background-to-subject magnification.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "FR"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1287,
+      "slug": "soundproofing-mass-law-6db-doubling-wall",
+      "chunk": 119,
+      "section": "DE",
+      "section_name": "Language, Acoustics, Media & Cultural Math IV",
+      "title": "The Acoustic Mass Law: Why Bass Punches Right Through Apartment Drywall",
+      "question": "Why can you barely hear your neighbor's conversation through a wall, yet every 80 Hz subwoofer thump vibrates your pillow — and how much quieter is concrete than drywall?",
+      "hook": "Under the Acoustic Mass Law TL = 20·log₁₀(m·f) − 47.4 dB, doubling wall mass OR doubling",
+      "key_stat": "Under the Acoustic Mass Law TL = 20·log₁₀(m·f) − 47.4 dB, doubling wall mass OR doubling frequency adds an exact +6.02 dB of soundproofing. Single 12 mm drywall (10 kg/m²) blocks 38.6 dB at 2,000 Hz treble, but drops to just 10.7 dB at 80 Hz bass — letting 8.6% of bass power sail straight through!",
+      "blurb": "Exact acoustic field-incidence Mass Law calculator computing wall transmission loss (dB), acoustic energy leakage, and perceived loudness reduction across frequency and mass.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1288,
+      "slug": "audio-bit-depth-quantization-dynamic-range",
+      "chunk": 119,
+      "section": "DE",
+      "section_name": "Language, Acoustics, Media & Cultural Math IV",
+      "title": "Digital Audio Bit Depth (6.02N + 1.76 dB): Why 16-Bit CD Is Plenty for Listening and 24-Bit Is for Recording",
+      "question": "What does every extra bit of digital audio actually buy you in noise-floor silence — and can any real microphone or human ear ever hear the bottom 4 bits of a 24-bit file?",
+      "hook": "Ideal uniform PCM quantization obeys exact SQNR = 6.0206·N + 1.76 dB: 8-bit retro audio",
+      "key_stat": "Ideal uniform PCM quantization obeys exact SQNR = 6.0206·N + 1.76 dB: 8-bit retro audio hisses at 49.9 dB, 16-bit CD hits 98.1 dB (spanning whisper to jet engine!), and 24-bit reaches 146.3 dB — beating the thermal Brownian-motion noise floor of air molecules themselves (~130 dB)!",
+      "blurb": "Exact PCM quantization signal-to-noise calculator mapping bit depth and sample rate into dynamic range (dB), amplitude levels, bitrate, and stereo storage.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1289,
+      "slug": "srgb-gamma-22-shadow-banding-bit-budget",
+      "chunk": 119,
+      "section": "DE",
+      "section_name": "Language, Acoustics, Media & Cultural Math IV",
+      "title": "Why sRGB Uses Gamma 2.2: How Linear 8-Bit Images Starve Shadows and Cause Banding",
+      "question": "If a JPEG stores 256 brightness levels per channel, why don't we just store physical light linearly — and how many extra shadow tones does Gamma 2.2 rescue?",
+      "hook": "In 8-bit linear storage, HALF of all 256 codes (128–255) get wasted on the brightest single",
+      "key_stat": "In 8-bit linear storage, HALF of all 256 codes (128–255) get wasted on the brightest single stop of light, leaving just 13 codes below 5% luminance (a jarring 7.8% brightness jump per step!). Encoding with Gamma 2.2 rescues 65 shadow codes — a 5.1x precision boost that cuts visible shadow banding!",
+      "blurb": "Exact power-law perceptual encoding calculator comparing linear vs. Gamma 2.2 vs. 10-bit shadow code allocation and Weber-contrast banding steps.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1290,
+      "slug": "language-vitality-generation-decay-clock",
+      "chunk": 119,
+      "section": "DE",
+      "section_name": "Language, Acoustics, Media & Cultural Math IV",
+      "title": "Language Extinction Clock: How 50% Parent-to-Child Transmission Wipes Out 100,000 Speakers",
+      "question": "If a regional language has 100,000 speakers today, how many years does it survive when half — or only a fifth — of children still learn it at home?",
+      "hook": "Intergenerational transmission is a brutal geometric clock (25 years/generation): even a",
+      "key_stat": "Intergenerational transmission is a brutal geometric clock (25 years/generation): even a thriving 100,000-speaker language with 50% home transmission loses 93.8% of its speakers in a single century (falling to 6,250) and drops under 100 speakers in 249 years — at 20% transmission, it crashes below 100 in just 107 years!",
+      "blurb": "Geometric intergenerational language-transmission calculator computing speaker half-life, 100-year retention, and years until the critical <100-speaker cliff.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CA",
+        "AU"
+      ],
+      "tone": "plum",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [

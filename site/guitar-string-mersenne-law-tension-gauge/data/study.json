@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1284,
+    "slug": "guitar-string-mersenne-law-tension-gauge",
+    "title": "Mersenne's Law of Vibrating Strings: Why Thicker Strings Don't Stop a High E From Snapping",
+    "question": "If you swap from .009\" to .011\" guitar strings, how much harder do they pull on the neck — and why does tuning too high snap a thick string at the exact same pitch as a thin one?",
+    "parent": "ScienceLedger",
+    "section": "DE",
+    "section_name": "Language, Acoustics, Media & Cultural Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "JP"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Gibson 24.75\" · .009 E4",
+      "gaugeMil": 9,
+      "scaleIn": 24.75,
+      "freqHz": 329.63
+    },
+    {
+      "name": "Fender 25.5\" · .009 E4",
+      "gaugeMil": 9,
+      "scaleIn": 25.5,
+      "freqHz": 329.63
+    },
+    {
+      "name": "Fender 25.5\" · .010 E4",
+      "gaugeMil": 10,
+      "scaleIn": 25.5,
+      "freqHz": 329.63
+    },
+    {
+      "name": "Fender 25.5\" · .011 E4",
+      "gaugeMil": 11,
+      "scaleIn": 25.5,
+      "freqHz": 329.63
+    },
+    {
+      "name": "Acoustic 25.5\" · .013 E4",
+      "gaugeMil": 13,
+      "scaleIn": 25.5,
+      "freqHz": 329.63
+    },
+    {
+      "name": "Violin 13\" · .010 E5",
+      "gaugeMil": 10,
+      "scaleIn": 13.0,
+      "freqHz": 659.25
+    }
+  ]
+}

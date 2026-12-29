@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Mersenne&#x27;s Law of Vibrating Strings: Why Thicker Strings Don&#x27;t Stop a High E From Snapping</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1284</div>
+  <h1>How Mersenne&#x27;s Law of Vibrating Strings: Why Thicker Strings Don&#x27;t Stop a High E From Snapping is computed</h1>
+  <p class="thesis">Exact Mersenne&#x27;s Law for an ideal flexible steel wire (ρ = 7,850 kg/m³) yielding tension T = 4L²f²μ and diameter-invariant axial stress σ = 4ρL²f².</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">f = (1 / 2L)·√(T / μ)  ⇒  T = 4·L²·f²·ρ·π·(d/2)²  |  σ = T / A = 4·ρ·L²·f²</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Mersenne, M. (1636), Harmonie Universelle; Fletcher &amp; Rossing (1998):</strong> The Physics of Musical Instruments, Springer (plain music-wire stress ~2.2 GPa).</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Applies to plain (unwound) steel strings; wound bass strings add wrap mass without adding load-bearing core area, lowering breaking stress slightly.</li><li>Real strings snap slightly below bulk UTS at sharp saddle/tuner stress-concentration bends.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Mersenne Law", "brandSub": "String Tension", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1281,
+    "slug": "bpe-tokenizer-fertility-indic-latin-tax",
+    "title": "BPE Tokenizer Fertility Tax: Why Hindi and Tamil Cost 3x to 5x More LLM Tokens Than English",
+    "question": "If you feed the exact same 10,000-word document into a frontier LLM in English vs. Hindi, Tamil, or Burmese, how much more do you pay — and how fast does your context window shrink?",
+    "parent": "BharataBhashaAtlas",
+    "section": "DE",
+    "section_name": "Language, Acoustics, Media & Cultural Math IV",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "BD",
+      "US"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "English (Latin · 1.30)",
+      "fertility": 1.3,
+      "docWords": 10000,
+      "pricePerM": 3.0
+    },
+    {
+      "name": "Spanish (Latin · 1.65)",
+      "fertility": 1.65,
+      "docWords": 10000,
+      "pricePerM": 3.0
+    },
+    {
+      "name": "Hindi (Devanagari · 3.10)",
+      "fertility": 3.1,
+      "docWords": 10000,
+      "pricePerM": 3.0
+    },
+    {
+      "name": "Bengali (Eastern · 3.60)",
+      "fertility": 3.6,
+      "docWords": 10000,
+      "pricePerM": 3.0
+    },
+    {
+      "name": "Tamil (Dravidian · 4.50)",
+      "fertility": 4.5,
+      "docWords": 10000,
+      "pricePerM": 3.0
+    },
+    {
+      "name": "Burmese (Myanmar · 6.20)",
+      "fertility": 6.2,
+      "docWords": 10000,
+      "pricePerM": 3.0
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1283,
+    "slug": "chroma-subsampling-420-vs-444-bandwidth-math",
+    "title": "Chroma Subsampling (4:4:4 vs. 4:2:0): How Video Cuts Half Its Color Data Before Compression",
+    "question": "Why does every Blu-ray, Netflix 4K stream, and HDMI game console quietly throw away 75% of color resolution using 4:2:0 chroma subsampling?",
+    "parent": "StudioVisual",
+    "section": "DE",
+    "section_name": "Language, Acoustics, Media & Cultural Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "KR"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1080p60 8-bit · 4:2:0",
+      "widthPx": 1920,
+      "fps": 60,
+      "bitDepth": 8,
+      "chromaAB": 2
+    },
+    {
+      "name": "4K60 10-bit · 4:4:4",
+      "widthPx": 3840,
+      "fps": 60,
+      "bitDepth": 10,
+      "chromaAB": 8
+    },
+    {
+      "name": "4K60 10-bit · 4:2:2",
+      "widthPx": 3840,
+      "fps": 60,
+      "bitDepth": 10,
+      "chromaAB": 4
+    },
+    {
+      "name": "4K60 10-bit · 4:2:0",
+      "widthPx": 3840,
+      "fps": 60,
+      "bitDepth": 10,
+      "chromaAB": 2
+    },
+    {
+      "name": "8K60 10-bit · 4:4:4",
+      "widthPx": 7680,
+      "fps": 60,
+      "bitDepth": 10,
+      "chromaAB": 8
+    },
+    {
+      "name": "8K60 10-bit · 4:2:0",
+      "widthPx": 7680,
+      "fps": 60,
+      "bitDepth": 10,
+      "chromaAB": 2
+    }
+  ]
+}

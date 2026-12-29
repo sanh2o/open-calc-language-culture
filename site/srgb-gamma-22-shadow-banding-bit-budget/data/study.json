@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1289,
+    "slug": "srgb-gamma-22-shadow-banding-bit-budget",
+    "title": "Why sRGB Uses Gamma 2.2: How Linear 8-Bit Images Starve Shadows and Cause Banding",
+    "question": "If a JPEG stores 256 brightness levels per channel, why don't we just store physical light linearly — and how many extra shadow tones does Gamma 2.2 rescue?",
+    "parent": "StudioVisual",
+    "section": "DE",
+    "section_name": "Language, Acoustics, Media & Cultural Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "8-bit Linear (γ=1.0)",
+      "bitDepth": 8,
+      "gamma": 1.0,
+      "shadowCutoffPct": 5
+    },
+    {
+      "name": "8-bit Mac (γ=1.8)",
+      "bitDepth": 8,
+      "gamma": 1.8,
+      "shadowCutoffPct": 5
+    },
+    {
+      "name": "8-bit sRGB (γ=2.2)",
+      "bitDepth": 8,
+      "gamma": 2.2,
+      "shadowCutoffPct": 5
+    },
+    {
+      "name": "8-bit Cinema (γ=2.6)",
+      "bitDepth": 8,
+      "gamma": 2.6,
+      "shadowCutoffPct": 5
+    },
+    {
+      "name": "10-bit Linear (γ=1.0)",
+      "bitDepth": 10,
+      "gamma": 1.0,
+      "shadowCutoffPct": 5
+    },
+    {
+      "name": "10-bit HDR/Log (γ=2.2)",
+      "bitDepth": 10,
+      "gamma": 2.2,
+      "shadowCutoffPct": 5
+    }
+  ]
+}

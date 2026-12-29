@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Language Extinction Clock: How 50% Parent-to-Child Transmission Wipes Out 100,000 Speakers</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1290</div>
+  <h1>How Language Extinction Clock: How 50% Parent-to-Child Transmission Wipes Out 100,000 Speakers is computed</h1>
+  <p class="thesis">Discrete-cohort geometric decay model S(t) = S₀ · (r_trans · g)^(t / 25) assuming 25-year generational turnover.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">S(t) = S₀ · r^(t/25)  |  T_half = 25·ln(0.5)/ln(r)  |  T_100 = 25·ln(100/S₀)/ln(r)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>UNESCO (2003); Abrams, D. M. &amp; Strogatz, S. H. (2003), Nature:</strong> Language Vitality and Endangerment; Modelling the dynamics of language death.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes constant transmission rate r; real language shifts often accelerate via network-effect tipping points (Abrams-Strogatz prestige feedback).</li><li>Does not count adult L2 revitalization learners or digital corpus preservation.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Mother Tongue", "brandSub": "Extinction Clock", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

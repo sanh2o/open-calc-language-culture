@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Why sRGB Uses Gamma 2.2: How Linear 8-Bit Images Starve Shadows and Cause Banding</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1289</div>
+  <h1>How Why sRGB Uses Gamma 2.2: How Linear 8-Bit Images Starve Shadows and Cause Banding is computed</h1>
+  <p class="thesis">Exact power-law quantization mapping physical luminance L ∈ [0,1] to integer codes c = (2^N − 1)·L^(1/γ) and evaluating adjacent Weber luminance steps.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">c(L) = (2^N − 1)·L^(1/γ)  |  ΔL/L ≈ γ / c  |  Gain = L^(1/γ − 1)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Poynton, C. (1998); IEC 61966-2-1 (sRGB):</strong> The Rehabilitation of Gamma — perceptual bit allocation and Weber&#x27;s 1% JND.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Official sRGB includes a tiny linear toe near black (L &lt; 0.0031308) to prevent infinite slope at zero.</li><li>Modern HDR displays (1,000–10,000 nits) replace simple power-law gamma with Perceptual Quantizer (SMPTE ST 2084) in 10–12 bits.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Gamma 2.2", "brandSub": "Shadow Bit Budget", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

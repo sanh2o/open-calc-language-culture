@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1287,
+    "slug": "soundproofing-mass-law-6db-doubling-wall",
+    "title": "The Acoustic Mass Law: Why Bass Punches Right Through Apartment Drywall",
+    "question": "Why can you barely hear your neighbor's conversation through a wall, yet every 80 Hz subwoofer thump vibrates your pillow — and how much quieter is concrete than drywall?",
+    "parent": "ScienceLedger",
+    "section": "DE",
+    "section_name": "Language, Acoustics, Media & Cultural Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Drywall 10 kg/m² · 80 Hz",
+      "massKgM2": 10,
+      "freqHz": 80
+    },
+    {
+      "name": "Drywall 10 kg/m² · 500 Hz",
+      "massKgM2": 10,
+      "freqHz": 500
+    },
+    {
+      "name": "Drywall 10 kg/m² · 2 kHz",
+      "massKgM2": 10,
+      "freqHz": 2000
+    },
+    {
+      "name": "Double Drywall 20 · 500 Hz",
+      "massKgM2": 20,
+      "freqHz": 500
+    },
+    {
+      "name": "6 mm Glass 15 · 500 Hz",
+      "massKgM2": 15,
+      "freqHz": 500
+    },
+    {
+      "name": "Concrete 480 kg/m² · 500 Hz",
+      "massKgM2": 480,
+      "freqHz": 500
+    }
+  ]
+}

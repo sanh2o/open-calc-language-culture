@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1282,
+    "slug": "fletcher-munson-equal-loudness-bass-drop",
+    "title": "Fletcher-Munson Equal Loudness: Why Turning Down the Volume Kills the Bass First",
+    "question": "Why does a song that sounds punchy and balanced at 80 dB suddenly sound thin and tinny when you turn the dial down to 40 dB at midnight?",
+    "parent": "ANS",
+    "section": "DE",
+    "section_name": "Language, Acoustics, Media & Cultural Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "31.5 Hz Sub · 40 phon",
+      "freqHz": 31.5,
+      "phon": 40
+    },
+    {
+      "name": "63 Hz Kick · 40 phon",
+      "freqHz": 63,
+      "phon": 40
+    },
+    {
+      "name": "63 Hz Kick · 80 phon",
+      "freqHz": 63,
+      "phon": 80
+    },
+    {
+      "name": "125 Hz Warm · 40 phon",
+      "freqHz": 125,
+      "phon": 40
+    },
+    {
+      "name": "1000 Hz Ref · 60 phon",
+      "freqHz": 1000,
+      "phon": 60
+    },
+    {
+      "name": "3150 Hz Ear Peak · 60 ph",
+      "freqHz": 3150,
+      "phon": 60
+    }
+  ]
+}

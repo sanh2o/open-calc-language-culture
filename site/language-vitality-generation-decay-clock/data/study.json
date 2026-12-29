@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1290,
+    "slug": "language-vitality-generation-decay-clock",
+    "title": "Language Extinction Clock: How 50% Parent-to-Child Transmission Wipes Out 100,000 Speakers",
+    "question": "If a regional language has 100,000 speakers today, how many years does it survive when half — or only a fifth — of children still learn it at home?",
+    "parent": "BharataBhashaAtlas",
+    "section": "DE",
+    "section_name": "Language, Acoustics, Media & Cultural Math IV",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CA",
+      "AU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Strong Home (90% · 100k)",
+      "speakers0": 100000,
+      "transmitPct": 90,
+      "fertilityRatio": 1.0
+    },
+    {
+      "name": "Urban Shift (70% · 100k)",
+      "speakers0": 100000,
+      "transmitPct": 70,
+      "fertilityRatio": 1.0
+    },
+    {
+      "name": "Half-Lost (50% · 100k)",
+      "speakers0": 100000,
+      "transmitPct": 50,
+      "fertilityRatio": 1.0
+    },
+    {
+      "name": "Rapid Shift (30% · 100k)",
+      "speakers0": 100000,
+      "transmitPct": 30,
+      "fertilityRatio": 1.0
+    },
+    {
+      "name": "Severe Crisis (20% · 100k)",
+      "speakers0": 100000,
+      "transmitPct": 20,
+      "fertilityRatio": 1.0
+    },
+    {
+      "name": "Small Tribe (40% · 5,000)",
+      "speakers0": 5000,
+      "transmitPct": 40,
+      "fertilityRatio": 1.0
+    }
+  ]
+}

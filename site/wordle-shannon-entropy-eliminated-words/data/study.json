@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1285,
+    "slug": "wordle-shannon-entropy-eliminated-words",
+    "title": "Wordle Information Theory: How One Optimal 5-Letter Opener Kills 98.3% of All Answers",
+    "question": "Why does an information-theoretic opener like SALET or CRANE shatter a 2,315-word puzzle down to ~40 survivors in a single turn while a weak opener leaves hundreds?",
+    "parent": "KnowledgeAtlas",
+    "section": "DE",
+    "section_name": "Language, Acoustics, Media & Cultural Math IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Weak opener (fuzzy · 42%)",
+      "wordLen": 5,
+      "dictSize": 2315,
+      "effPct": 42
+    },
+    {
+      "name": "Average human (60% eff)",
+      "wordLen": 5,
+      "dictSize": 2315,
+      "effPct": 60
+    },
+    {
+      "name": "Optimal SALET (74% eff)",
+      "wordLen": 5,
+      "dictSize": 2315,
+      "effPct": 74
+    },
+    {
+      "name": "Ideal channel (100% eff)",
+      "wordLen": 5,
+      "dictSize": 2315,
+      "effPct": 100
+    },
+    {
+      "name": "Full 12,972 dict (74%)",
+      "wordLen": 5,
+      "dictSize": 12972,
+      "effPct": 74
+    },
+    {
+      "name": "6-letter Wordle (74%)",
+      "wordLen": 6,
+      "dictSize": 5000,
+      "effPct": 74
+    }
+  ]
+}
