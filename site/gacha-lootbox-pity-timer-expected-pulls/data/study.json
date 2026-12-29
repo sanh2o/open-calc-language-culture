@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1389,
+    "slug": "gacha-lootbox-pity-timer-expected-pulls",
+    "title": "Gacha & Loot-Box Pity-Timer Math: Why a 0.6% Drop Rate Needs 766 Pulls at the 99th Percentile",
+    "question": "If a rare banner character has a 0.6% drop rate, how many pulls does an unlucky player burn without a pity timer — and how much does a 90-pull hard pity actually cut your expected cost?",
+    "parent": "KnowledgeAtlas",
+    "section": "DO",
+    "section_name": "Language, Media, Perception & Cultural Math V",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "CN",
+      "KR",
+      "US"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Ultra-Rare 0.3% (No Pity)",
+      "dropPct": 0.3,
+      "pityCap": 500,
+      "costPerPull": 2.0
+    },
+    {
+      "name": "0.6% Banner · 90 Pity",
+      "dropPct": 0.6,
+      "pityCap": 90,
+      "costPerPull": 2.0
+    },
+    {
+      "name": "0.6% Banner · 180 Pity",
+      "dropPct": 0.6,
+      "pityCap": 180,
+      "costPerPull": 2.0
+    },
+    {
+      "name": "1.0% MMO · 100 Pity",
+      "dropPct": 1.0,
+      "pityCap": 100,
+      "costPerPull": 2.0
+    },
+    {
+      "name": "2.0% Card · 60 Pity",
+      "dropPct": 2.0,
+      "pityCap": 60,
+      "costPerPull": 2.0
+    },
+    {
+      "name": "5.0% Casual · 30 Pity",
+      "dropPct": 5.0,
+      "pityCap": 30,
+      "costPerPull": 2.0
+    }
+  ]
+}

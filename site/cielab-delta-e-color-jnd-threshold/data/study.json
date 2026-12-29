@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1382,
+    "slug": "cielab-delta-e-color-jnd-threshold",
+    "title": "CIELAB Delta-E Color Error: Why Saturated Colors Hide 3× Bigger Drift Than Neutral Gray",
+    "question": "If a printer or OLED monitor drifts by 6 units in CIELAB chroma, why is it glaringly obvious on a neutral gray background yet nearly invisible on bright neon red?",
+    "parent": "StudioVisual",
+    "section": "DO",
+    "section_name": "Language, Media, Perception & Cultural Math V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "JP"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Neutral Gray (C*=0)",
+      "baseChroma": 0,
+      "dL": 0.5,
+      "dC": 6.0,
+      "dH": 0.5
+    },
+    {
+      "name": "Warm Skin Tone (C*=20)",
+      "baseChroma": 20,
+      "dL": 0.5,
+      "dC": 6.0,
+      "dH": 0.5
+    },
+    {
+      "name": "Pastel Sky (C*=35)",
+      "baseChroma": 35,
+      "dL": 0.5,
+      "dC": 6.0,
+      "dH": 0.5
+    },
+    {
+      "name": "Brand Green (C*=55)",
+      "baseChroma": 55,
+      "dL": 0.5,
+      "dC": 6.0,
+      "dH": 0.5
+    },
+    {
+      "name": "Vivid Red (C*=80)",
+      "baseChroma": 80,
+      "dL": 0.5,
+      "dC": 6.0,
+      "dH": 0.5
+    },
+    {
+      "name": "Neon Laser (C*=100)",
+      "baseChroma": 100,
+      "dL": 0.5,
+      "dC": 6.0,
+      "dH": 0.5
+    }
+  ]
+}

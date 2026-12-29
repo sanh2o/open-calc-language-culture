@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Rubik&#x27;s Cube N×N×N Group Theory: From 3.67 Million (2×2) to 1.95×10¹⁶⁰ States (7×7)</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1388</div>
+  <h1>How Rubik&#x27;s Cube N×N×N Group Theory: From 3.67 Million (2×2) to 1.95×10¹⁶⁰ States (7×7) is computed</h1>
+  <p class="thesis">Exact permutation-group enumeration separating corner invariants, middle edges, wing-edge orbits (24!), and indistinguishable face-center orbits (24!/(4!)⁶) for odd and even N×N×N cubes.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Odd N: |G| = (8!·3⁷·12!·2¹¹/2) · (24!)^{(N−3)/2} · (24!/(4!)⁶)^{((N−2)²−1)/4}</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Rokicki, T. et al. (2014), SIAM Rev.; Demaine, E. et al. (2011), ESA:</strong> The Diameter of the Rubik&#x27;s Cube Group Is Twenty (3×3) and Algorithms for Solving Rubik&#x27;s Cubes (N×N×N).</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>The information-theoretic lower bound ignores move commutations and subgroup bottlenecks; exact God&#x27;s Number is proven only for 2×2 (11 HTM) and 3×3 (20 HTM).</li><li>Supercubes (with oriented face-center arrows) multiply the state space by an additional 4⁶/2 = 2,048 factor for odd N.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Rubik's N\u00d7N\u00d7N", "brandSub": "State Explosion", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

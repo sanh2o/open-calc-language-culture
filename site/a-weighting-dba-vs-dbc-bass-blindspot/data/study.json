@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1386,
+    "slug": "a-weighting-dba-vs-dbc-bass-blindspot",
+    "title": "The A-Weighting Decibel Blindspot: Why a 95 dB Subwoofer Legally Reads Only 69 dBA",
+    "question": "Why do nightclub subwoofers, highway diesel trucks, and wind turbines rattle your windows while effortlessly passing city '70 dBA' noise meters?",
+    "parent": "ANS",
+    "section": "DO",
+    "section_name": "Language, Media, Perception & Cultural Math V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "GB"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "31.5 Hz Sub Rumble",
+      "freqHz": 31.5,
+      "rawSplDb": 95
+    },
+    {
+      "name": "63 Hz Club Kick",
+      "freqHz": 63,
+      "rawSplDb": 95
+    },
+    {
+      "name": "125 Hz Diesel Idle",
+      "freqHz": 125,
+      "rawSplDb": 95
+    },
+    {
+      "name": "250 Hz Traffic Hum",
+      "freqHz": 250,
+      "rawSplDb": 95
+    },
+    {
+      "name": "1000 Hz Reference",
+      "freqHz": 1000,
+      "rawSplDb": 95
+    },
+    {
+      "name": "2500 Hz Siren Peak",
+      "freqHz": 2500,
+      "rawSplDb": 95
+    }
+  ]
+}

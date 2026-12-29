@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Haas Precedence Effect: Why a 10 dB Louder Speaker Still Sounds Like It Comes From the Closer One</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1381</div>
+  <h1>How Haas Precedence Effect: Why a 10 dB Louder Speaker Still Sounds Like It Comes From the Closer One is computed</h1>
+  <p class="thesis">Exact acoustic propagation time using temperature-dependent speed of sound, first destructive comb-filter frequency f1 = 1/(2τ), and an empirical logistic Haas fusion envelope calibrated to Haas (1951).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">c = 331.3 + 0.606·T  |  τ = 1000·Δd / c  |  f₁ = 500 / τ  |  Echo Cliff: τ ≥ 50 ms</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Haas, H. (1951 / 1972), J. Audio Eng. Soc.:</strong> The Influence of a Single Echo on the Audibility of Speech (JAES 20(2), 146–159).</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>The ~50 ms echo threshold applies to continuous speech; sharp percussive clicks split into audible echoes as early as 15–25 ms.</li><li>Real rooms combine dozens of multi-angle reflections rather than a single isolated secondary arrival.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Haas Effect", "brandSub": "35 ms Echo Wall", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

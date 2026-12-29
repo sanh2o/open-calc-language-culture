@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1383,
+    "slug": "pingala-chandas-binary-meter-combinatorics",
+    "title": "Pingala's Chandas Combinatorics: Binary 2ⁿ Syllable Meters vs. Virahāṅka–Fibonacci Beat Meters",
+    "question": "How many distinct Sanskrit poetic meters fit into an 8-syllable Anuṣṭubh, an 11-syllable Triṣṭubh, or a 16-mora beat line — and why did ancient prosodists invent binary numbers and Fibonacci sequences to count them?",
+    "parent": "BharataBhashaAtlas",
+    "section": "DO",
+    "section_name": "Language, Media, Perception & Cultural Math V",
+    "places": [
+      "IN",
+      "NP",
+      "LK",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Gāyatrī Pāda (n=6)",
+      "units": 6
+    },
+    {
+      "name": "Anuṣṭubh / Śloka (n=8)",
+      "units": 8
+    },
+    {
+      "name": "Triṣṭubh (n=11)",
+      "units": 11
+    },
+    {
+      "name": "Jagatī (n=12)",
+      "units": 12
+    },
+    {
+      "name": "Vasantatilakā (n=14)",
+      "units": 14
+    },
+    {
+      "name": "Śārdūlavikrīḍita (n=19)",
+      "units": 19
+    }
+  ]
+}

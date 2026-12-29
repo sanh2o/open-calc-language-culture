@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · The 300 WPM Reading Ceiling: Why Eye-Saccade Physics Defeats 1,000 WPM &#x27;Speed-Reading&#x27; Apps</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1390</div>
+  <h1>How The 300 WPM Reading Ceiling: Why Eye-Saccade Physics Defeats 1,000 WPM &#x27;Speed-Reading&#x27; Apps is computed</h1>
+  <p class="thesis">Oculomotor cycle kinematics (fixation + saccade transit divided by regression overhead) coupled with a logistic lexical-access comprehension curve calibrated to Rayner et al. (2016).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">WPM_raw = [60,000 / (t_fix + t_sac)] · [W_span / (1 + r)]  |  WPM_eff = WPM_raw · C(t_fix)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Rayner, K. et al. (2016), Psychological Science in the Public Interest:</strong> So Much to Read, So Little Time: How Do We Read, and Can Speed Reading Help? (PSPI 17(1), 4–34).</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Comprehension curves vary sharply with text difficulty and prior background knowledge — familiar fiction tolerates shorter fixations than unfamiliar mathematics.</li><li>Logographic scripts (Chinese) pack more meaning per character fixation (~2–3 characters), yielding similar semantic bits/min despite fewer spatial jumps.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Saccade WPM Wall", "brandSub": "Oculomotor Cap", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

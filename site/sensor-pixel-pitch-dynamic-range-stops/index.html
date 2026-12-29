@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Camera Sensor Pixel Pitch &amp; Dynamic Range: Why Tiny 200 MP Phone Pixels Clip 5 Stops Early</title>
+<meta name="description" content="If you cram 200 million tiny 0.6 μm pixels onto a smartphone sensor instead of 24 million 5.9 μm full-frame pixels, how many stops of dynamic range do you lose to pure photon-counting physics?">
+<meta property="og:title" content="Camera Sensor Pixel Pitch &amp; Dynamic Range: Why Tiny 200 MP Phone Pixels Clip 5 Stops Early">
+<meta property="og:description" content="If you cram 200 million tiny 0.6 μm pixels onto a smartphone sensor instead of 24 million 5.9 μm full-frame pixels, how many stops of dynamic range do you lose to pure photon-counting physics?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1384 · Language, Media, Perception &amp; Cultural Math V · ScienceLedger · GLOBAL · JP · KR · US</div>
+  <h1>If you cram 200 million tiny 0.6 μm pixels onto a smartphone sensor instead of 24 million 5.9 μm full-frame pixels, how many stops of dynamic range do you lose to pure photon-counting physics?</h1>
+  <p class="thesis" id="thesis">Photodiode full-well capacity scales with pixel area p²: a 0.6 μm phone pixel holds barely ~1,440 electrons (9.9 stops DR, 31.6 dB peak shot-noise SNR), whereas a 5.9 μm full-frame pixel holds ~139,000 electrons (15.9 stops DR, 51.4 dB SNR) — nearly 100× more photons before highlights clip!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Single-frame photographic dynamic range (stops) across 6 sensor pixel pitches &amp; ISO settings</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Full-frame 5.9 μm pixels capture ~100× more photons per well than 0.6 μm phone pixels (+5.9 stops DR) — until cranking ISO 3200 burns 5 stops of highlight headroom.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Effective full-well electrons, dynamic range (stops &amp; dB), and peak shot-noise SNR</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Light arrives as discrete Poisson photons, so a tiny silicon pixel physically cannot hold enough electrons to distinguish subtle clouds from deep shadows in a single exposure. Smartphone computational photography does not break physics — it sidesteps small-well saturation by shooting 8–12 rapid short exposures and summing their photons in software.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>Area is king:</strong> every 2× jump in pixel pitch adds exactly <strong>+2.0 stops</strong> of photon-bucket capacity.</li><li><strong>Expose at base ISO:</strong> every doubling of ISO slices 1 full stop off highlight saturation (unless dual-conversion-gain circuitry drops read noise at the high-ISO switch point).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "Pixel Pitch DR", "brandSub": "Photon Well Wall", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 0, "key": "drStops", "label": "200MP Phone DR", "fmt": "n1", "suffix": " EV", "cls": "bad"}, {"idx": 4, "key": "drStops", "label": "Full-Frame DR", "fmt": "n1", "suffix": " EV", "cls": "good"}, {"idx": 4, "key": "effFwcE", "label": "FF Full Well", "fmt": "n0", "suffix": " e\u207b", "cls": "good"}, {"idx": 5, "key": "drStops", "label": "FF @ ISO 3200", "fmt": "n1", "suffix": " EV", "cls": "warn"}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "drStops";
+const chartFmt = "n1";
+const chartSuffix = " EV";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["Sensor Class", "name", "str", false, ""], ["Pitch", "pitchUm", "n1", true, " \u03bcm"], ["ISO", "iso", "n0", true, ""], ["Eff. Well", "effFwcE", "n0", true, " e\u207b"], ["Dynamic Range", "drStops", "n1", true, " EV"], ["Peak SNR", "peakSnrDb", "n1", true, " dB"]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

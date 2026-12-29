@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1384,
+    "slug": "sensor-pixel-pitch-dynamic-range-stops",
+    "title": "Camera Sensor Pixel Pitch & Dynamic Range: Why Tiny 200 MP Phone Pixels Clip 5 Stops Early",
+    "question": "If you cram 200 million tiny 0.6 μm pixels onto a smartphone sensor instead of 24 million 5.9 μm full-frame pixels, how many stops of dynamic range do you lose to pure photon-counting physics?",
+    "parent": "ScienceLedger",
+    "section": "DO",
+    "section_name": "Language, Media, Perception & Cultural Math V",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "KR",
+      "US"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "200MP Phone (0.6 μm)",
+      "pitchUm": 0.6,
+      "readNoiseE": 1.5,
+      "iso": 100
+    },
+    {
+      "name": "48MP Phone (1.2 μm)",
+      "pitchUm": 1.2,
+      "readNoiseE": 1.5,
+      "iso": 100
+    },
+    {
+      "name": "1-Inch Compact (2.4 μm)",
+      "pitchUm": 2.4,
+      "readNoiseE": 1.8,
+      "iso": 100
+    },
+    {
+      "name": "APS-C 26MP (3.8 μm)",
+      "pitchUm": 3.8,
+      "readNoiseE": 2.0,
+      "iso": 100
+    },
+    {
+      "name": "Full Frame 24MP (5.9 μm)",
+      "pitchUm": 5.9,
+      "readNoiseE": 2.2,
+      "iso": 100
+    },
+    {
+      "name": "Full Frame @ ISO 3200",
+      "pitchUm": 5.9,
+      "readNoiseE": 1.4,
+      "iso": 3200
+    }
+  ]
+}

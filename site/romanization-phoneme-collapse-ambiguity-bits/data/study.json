@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1385,
+    "slug": "romanization-phoneme-collapse-ambiguity-bits",
+    "title": "Informal Romanization Tax: How Typing Hindi, Tamil, or Pinyin in ASCII Destroys Phoneme Entropy",
+    "question": "When billions of users type Devanagari, Tamil, Arabic, or Mandarin in casual 26-letter ASCII without diacritics or tones, how many bits of word-level contrast vanish into homographs?",
+    "parent": "BharataBhashaAtlas",
+    "section": "DO",
+    "section_name": "Language, Media, Perception & Cultural Math V",
+    "places": [
+      "IN",
+      "CN",
+      "EG",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Spanish (Latin · 1:1)",
+      "nativeUnits": 27,
+      "asciiUnits": 26,
+      "wordLen": 6
+    },
+    {
+      "name": "Russian (Cyrillic→ASCII)",
+      "nativeUnits": 33,
+      "asciiUnits": 25,
+      "wordLen": 6
+    },
+    {
+      "name": "Arabic (Arabizi · no short V)",
+      "nativeUnits": 34,
+      "asciiUnits": 21,
+      "wordLen": 5
+    },
+    {
+      "name": "Hindi (Devanagari→Hinglish)",
+      "nativeUnits": 46,
+      "asciiUnits": 24,
+      "wordLen": 6
+    },
+    {
+      "name": "Tamil (Retroflex→Tanglish)",
+      "nativeUnits": 42,
+      "asciiUnits": 20,
+      "wordLen": 6
+    },
+    {
+      "name": "Mandarin (Toneless Pinyin)",
+      "nativeUnits": 1300,
+      "asciiUnits": 410,
+      "wordLen": 3
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · The A-Weighting Decibel Blindspot: Why a 95 dB Subwoofer Legally Reads Only 69 dBA</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1386</div>
+  <h1>How The A-Weighting Decibel Blindspot: Why a 95 dB Subwoofer Legally Reads Only 69 dBA is computed</h1>
+  <p class="thesis">Exact IEC 61672-1:2013 four-pole A-weighting and two-pole C-weighting frequency-response transfer functions normalized to 0.00 dB at 1,000 Hz.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">R_A(f) = 12194²·f⁴ / [(f²+20.6²)√((f²+107.7²)(f²+737.9²))(f²+12194²)]  |  A(f) = 20·log₁₀(R_A(f)/R_A(1000))</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>IEC 61672-1:2013; Pierre, R. L. &amp; Maguire, D. J. (2004), ASA:</strong> Electroacoustics — Sound level meters — Part 1: Specifications (A- and C-weighting transfer functions).</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Real broadband noise integrates energy across the full spectrum; single-tone curves represent the pure filter response at each frequency band.</li><li>Smartphone microphone MEMS capsules roll off steeply below 50–80 Hz on top of software A-weighting.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "dBA vs. dBC", "brandSub": "Bass Blindspot", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

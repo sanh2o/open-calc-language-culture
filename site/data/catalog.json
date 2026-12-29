@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-language-culture",
   "theme": "Language, education & media",
-  "title": "Language, Education & Media Studies (120)",
-  "count": 120,
+  "title": "Language, Education & Media Studies (130)",
+  "count": 130,
   "studies": [
     {
       "num": 185,
@@ -3063,6 +3063,277 @@
         "AU"
       ],
       "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1381,
+      "slug": "haas-precedence-effect-echo-fusion-ms",
+      "chunk": 129,
+      "section": "DO",
+      "section_name": "Language, Media, Perception & Cultural Math V",
+      "title": "Haas Precedence Effect: Why a 10 dB Louder Speaker Still Sounds Like It Comes From the Closer One",
+      "question": "How many milliseconds of path-length delay separate seamless stereo fusion from hollow comb filtering — and from a jarring slapback echo?",
+      "hook": "When a secondary delay speaker lags by 10 to 30 ms (3.4 to 10.3 m path difference), your",
+      "key_stat": "When a secondary delay speaker lags by 10 to 30 ms (3.4 to 10.3 m path difference), your auditory cortex fuses both arrivals and localizes sound to the FIRST speaker even if the delayed speaker is up to +10 dB louder — cross ~50 ms (17.2 m) and fusion shatters into a discrete slapback echo!",
+      "blurb": "First-principles Haas precedence-effect calculator mapping acoustic path delay (ms), first comb-filter cancellation notch (Hz), Haas loudness-fusion tolerance (dB), and discrete echo margin.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1382,
+      "slug": "cielab-delta-e-color-jnd-threshold",
+      "chunk": 129,
+      "section": "DO",
+      "section_name": "Language, Media, Perception & Cultural Math V",
+      "title": "CIELAB Delta-E Color Error: Why Saturated Colors Hide 3× Bigger Drift Than Neutral Gray",
+      "question": "If a printer or OLED monitor drifts by 6 units in CIELAB chroma, why is it glaringly obvious on a neutral gray background yet nearly invisible on bright neon red?",
+      "hook": "Under the CIE94 perceptual metric, chroma tolerance widens linearly as S_C = 1 + 0.045·C*",
+      "key_stat": "Under the CIE94 perceptual metric, chroma tolerance widens linearly as S_C = 1 + 0.045·C*: a 6-unit chroma error on neutral gray (C*=0) hits ΔE94 = 6.0 (2.6× the 2.3 JND limit — blatant mismatch!), whereas the exact same 6-unit error on saturated red (C*=80) shrinks to ΔE94 = 1.3 (completely invisible to the human eye)!",
+      "blurb": "Exact CIE76 vs. CIE94 perceptual color-difference calculator quantifying chroma desensitization, Just Noticeable Difference (JND = 2.3) multiples, and monitor calibration error.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "JP"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1383,
+      "slug": "pingala-chandas-binary-meter-combinatorics",
+      "chunk": 129,
+      "section": "DO",
+      "section_name": "Language, Media, Perception & Cultural Math V",
+      "title": "Pingala's Chandas Combinatorics: Binary 2ⁿ Syllable Meters vs. Virahāṅka–Fibonacci Beat Meters",
+      "question": "How many distinct Sanskrit poetic meters fit into an 8-syllable Anuṣṭubh, an 11-syllable Triṣṭubh, or a 16-mora beat line — and why did ancient prosodists invent binary numbers and Fibonacci sequences to count them?",
+      "hook": "Each syllable is either laghu (short, 1 beat) or guru (long, 2 beats): fixing syllable",
+      "key_stat": "Each syllable is either laghu (short, 1 beat) or guru (long, 2 beats): fixing syllable count n yields exact 2ⁿ varṇa-vṛtta meters (256 for 8-syllable Anuṣṭubh, 65,536 for 16-syllable Aṣṭi), whereas fixing total beats m yields the Virahāṅka–Hemacandra Fibonacci count F_(m+1) (only 1,597 meters for 16 beats — 41× tighter)!",
+      "blurb": "Exact Pingala Chandas Shastra combinatorics calculator computing 2ⁿ syllable meters, Virahāṅka–Fibonacci mora meters F_(m+1), peak Meru-prastāra (Pascal) binomial counts, and binary-vs-beat divergence.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "IN",
+        "NP",
+        "LK",
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1384,
+      "slug": "sensor-pixel-pitch-dynamic-range-stops",
+      "chunk": 129,
+      "section": "DO",
+      "section_name": "Language, Media, Perception & Cultural Math V",
+      "title": "Camera Sensor Pixel Pitch & Dynamic Range: Why Tiny 200 MP Phone Pixels Clip 5 Stops Early",
+      "question": "If you cram 200 million tiny 0.6 μm pixels onto a smartphone sensor instead of 24 million 5.9 μm full-frame pixels, how many stops of dynamic range do you lose to pure photon-counting physics?",
+      "hook": "Photodiode full-well capacity scales with pixel area p²: a 0.6 μm phone pixel holds barely",
+      "key_stat": "Photodiode full-well capacity scales with pixel area p²: a 0.6 μm phone pixel holds barely ~1,440 electrons (9.9 stops DR, 31.6 dB peak shot-noise SNR), whereas a 5.9 μm full-frame pixel holds ~139,000 electrons (15.9 stops DR, 51.4 dB SNR) — nearly 100× more photons before highlights clip!",
+      "blurb": "First-principles CMOS photodiode physics calculator deriving full-well electron capacity, dynamic range in photographic stops, ISO highlight clipping loss, and peak photon shot-noise SNR.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "KR",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1385,
+      "slug": "romanization-phoneme-collapse-ambiguity-bits",
+      "chunk": 129,
+      "section": "DO",
+      "section_name": "Language, Media, Perception & Cultural Math V",
+      "title": "Informal Romanization Tax: How Typing Hindi, Tamil, or Pinyin in ASCII Destroys Phoneme Entropy",
+      "question": "When billions of users type Devanagari, Tamil, Arabic, or Mandarin in casual 26-letter ASCII without diacritics or tones, how many bits of word-level contrast vanish into homographs?",
+      "hook": "Hindi collapses ~46 native phonemes onto ~24 casual ASCII keys (1.92× collision per",
+      "key_stat": "Hindi collapses ~46 native phonemes onto ~24 casual ASCII keys (1.92× collision per phoneme, erasing 5.6 bits across a 6-phoneme word = 50× raw ambiguity); toneless Pinyin collapses ~1,300 toned Mandarin syllables onto 410 ASCII syllables (3.17× per syllable — 32× homophone collision in a 3-syllable phrase)!",
+      "blurb": "Information-theoretic transliteration loss calculator quantifying phoneme-to-ASCII collision ratios, lost disambiguation bits per word, and combinatorial homograph fanout across 6 writing systems.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "IN",
+        "CN",
+        "EG",
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1386,
+      "slug": "a-weighting-dba-vs-dbc-bass-blindspot",
+      "chunk": 129,
+      "section": "DO",
+      "section_name": "Language, Media, Perception & Cultural Math V",
+      "title": "The A-Weighting Decibel Blindspot: Why a 95 dB Subwoofer Legally Reads Only 69 dBA",
+      "question": "Why do nightclub subwoofers, highway diesel trucks, and wind turbines rattle your windows while effortlessly passing city '70 dBA' noise meters?",
+      "hook": "Under the exact IEC 61672-1 A-weighting filter, 63 Hz bass is attenuated by −26.2 dB (vs",
+      "key_stat": "Under the exact IEC 61672-1 A-weighting filter, 63 Hz bass is attenuated by −26.2 dB (vs. just −0.8 dB for C-weighting) and 31.5 Hz sub-bass by −39.5 dB — hiding a 347× to 4,465× acoustic-power blindspot that lets a 95 dBC subwoofer slip under a 70 dBA legal limit!",
+      "blurb": "Exact IEC 61672-1 A-weighting and C-weighting acoustic filter calculator exposing low-frequency dBA meter readings, dBC-minus-dBA bass blindspots, and hidden acoustic power ratios.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "GB"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1387,
+      "slug": "vr-vergence-accommodation-diopter-strain",
+      "chunk": 129,
+      "section": "DO",
+      "section_name": "Language, Media, Perception & Cultural Math V",
+      "title": "VR Vergence-Accommodation Conflict: Why Holding a Virtual Menu 40 cm Away Triggers Instant Eye Strain",
+      "question": "Why do VR headsets feel effortless when you gaze at distant landscapes yet cause headaches within minutes when you inspect a virtual smartphone or HUD at arm's length?",
+      "hook": "Standard VR optics lock eye lens focus at a fixed ~1.5 m focal plane (0.67 D): placing a",
+      "key_stat": "Standard VR optics lock eye lens focus at a fixed ~1.5 m focal plane (0.67 D): placing a virtual menu at 0.40 m forces eyes to cross to 2.50 D — a brutal 1.83 D vergence-accommodation mismatch that smashes 6.1× past the 0.30 D Percival comfort zone!",
+      "blurb": "First-principles binocular optics calculator quantifying vergence demand (diopters), fixed-lens focal mismatch (ΔD), Percival comfort-zone overload, and stereo convergence angle.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "US",
+        "KR",
+        "JP"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1388,
+      "slug": "rubiks-cube-nxn-state-space-gods-number",
+      "chunk": 129,
+      "section": "DO",
+      "section_name": "Language, Media, Perception & Cultural Math V",
+      "title": "Rubik's Cube N×N×N Group Theory: From 3.67 Million (2×2) to 1.95×10¹⁶⁰ States (7×7)",
+      "question": "How fast does the number of legal Rubik's Cube scrambles explode as cube size N grows from 2×2 to 7×7 — and what is the information-theoretic floor on God's Number?",
+      "hook": "Adding layers multiplies piece orbits quadratically in N²: a 2×2 cube has 3.67×10⁶ states",
+      "key_stat": "Adding layers multiplies piece orbits quadratically in N²: a 2×2 cube has 3.67×10⁶ states (21.8 bits), a 3×3 has 4.33×10¹⁹ (65.2 bits), a 4×4 jumps to 7.40×10⁴⁵ (152.4 bits), and a 7×7 explodes to 1.95×10¹⁶⁰ states — squaring the number of atoms in the observable universe (10⁸⁰)!",
+      "blurb": "Exact N×N×N Rubik's Cube permutation-group calculator computing log₁₀ reachable states, scramble information entropy (bits), piece orbits, and information-theoretic God's-number lower bounds.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "CN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1389,
+      "slug": "gacha-lootbox-pity-timer-expected-pulls",
+      "chunk": 129,
+      "section": "DO",
+      "section_name": "Language, Media, Perception & Cultural Math V",
+      "title": "Gacha & Loot-Box Pity-Timer Math: Why a 0.6% Drop Rate Needs 766 Pulls at the 99th Percentile",
+      "question": "If a rare banner character has a 0.6% drop rate, how many pulls does an unlucky player burn without a pity timer — and how much does a 90-pull hard pity actually cut your expected cost?",
+      "hook": "Without a pity cap, a 0.6% drop rate averages 166.7 pulls — and 1 in 100 players suffers",
+      "key_stat": "Without a pity cap, a 0.6% drop rate averages 166.7 pulls — and 1 in 100 players suffers 766+ dry pulls! Adding a 90-pull hard pity slashes expected pulls by 58% down to 69.7 pulls (exact E = (1−(1−p)^M)/p), though 58.5% of all hits still arrive ONLY at the 90th-pull ceiling!",
+      "blurb": "Exact truncated-geometric loot-box calculator comparing uncapped drop-rate tails (99th percentile), hard-pity expected pulls, pity-hit probability, and expected banner spend.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "CN",
+        "KR",
+        "US"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1390,
+      "slug": "reading-saccade-fixation-wpm-ceiling",
+      "chunk": 129,
+      "section": "DO",
+      "section_name": "Language, Media, Perception & Cultural Math V",
+      "title": "The 300 WPM Reading Ceiling: Why Eye-Saccade Physics Defeats 1,000 WPM 'Speed-Reading' Apps",
+      "question": "If human eyes need ~230 ms per fixation to recognize words and jump ~1.3 words per saccade, what happens to comprehension when RSVP speed-reading apps push you past 500 WPM?",
+      "hook": "At normal adult oculomotor timing (230 ms fixation + 30 ms saccade, 1.35 words/fixation",
+      "key_stat": "At normal adult oculomotor timing (230 ms fixation + 30 ms saccade, 1.35 words/fixation, 12% regressions), raw speed is 278 WPM with ~99% comprehension — slashing fixation time to 80 ms (RSVP 750 WPM) breaches the ~150 ms lexical-access floor, collapsing comprehension to ~10% and leaving LESS effective knowledge per minute (76 WPM) than normal reading!",
+      "blurb": "Oculomotor psychophysics calculator linking eye fixation duration, saccade transit time, perceptual word span, regression rate, and the ~150 ms lexical-access comprehension cliff.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "indigo",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [

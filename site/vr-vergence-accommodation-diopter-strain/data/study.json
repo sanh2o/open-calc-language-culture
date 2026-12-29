@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1387,
+    "slug": "vr-vergence-accommodation-diopter-strain",
+    "title": "VR Vergence-Accommodation Conflict: Why Holding a Virtual Menu 40 cm Away Triggers Instant Eye Strain",
+    "question": "Why do VR headsets feel effortless when you gaze at distant landscapes yet cause headaches within minutes when you inspect a virtual smartphone or HUD at arm's length?",
+    "parent": "StudioVisual",
+    "section": "DO",
+    "section_name": "Language, Media, Perception & Cultural Math V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "KR",
+      "JP"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Close Inspection (0.35 m)",
+      "virtDistM": 0.35,
+      "focalDistM": 1.5,
+      "ipdMm": 64
+    },
+    {
+      "name": "Arm's-Length HUD (0.50 m)",
+      "virtDistM": 0.5,
+      "focalDistM": 1.5,
+      "ipdMm": 64
+    },
+    {
+      "name": "Desk Monitor (0.80 m)",
+      "virtDistM": 0.8,
+      "focalDistM": 1.5,
+      "ipdMm": 64
+    },
+    {
+      "name": "VR Sweet Spot (1.50 m)",
+      "virtDistM": 1.5,
+      "focalDistM": 1.5,
+      "ipdMm": 64
+    },
+    {
+      "name": "Room Wall (3.00 m)",
+      "virtDistM": 3.0,
+      "focalDistM": 1.5,
+      "ipdMm": 64
+    },
+    {
+      "name": "Horizon Sky (20.0 m)",
+      "virtDistM": 20.0,
+      "focalDistM": 1.5,
+      "ipdMm": 64
+    }
+  ]
+}

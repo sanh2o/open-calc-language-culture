@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1388,
+    "slug": "rubiks-cube-nxn-state-space-gods-number",
+    "title": "Rubik's Cube N×N×N Group Theory: From 3.67 Million (2×2) to 1.95×10¹⁶⁰ States (7×7)",
+    "question": "How fast does the number of legal Rubik's Cube scrambles explode as cube size N grows from 2×2 to 7×7 — and what is the information-theoretic floor on God's Number?",
+    "parent": "KnowledgeAtlas",
+    "section": "DO",
+    "section_name": "Language, Media, Perception & Cultural Math V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "CN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2×2 Pocket Cube",
+      "nSize": 2
+    },
+    {
+      "name": "3×3 Standard Cube",
+      "nSize": 3
+    },
+    {
+      "name": "4×4 Revenge Cube",
+      "nSize": 4
+    },
+    {
+      "name": "5×5 Professor Cube",
+      "nSize": 5
+    },
+    {
+      "name": "6×6 V-Cube 6",
+      "nSize": 6
+    },
+    {
+      "name": "7×7 V-Cube 7",
+      "nSize": 7
+    }
+  ]
+}

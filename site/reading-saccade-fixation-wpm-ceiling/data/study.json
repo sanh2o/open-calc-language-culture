@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1390,
+    "slug": "reading-saccade-fixation-wpm-ceiling",
+    "title": "The 300 WPM Reading Ceiling: Why Eye-Saccade Physics Defeats 1,000 WPM 'Speed-Reading' Apps",
+    "question": "If human eyes need ~230 ms per fixation to recognize words and jump ~1.3 words per saccade, what happens to comprehension when RSVP speed-reading apps push you past 500 WPM?",
+    "parent": "ScienceLedger",
+    "section": "DO",
+    "section_name": "Language, Media, Perception & Cultural Math V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dense Technical (280 ms)",
+      "fixMs": 280,
+      "sacMs": 30,
+      "wordsPerFix": 1.15,
+      "regPct": 20
+    },
+    {
+      "name": "Average Adult (230 ms)",
+      "fixMs": 230,
+      "sacMs": 30,
+      "wordsPerFix": 1.35,
+      "regPct": 12
+    },
+    {
+      "name": "Skilled Reader (190 ms)",
+      "fixMs": 190,
+      "sacMs": 30,
+      "wordsPerFix": 1.5,
+      "regPct": 6
+    },
+    {
+      "name": "Fast Skim (145 ms)",
+      "fixMs": 145,
+      "sacMs": 25,
+      "wordsPerFix": 1.6,
+      "regPct": 5
+    },
+    {
+      "name": "RSVP 550 WPM (110 ms)",
+      "fixMs": 110,
+      "sacMs": 0,
+      "wordsPerFix": 1.0,
+      "regPct": 0
+    },
+    {
+      "name": "RSVP 750 WPM (80 ms)",
+      "fixMs": 80,
+      "sacMs": 0,
+      "wordsPerFix": 1.0,
+      "regPct": 0
+    }
+  ]
+}

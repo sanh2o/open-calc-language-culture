@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1381,
+    "slug": "haas-precedence-effect-echo-fusion-ms",
+    "title": "Haas Precedence Effect: Why a 10 dB Louder Speaker Still Sounds Like It Comes From the Closer One",
+    "question": "How many milliseconds of path-length delay separate seamless stereo fusion from hollow comb filtering — and from a jarring slapback echo?",
+    "parent": "ANS",
+    "section": "DO",
+    "section_name": "Language, Media, Perception & Cultural Math V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Desk Bounce (0.5 m)",
+      "pathDiffM": 0.5,
+      "tempC": 20
+    },
+    {
+      "name": "Studio Wall (1.2 m)",
+      "pathDiffM": 1.2,
+      "tempC": 20
+    },
+    {
+      "name": "Haas Sweet Spot (5 m)",
+      "pathDiffM": 5.0,
+      "tempC": 20
+    },
+    {
+      "name": "Theater Fill (9 m)",
+      "pathDiffM": 9.0,
+      "tempC": 20
+    },
+    {
+      "name": "Fusion Edge (14 m)",
+      "pathDiffM": 14.0,
+      "tempC": 20
+    },
+    {
+      "name": "Slapback Echo (22 m)",
+      "pathDiffM": 22.0,
+      "tempC": 20
+    }
+  ]
+}

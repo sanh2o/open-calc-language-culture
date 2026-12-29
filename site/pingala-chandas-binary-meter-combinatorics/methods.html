@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Pingala&#x27;s Chandas Combinatorics: Binary 2ⁿ Syllable Meters vs. Virahāṅka–Fibonacci Beat Meters</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1383</div>
+  <h1>How Pingala&#x27;s Chandas Combinatorics: Binary 2ⁿ Syllable Meters vs. Virahāṅka–Fibonacci Beat Meters is computed</h1>
+  <p class="thesis">Exact combinatorial enumeration of binary syllable patterns (2ⁿ), 1-and-2-beat integer compositions (F_{n+1}), and central binomial coefficients from Pingala&#x27;s Chandas Shastra and Hemacandra&#x27;s Chandonuśāsana.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Varṇa(n) = 2ⁿ  |  Mātrā(n) = F_{n+1} ≈ φ^{n+1}/√5  |  Meru_max = C(n, ⌊n/2⌋)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Knuth, D. E. (2005), TAOCP Vol. 4A; Singh, P. (1985), Historia Mathematica:</strong> The So-called Fibonacci Numbers in Ancient and Medieval India (Virahāṅka, Gopāla, Hemacandra) and Pingala&#x27;s binary algorithms.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Classical Sanskrit poetry restricts some meters further with mandatory yati (caesura pauses) and fixed final-syllable rules (e.g. Śloka pathyā cadence).</li><li>Single-pāda counts multiply by up to 4th power for asymmetric four-quarter (viṣama-vṛtta) stanzas.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Pingala Chandas", "brandSub": "Binary Prosody", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>
