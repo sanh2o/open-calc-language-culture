@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1189,
+    "slug": "collocation-pmi-pointwise-mutual-info",
+    "title": "Pointwise Mutual Information (PMI): How NLP Separates 'New York' From 'Of The'",
+    "question": "Why does raw word-pair counting rank boring pairs like 'of the' #1 — and how does a single log-ratio instantly surface true phrases like 'Hong Kong' and 'doctor–nurse'?",
+    "parent": "BharataBhashaAtlas",
+    "section": "CU",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "'of the' (high raw freq)",
+      "nCorpusM": 100,
+      "cX": 3000000,
+      "cY": 6000000,
+      "cXY": 500000
+    },
+    {
+      "name": "'strong tea' (idiom)",
+      "nCorpusM": 100,
+      "cX": 20000,
+      "cY": 10000,
+      "cXY": 400
+    },
+    {
+      "name": "'New York' (place)",
+      "nCorpusM": 100,
+      "cX": 150000,
+      "cY": 40000,
+      "cXY": 32000
+    },
+    {
+      "name": "'Hong Kong' (tight pair)",
+      "nCorpusM": 100,
+      "cX": 6000,
+      "cY": 6500,
+      "cXY": 5800
+    },
+    {
+      "name": "Unrelated random pair",
+      "nCorpusM": 100,
+      "cX": 50000,
+      "cY": 50000,
+      "cXY": 25
+    },
+    {
+      "name": "Mutually exclusive pair",
+      "nCorpusM": 100,
+      "cX": 100000,
+      "cY": 100000,
+      "cXY": 10
+    }
+  ]
+}

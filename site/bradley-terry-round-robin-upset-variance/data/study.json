@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1181,
+    "slug": "bradley-terry-round-robin-upset-variance",
+    "title": "Tournament Luck vs. Skill: How Many Games Until the Better Team Reliable Wins?",
+    "question": "If Team A is genuinely 60% better than Team B in any single game, how often does the weaker team still steal a 1-game knockout vs. a Best-of-7 series?",
+    "parent": "KnowledgeAtlas",
+    "section": "CU",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1-game knockout (60%)",
+      "pWinPct": 60,
+      "bestOf": 1
+    },
+    {
+      "name": "Best-of-3 (60% fav)",
+      "pWinPct": 60,
+      "bestOf": 3
+    },
+    {
+      "name": "Best-of-5 (60% fav)",
+      "pWinPct": 60,
+      "bestOf": 5
+    },
+    {
+      "name": "Best-of-7 NBA (60%)",
+      "pWinPct": 60,
+      "bestOf": 7
+    },
+    {
+      "name": "Best-of-7 (70% giant)",
+      "pWinPct": 70,
+      "bestOf": 7
+    },
+    {
+      "name": "Best-of-25 marathon (60%)",
+      "pWinPct": 60,
+      "bestOf": 25
+    }
+  ]
+}

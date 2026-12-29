@@ -1,0 +1,7 @@
+name,trackLufs,peakDbtp,targetLufs,crestDb,appliedGainDb,playbackPeakDbtp,playbackLufs
+"Symphony / jazz (−18 LUFS)",-18,-1,-14,17,0,-1,-18
+"Dynamic acoustic (−14 LUFS)",-14,-1,-14,13,0,-1,-14
+"Modern pop (−9 LUFS)",-9,-0.5,-14,8.5,-5,-5.5,-14
+"Loudness-war brick (−6 LUFS)",-6,-0.1,-14,5.9,-8,-8.1,-14
+"Podcast EBU R128 (−16)",-16,-1,-16,15,0,-1,-16
+"Cinema theatrical (−24)",-24,-1,-24,23,0,-1,-24

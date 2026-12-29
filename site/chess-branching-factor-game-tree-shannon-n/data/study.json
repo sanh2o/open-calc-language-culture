@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1184,
+    "slug": "chess-branching-factor-game-tree-shannon-n",
+    "title": "Game-Tree Complexity (b^d): Why Go Outnumbers Atoms in the Universe by 10^280",
+    "question": "Why did computers beat World Chess Champions in 1997 yet need 19 more years and deep neural networks to crack Go?",
+    "parent": "KnowledgeAtlas",
+    "section": "CU",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "CN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tic-Tac-Toe (b=4, d=9)",
+      "branch": 4,
+      "plies": 9,
+      "nodesPerSecExp": 8
+    },
+    {
+      "name": "Checkers (b=3, d=70)",
+      "branch": 2.8,
+      "plies": 70,
+      "nodesPerSecExp": 8
+    },
+    {
+      "name": "Othello / Reversi (10, 58)",
+      "branch": 10,
+      "plies": 58,
+      "nodesPerSecExp": 8
+    },
+    {
+      "name": "Chess Shannon (35, 80)",
+      "branch": 35,
+      "plies": 80,
+      "nodesPerSecExp": 8
+    },
+    {
+      "name": "Shogi (92, 115)",
+      "branch": 92,
+      "plies": 115,
+      "nodesPerSecExp": 8
+    },
+    {
+      "name": "Go 19×19 (250, 150)",
+      "branch": 250,
+      "plies": 150,
+      "nodesPerSecExp": 8
+    }
+  ]
+}

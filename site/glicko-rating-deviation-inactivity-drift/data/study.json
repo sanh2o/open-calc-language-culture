@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1186,
+    "slug": "glicko-rating-deviation-inactivity-drift",
+    "title": "Glicko Rating Uncertainty: Why Taking 2 Years Off Widens Your Chess Volatility",
+    "question": "How does Mark Glickman's Glicko rating system (used by Lichess and Chess.com) track skill uncertainty — and why do inactive players swing wildly on comeback?",
+    "parent": "KnowledgeAtlas",
+    "section": "CU",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Active regular (t=0, RD=45)",
+      "rd0": 45,
+      "cVal": 34.6,
+      "periods": 0
+    },
+    {
+      "name": "3 months off (t=3)",
+      "rd0": 45,
+      "cVal": 34.6,
+      "periods": 3
+    },
+    {
+      "name": "1 year hiatus (t=12)",
+      "rd0": 45,
+      "cVal": 34.6,
+      "periods": 12
+    },
+    {
+      "name": "2 year hiatus (t=24)",
+      "rd0": 45,
+      "cVal": 34.6,
+      "periods": 24
+    },
+    {
+      "name": "5 year comeback (t=60)",
+      "rd0": 45,
+      "cVal": 34.6,
+      "periods": 60
+    },
+    {
+      "name": "Brand-new account (RD=350)",
+      "rd0": 350,
+      "cVal": 34.6,
+      "periods": 0
+    }
+  ]
+}

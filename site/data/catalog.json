@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-language-culture",
   "theme": "Language, education & media",
-  "title": "Language, Education & Media Studies (100)",
-  "count": 100,
+  "title": "Language, Education & Media Studies (110)",
+  "count": 110,
   "studies": [
     {
       "num": 185,
@@ -2525,6 +2525,276 @@
       "tone": "sage",
       "status": "published",
       "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1181,
+      "slug": "bradley-terry-round-robin-upset-variance",
+      "chunk": 109,
+      "section": "CU",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+      "title": "Tournament Luck vs. Skill: How Many Games Until the Better Team Reliable Wins?",
+      "question": "If Team A is genuinely 60% better than Team B in any single game, how often does the weaker team still steal a 1-game knockout vs. a Best-of-7 series?",
+      "hook": "Under exact binomial series odds, a 60%-true-skill favorite loses a single-game knockout",
+      "key_stat": "Under exact binomial series odds, a 60%-true-skill favorite loses a single-game knockout 40% of the time, still loses a Best-of-7 series 29.0% of the time, and needs a staggering Best-of-41 series just to guarantee a 90% win rate!",
+      "blurb": "Exact binomial Best-of-N sports playoff calculator computing favorite series win probability, upset rate, and games needed for 90% skill certainty.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1182,
+      "slug": "levenshtein-edit-distance-typo-search-space",
+      "chunk": 109,
+      "section": "CU",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+      "title": "Levenshtein Edit-Distance Explosion: Why Allowing 2 Typos Blows Up Spell-Checkers",
+      "question": "If you ask a search engine to match every word within edit distance 2 of a 7-letter English word, how many candidate strings exist inside that tiny typo radius?",
+      "hook": "For a 7-letter word over 26 letters, edit distance k = 1 spans ~390 unique strings",
+      "key_stat": "For a 7-letter word over 26 letters, edit distance k = 1 spans ~390 unique strings (deletes, inserts, substitutes) — bump tolerance to k = 2 and the combinatorial ball explodes ~190× to ~75,000 strings, and for Devanagari (50+ glyphs) it blasts past 280,000!",
+      "blurb": "Combinatorial Levenshtein neighborhood size calculator comparing edit distance k = 1, 2, 3 across English (26), Indic (52), and DNA (4) alphabets.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1183,
+      "slug": "halftone-dpi-lpi-print-viewing-distance-eye",
+      "chunk": 109,
+      "section": "CU",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+      "title": "Human Visual Acuity & DPI: Why Billboards Need 15 DPI While Paperbacks Need 300 DPI",
+      "question": "Why does a massive highway billboard printed at a coarse 15 pixels per inch look razor-sharp from your car while a phone screen needs 300+ PPI?",
+      "hook": "Standard 20/20 human vision resolves 1 arcminute (1/60° = 0.000291 rad): retina-grade",
+      "key_stat": "Standard 20/20 human vision resolves 1 arcminute (1/60° = 0.000291 rad): retina-grade resolution equals exact 3,438 / Viewing_Distance_inches! At 11.5 inches (book/phone) you need ~300 PPI; at 20 feet (billboard) your eye physically CANNOT resolve past 14.3 PPI!",
+      "blurb": "Optical angular-acuity resolution calculator mapping viewing distance into exact 'Retina' PPI, minimum dot size, and required megapixel file size.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1184,
+      "slug": "chess-branching-factor-game-tree-shannon-n",
+      "chunk": 109,
+      "section": "CU",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+      "title": "Game-Tree Complexity (b^d): Why Go Outnumbers Atoms in the Universe by 10^280",
+      "question": "Why did computers beat World Chess Champions in 1997 yet need 19 more years and deep neural networks to crack Go?",
+      "hook": "Claude Shannon (1950) estimated chess game-tree size as b^d ≈ 35^80 ≈ 10^123 (vs. 10^80",
+      "key_stat": "Claude Shannon (1950) estimated chess game-tree size as b^d ≈ 35^80 ≈ 10^123 (vs. 10^80 atoms in the observable universe!). Go's branching factor ~250 across ~150 plies explodes to ~10^360 — and alpha-beta pruning cuts effective search exponent in HALF (b^(d/2))!",
+      "blurb": "Exact logarithmic game-tree complexity calculator comparing Tic-Tac-Toe, Checkers, Chess, Shogi, and Go with alpha-beta pruning depth gain.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "CN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1185,
+      "slug": "loudness-lufs-dynamic-range-compression-db",
+      "chunk": 109,
+      "section": "CU",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+      "title": "Streaming Loudness Normalization: Why the 'Loudness War' Backfires on Spotify",
+      "question": "If a mastering engineer squashes a pop track to −6 LUFS to sound louder on CD, why does it actually sound FLATTER and QUIETER than a dynamic −14 LUFS track on Spotify?",
+      "hook": "Streaming platforms normalize playback to −14 LUFS (YouTube/Spotify) or −16 LUFS (Apple)! A",
+      "key_stat": "Streaming platforms normalize playback to −14 LUFS (YouTube/Spotify) or −16 LUFS (Apple)! A hyper-compressed −6 LUFS track gets turned DOWN by −8.0 dB — pushing its snare drum peaks down to −8 dBTP while a dynamic −14 LUFS master keeps full −1 dBTP punch (+7 dB taller transients)!",
+      "blurb": "Broadcast & streaming loudness normalization calculator showing gain penalty, surviving transient peak headroom, and dynamic crest factor.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1186,
+      "slug": "glicko-rating-deviation-inactivity-drift",
+      "chunk": 109,
+      "section": "CU",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+      "title": "Glicko Rating Uncertainty: Why Taking 2 Years Off Widens Your Chess Volatility",
+      "question": "How does Mark Glickman's Glicko rating system (used by Lichess and Chess.com) track skill uncertainty — and why do inactive players swing wildly on comeback?",
+      "hook": "Glicko models skill drift as a random walk: Rating Deviation grows as RD(t) = min(350",
+      "key_stat": "Glicko models skill drift as a random walk: Rating Deviation grows as RD(t) = min(350, √(RD₀² + c²·t))! An active player (RD = 45, 95% band ±90 pts) who takes 24 inactive periods off widens to RD = 175 (±350 pts) — causing their first comeback win to move their rating ~4× farther!",
+      "blurb": "Mark Glickman Glicko rating-deviation (RD) Brownian drift calculator showing 95% confidence bands and comeback rating swing multipliers.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1187,
+      "slug": "book-spine-width-paper-gsm-caliper-pages",
+      "chunk": 109,
+      "section": "CU",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+      "title": "Bookbinding Spine Geometry: Why Two 400-Page Books Differ by 2× in Thickness",
+      "question": "How do publishers predict a paperback's exact millimeter spine width (and bookshelf weight) before printing a single sheet — and why are airport thrillers so puffy?",
+      "hook": "Every sheet holds 2 pages, and sheet thickness equals (GSM × Paper Bulk) / 1,000 mm! A",
+      "key_stat": "Every sheet holds 2 pages, and sheet thickness equals (GSM × Paper Bulk) / 1,000 mm! A 400-page paperback on glossy 90 gsm coated art paper (bulk 0.9) is a sleek 16.7 mm thin, whereas high-bulk 80 gsm 'fluffy' trade-novel cream paper (bulk 2.0) puffs out to 32.5 mm — nearly DOUBLE!",
+      "blurb": "Print-production spine width and shipping-weight calculator modeling page count, paper GSM, paper bulk factor, and cover board thickness.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1188,
+      "slug": "concert-hall-early-decay-clarity-c80-ratio",
+      "chunk": 109,
+      "section": "CU",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+      "title": "Concert Hall Clarity (C80): Why Symphonies Need Blur While Lectures Need Snap",
+      "question": "Why does a lush 2.1-second symphony hall make fast speeches unintelligible while a dry 0.5-second cinema makes violins sound lifeless?",
+      "hook": "Acoustic Clarity C80 = 10·log₁₀(Early 0–80 ms energy / Late >80 ms energy) bridges",
+      "key_stat": "Acoustic Clarity C80 = 10·log₁₀(Early 0–80 ms energy / Late >80 ms energy) bridges reverberation and perception! For diffuse exponential decay, C80 = 10·log₁₀(e^(1.105/T60) − 1): a 0.5 s speech hall hits +9.1 dB (razor crisp), while a 2.0 s concert hall sits right at −1.3 dB (rich orchestral blend)!",
+      "blurb": "Exact Barron diffuse-field acoustic clarity calculator mapping reverberation time (RT60) into C80 (music clarity) and C50 (speech clarity) in dB.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US",
+        "JP"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1189,
+      "slug": "collocation-pmi-pointwise-mutual-info",
+      "chunk": 109,
+      "section": "CU",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+      "title": "Pointwise Mutual Information (PMI): How NLP Separates 'New York' From 'Of The'",
+      "question": "Why does raw word-pair counting rank boring pairs like 'of the' #1 — and how does a single log-ratio instantly surface true phrases like 'Hong Kong' and 'doctor–nurse'?",
+      "hook": "'Of the' appears millions of times, yet 'of' and 'the' are so common individually that",
+      "key_stat": "'Of the' appears millions of times, yet 'of' and 'the' are so common individually that their co-occurrence barely beats chance (PMI ≈ +1.5 bits)! Meanwhile 'Hong Kong' co-occurs 20,000× more often than independent chance — lighting up at PMI = +14.3 bits!",
+      "blurb": "Exact Church & Hanks (1990) Pointwise Mutual Information (PMI) and Normalized PMI (NPMI) calculator for computational linguistics collocations.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1190,
+      "slug": "backgammon-doubling-cube-25pct-take-point",
+      "chunk": 109,
+      "section": "CU",
+      "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+      "title": "Backgammon's Doubling Cube: Proving the Exact 25% Take-Point & 75% Cash-Point",
+      "question": "If your opponent doubles the stakes in backgammon, why is it mathematically CORRECT to accept even when you expect to lose 74% of the time?",
+      "hook": "Dropping forfeits −1.0 stake for sure. Accepting a 2× cube wins +2 with odds p and loses −2",
+      "key_stat": "Dropping forfeits −1.0 stake for sure. Accepting a 2× cube wins +2 with odds p and loses −2 with odds (1−p), giving EV = 4p − 2! Setting 4p − 2 ≥ −1 proves the exact Take Point p = 25% — and owning the re-double cube actually lowers the live-game take point to ~21%!",
+      "blurb": "Exact backgammon doubling-cube equity calculator comparing Drop (−1), Dead-Cube Take (25%), Live-Cube Take (~21%), and Gammon-adjusted thresholds.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
       "tab_labels": [
         "Overview",
         "Calculator",

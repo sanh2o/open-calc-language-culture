@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1185,
+    "slug": "loudness-lufs-dynamic-range-compression-db",
+    "title": "Streaming Loudness Normalization: Why the 'Loudness War' Backfires on Spotify",
+    "question": "If a mastering engineer squashes a pop track to −6 LUFS to sound louder on CD, why does it actually sound FLATTER and QUIETER than a dynamic −14 LUFS track on Spotify?",
+    "parent": "StudioVisual",
+    "section": "CU",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Symphony / jazz (−18 LUFS)",
+      "trackLufs": -18,
+      "peakDbtp": -1.0,
+      "targetLufs": -14
+    },
+    {
+      "name": "Dynamic acoustic (−14 LUFS)",
+      "trackLufs": -14,
+      "peakDbtp": -1.0,
+      "targetLufs": -14
+    },
+    {
+      "name": "Modern pop (−9 LUFS)",
+      "trackLufs": -9,
+      "peakDbtp": -0.5,
+      "targetLufs": -14
+    },
+    {
+      "name": "Loudness-war brick (−6 LUFS)",
+      "trackLufs": -6,
+      "peakDbtp": -0.1,
+      "targetLufs": -14
+    },
+    {
+      "name": "Podcast EBU R128 (−16)",
+      "trackLufs": -16,
+      "peakDbtp": -1.0,
+      "targetLufs": -16
+    },
+    {
+      "name": "Cinema theatrical (−24)",
+      "trackLufs": -24,
+      "peakDbtp": -1.0,
+      "targetLufs": -24
+    }
+  ]
+}

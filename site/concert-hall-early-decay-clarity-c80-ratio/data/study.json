@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1188,
+    "slug": "concert-hall-early-decay-clarity-c80-ratio",
+    "title": "Concert Hall Clarity (C80): Why Symphonies Need Blur While Lectures Need Snap",
+    "question": "Why does a lush 2.1-second symphony hall make fast speeches unintelligible while a dry 0.5-second cinema makes violins sound lifeless?",
+    "parent": "StudioVisual",
+    "section": "CU",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US",
+      "JP"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Podcast booth (0.25 s)",
+      "rt60": 0.25
+    },
+    {
+      "name": "Classroom / theater (0.6 s)",
+      "rt60": 0.6
+    },
+    {
+      "name": "Chamber music hall (1.2 s)",
+      "rt60": 1.2
+    },
+    {
+      "name": "Symphony ideal (2.0 s)",
+      "rt60": 2.0
+    },
+    {
+      "name": "Organ hall (3.2 s)",
+      "rt60": 3.2
+    },
+    {
+      "name": "Stone cathedral (5.5 s)",
+      "rt60": 5.5
+    }
+  ]
+}

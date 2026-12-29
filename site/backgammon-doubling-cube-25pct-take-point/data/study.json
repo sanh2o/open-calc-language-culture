@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1190,
+    "slug": "backgammon-doubling-cube-25pct-take-point",
+    "title": "Backgammon's Doubling Cube: Proving the Exact 25% Take-Point & 75% Cash-Point",
+    "question": "If your opponent doubles the stakes in backgammon, why is it mathematically CORRECT to accept even when you expect to lose 74% of the time?",
+    "parent": "KnowledgeAtlas",
+    "section": "CU",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Hopeless (15% win · drop!)",
+      "winPct": 15,
+      "gammonPct": 0,
+      "liveCube": 0
+    },
+    {
+      "name": "Live-cube edge (22% take)",
+      "winPct": 22,
+      "gammonPct": 0,
+      "liveCube": 1
+    },
+    {
+      "name": "Exact dead take (25%)",
+      "winPct": 25,
+      "gammonPct": 0,
+      "liveCube": 0
+    },
+    {
+      "name": "Gammon threat (28%, 30% g)",
+      "winPct": 28,
+      "gammonPct": 30,
+      "liveCube": 0
+    },
+    {
+      "name": "Fighting chance (35% take)",
+      "winPct": 35,
+      "gammonPct": 0,
+      "liveCube": 0
+    },
+    {
+      "name": "Dead-cube cash (76% opp)",
+      "winPct": 24,
+      "gammonPct": 0,
+      "liveCube": 0
+    }
+  ]
+}

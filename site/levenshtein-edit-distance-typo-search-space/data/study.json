@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1182,
+    "slug": "levenshtein-edit-distance-typo-search-space",
+    "title": "Levenshtein Edit-Distance Explosion: Why Allowing 2 Typos Blows Up Spell-Checkers",
+    "question": "If you ask a search engine to match every word within edit distance 2 of a 7-letter English word, how many candidate strings exist inside that tiny typo radius?",
+    "parent": "BharataBhashaAtlas",
+    "section": "CU",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "DNA 4-base · k=1 (10 bp)",
+      "wordLen": 10,
+      "alphaSize": 4,
+      "edits": 1
+    },
+    {
+      "name": "English 26 · k=1 (7 ch)",
+      "wordLen": 7,
+      "alphaSize": 26,
+      "edits": 1
+    },
+    {
+      "name": "English 26 · k=2 (7 ch)",
+      "wordLen": 7,
+      "alphaSize": 26,
+      "edits": 2
+    },
+    {
+      "name": "Long English · k=2 (12 ch)",
+      "wordLen": 12,
+      "alphaSize": 26,
+      "edits": 2
+    },
+    {
+      "name": "Devanagari 52 · k=2 (7 ch)",
+      "wordLen": 7,
+      "alphaSize": 52,
+      "edits": 2
+    },
+    {
+      "name": "English 26 · k=3 (7 ch)",
+      "wordLen": 7,
+      "alphaSize": 26,
+      "edits": 3
+    }
+  ]
+}

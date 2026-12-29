@@ -1,0 +1,7 @@
+name,winPct,gammonPct,liveCube,takeEv,takeEdge,deadTakePoint,shouldTake
+"Hopeless (15% win · drop!)",15,0,0,-1.4,-0.3999999999999999,0.25,0
+"Live-cube edge (22% take)",22,0,1,-0.9696000000000001,0.03039999999999987,0.25,1
+"Exact dead take (25%)",25,0,0,-1,0,0.25,1
+"Gammon threat (28%, 30% g)",28,30,0,-1.3119999999999998,-0.31199999999999983,0.3478260869565218,0
+"Fighting chance (35% take)",35,0,0,-0.6000000000000001,0.3999999999999999,0.25,1
+"Dead-cube cash (76% opp)",24,0,0,-1.04,-0.040000000000000036,0.25,0

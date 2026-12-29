@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1187,
+    "slug": "book-spine-width-paper-gsm-caliper-pages",
+    "title": "Bookbinding Spine Geometry: Why Two 400-Page Books Differ by 2× in Thickness",
+    "question": "How do publishers predict a paperback's exact millimeter spine width (and bookshelf weight) before printing a single sheet — and why are airport thrillers so puffy?",
+    "parent": "StudioVisual",
+    "section": "CU",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Bible India paper (1,200p)",
+      "pages": 1200,
+      "gsm": 35,
+      "bulk": 1.1,
+      "coverMm": 2.5
+    },
+    {
+      "name": "Glossy textbook (400p)",
+      "pages": 400,
+      "gsm": 90,
+      "bulk": 0.9,
+      "coverMm": 0.6
+    },
+    {
+      "name": "Standard trade pb (400p)",
+      "pages": 400,
+      "gsm": 80,
+      "bulk": 1.4,
+      "coverMm": 0.6
+    },
+    {
+      "name": "Puffy airport novel (400p)",
+      "pages": 400,
+      "gsm": 80,
+      "bulk": 2.0,
+      "coverMm": 0.6
+    },
+    {
+      "name": "Hardcover epic (800p)",
+      "pages": 800,
+      "gsm": 85,
+      "bulk": 1.5,
+      "coverMm": 5.5
+    },
+    {
+      "name": "Thin zine / chapbook (80p)",
+      "pages": 80,
+      "gsm": 100,
+      "bulk": 1.2,
+      "coverMm": 0.5
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Game-Tree Complexity (b^d): Why Go Outnumbers Atoms in the Universe by 10^280</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1184</div>
+  <h1>How Game-Tree Complexity (b^d): Why Go Outnumbers Atoms in the Universe by 10^280 is computed</h1>
+  <p class="thesis">Applies Claude Shannon&#x27;s (1950) game-tree upper bound b^d and Knuth–Moore&#x27;s optimal alpha-beta pruning bound b^(d/2).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">log₁₀(Tree) = d · log₁₀(b)  |  Depth_αβ(B) = 2 · log₁₀(B) / log₁₀(b)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Shannon, C. E. (1950), Phil. Mag.; Knuth, D. E. &amp; Moore, R. W. (1975):</strong> Programming a Computer for Playing Chess; An Analysis of Alpha-Beta Pruning.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Ignores transposition tables (DAG collisions) and heuristic late-move reductions used by modern Stockfish.</li><li>Effective branching factor in Go drops steeply in the endgame as board intersections fill.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "b^d Trees", "brandSub": "Shannon Number", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

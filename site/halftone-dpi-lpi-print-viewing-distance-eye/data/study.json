@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1183,
+    "slug": "halftone-dpi-lpi-print-viewing-distance-eye",
+    "title": "Human Visual Acuity & DPI: Why Billboards Need 15 DPI While Paperbacks Need 300 DPI",
+    "question": "Why does a massive highway billboard printed at a coarse 15 pixels per inch look razor-sharp from your car while a phone screen needs 300+ PPI?",
+    "parent": "StudioVisual",
+    "section": "CU",
+    "section_name": "Acoustics, Linguistics, Games & Cultural Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Smartphone (30 cm)",
+      "distCm": 30,
+      "widthCm": 7,
+      "acuityArcmin": 1.0
+    },
+    {
+      "name": "Paperback book (35 cm)",
+      "distCm": 35,
+      "widthCm": 15,
+      "acuityArcmin": 1.0
+    },
+    {
+      "name": "Desktop monitor (65 cm)",
+      "distCm": 65,
+      "widthCm": 60,
+      "acuityArcmin": 1.0
+    },
+    {
+      "name": "Living room 4K TV (250 cm)",
+      "distCm": 250,
+      "widthCm": 145,
+      "acuityArcmin": 1.0
+    },
+    {
+      "name": "Museum poster (150 cm)",
+      "distCm": 150,
+      "widthCm": 90,
+      "acuityArcmin": 1.0
+    },
+    {
+      "name": "Highway billboard (15 m)",
+      "distCm": 1500,
+      "widthCm": 1200,
+      "acuityArcmin": 1.0
+    }
+  ]
+}
