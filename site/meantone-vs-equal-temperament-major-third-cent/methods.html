@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Equal Temperament vs. Pure Harmony: Exact 13.7-Cent War Inside Every Piano</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1681</div>
+  <h1>How Equal Temperament vs. Pure Harmony: Exact 13.7-Cent War Inside Every Piano is computed</h1>
+  <p class="thesis">Exact logarithmic cents comparison 1200·log₂(r) and lowest-common-partial acoustic beat rate.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Δ¢ = 100·s − 1200·log₂(p/q)   |   f_beat = |q·f_ET − p·f₀|</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Benson, D. (2006), Cambridge Univ. Press:</strong> Music: A Mathematical Offering.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Piano inharmonicity slightly stretches high octaves further in real concert tuning.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Tuning Error", "brandSub": "12-TET vs Pure 5:4", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

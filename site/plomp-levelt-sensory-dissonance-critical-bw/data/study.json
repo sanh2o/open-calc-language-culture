@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1687,
+    "slug": "plomp-levelt-sensory-dissonance-critical-bw",
+    "title": "Plomp–Levelt Dissonance Curve: Why Two Notes Clash Worst at 25% Critical Band",
+    "question": "If two pure tones sit 2 Hz apart they beat gently — if 200 Hz apart they sound sweet! At what exact spacing does harsh musical dissonance peak?",
+    "parent": "KnowledgeAtlas",
+    "section": "ES",
+    "section_name": "Language, Music, Culture, Media & Optics VIII",
+    "places": [
+      "GLOBAL",
+      "NL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Unison (0 Hz)",
+      "baseHz": 500,
+      "deltaHz": 0
+    },
+    {
+      "name": "Gentle Beat (5 Hz)",
+      "baseHz": 500,
+      "deltaHz": 5
+    },
+    {
+      "name": "Harsh Peak (29 Hz)",
+      "baseHz": 500,
+      "deltaHz": 29
+    },
+    {
+      "name": "Whole Tone (61 Hz)",
+      "baseHz": 500,
+      "deltaHz": 61
+    },
+    {
+      "name": "Minor 3rd (95 Hz)",
+      "baseHz": 500,
+      "deltaHz": 95
+    },
+    {
+      "name": "Consonant (250 Hz)",
+      "baseHz": 500,
+      "deltaHz": 250
+    }
+  ]
+}

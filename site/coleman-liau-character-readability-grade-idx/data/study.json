@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1688,
+    "slug": "coleman-liau-character-readability-grade-idx",
+    "title": "Coleman–Liau Readability: Grading Any Text Without Counting a Single Syllable",
+    "question": "Why did Bell Labs replace slow syllable-counting formulas with exact character counts per 100 words?",
+    "parent": "BharataBhashaAtlas",
+    "section": "ES",
+    "section_name": "Language, Music, Culture, Media & Optics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Kids Book (4.0, 10)",
+      "charsPerWord": 4.0,
+      "sentsPer100": 10
+    },
+    {
+      "name": "Fiction (4.4, 7)",
+      "charsPerWord": 4.4,
+      "sentsPer100": 7
+    },
+    {
+      "name": "News (4.9, 5)",
+      "charsPerWord": 4.9,
+      "sentsPer100": 5
+    },
+    {
+      "name": "Tech Spec (5.4, 4)",
+      "charsPerWord": 5.4,
+      "sentsPer100": 4
+    },
+    {
+      "name": "Legal Statute (6.0, 3)",
+      "charsPerWord": 6.0,
+      "sentsPer100": 3
+    },
+    {
+      "name": "Dense Tax (6.4, 2)",
+      "charsPerWord": 6.4,
+      "sentsPer100": 2
+    }
+  ]
+}

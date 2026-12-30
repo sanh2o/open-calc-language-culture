@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-language-culture",
   "theme": "Language, education & media",
-  "title": "Language, Education & Media Studies (150)",
-  "count": 150,
+  "title": "Language, Education & Media Studies (160)",
+  "count": 160,
   "studies": [
     {
       "num": 185,
@@ -3874,6 +3874,276 @@
         "IN"
       ],
       "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1681,
+      "slug": "meantone-vs-equal-temperament-major-third-cent",
+      "chunk": 159,
+      "section": "ES",
+      "section_name": "Language, Music, Culture, Media & Optics VIII",
+      "title": "Equal Temperament vs. Pure Harmony: Exact 13.7-Cent War Inside Every Piano",
+      "question": "If a pure major third is exact frequency ratio 5:4, why does every modern piano intentionally play it sharp and shimmering?",
+      "hook": "12·log₂(2^(4/12) / (5/4)) = +13.69 cents —",
+      "key_stat": "Equal temperament nails octaves perfectly yet bends every major third +13.69 cents sharp vs. pure 5:4 (386.31¢) — beating 10.4 times per second right in the C4–E4 octave (20.8/s in C5–E5)!",
+      "blurb": "Exact musical-acoustics tuning calculator comparing pure just intervals, quarter-comma meantone, and modern 12-TET piano tuning in cents.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1682,
+      "slug": "eyring-high-absorption-studio-rt60-vs-sabine",
+      "chunk": 159,
+      "section": "ES",
+      "section_name": "Language, Music, Culture, Media & Optics VIII",
+      "title": "Eyring vs. Sabine Acoustics: Why Sabine Fails Inside Foam Recording Booths",
+      "question": "If you line 100% of a studio booth with acoustic foam (α = 1.0), why does Sabine's famous equation still predict 0.16 seconds of echo instead of zero?",
+      "hook": "Eyring uses −ln(1 − ᾱ) instead of linear ᾱ —",
+      "key_stat": "In a 100 m³ room with 140 m² surface area and 80% mean absorption (ᾱ = 0.80), Sabine predicts RT₆₀ = 0.144 s — while exact Eyring dives straight to 0.071 s (less than HALF as much echo!)",
+      "blurb": "Exact Eyring (1930) vs. Sabine (1900) room-reverberation calculator exposing Sabine's failure in dead acoustic booths.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "DE"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1683,
+      "slug": "nyquist-kell-factor-tv-scanline-vertical-res",
+      "chunk": 159,
+      "section": "ES",
+      "section_name": "Language, Music, Culture, Media & Optics VIII",
+      "title": "TV Kell Factor (0.70): Why 1080 Scanlines Only Show ~756 Lines of Crisp Detail",
+      "question": "If an HD screen packs 1,080 horizontal rows of pixels, why can't it cleanly display 1,080 alternating black-and-white stripes?",
+      "hook": "Phase misalignment loses ~30% effective resolution —",
+      "key_stat": "Ray Kell's (1934) classic 0.70 sampling factor turns 1,080 vertical scanlines into 756 effective crisp TVL lines — classic 480i NTSC delivered just ~336 lines, and 4K (2,160) hits ~1,512 lines!",
+      "blurb": "Interactive Kell-factor effective vertical resolution calculator spanning SD, 720p, 1080p, 4K, and 8K video displays.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1684,
+      "slug": "mel-scale-speech-pitch-hertz-perceptual-map",
+      "chunk": 159,
+      "section": "ES",
+      "section_name": "Language, Music, Culture, Media & Optics VIII",
+      "title": "Mel Scale of Pitch: Why Human Ears Hear 1,000 Hz as Halfway to 4,000 Hz",
+      "question": "If you climb from 200 to 1,200 Hz (+1,000 Hz), why does it sound like a giant leap — yet 4,000 to 5,000 Hz (+1,000 Hz) sounds almost identical?",
+      "hook": "m = 2,595 · log₁₀(1 + f / 700) —",
+      "key_stat": "Under the exact Mel formula, 0 → 1,000 Hz spans 1,000 Mels! Yet climbing another 1,000 Mels to 2,000 Mels jumps all the way to 3,423 Hz — nearly 3.5× wider in raw Hertz!",
+      "blurb": "Exact Stevens–Volkmann–Newman Mel-scale perceptual pitch calculator used in speech recognition (MFCCs) and audio compression.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1685,
+      "slug": "fresnel-zone-clearance-microwave-link-radius",
+      "chunk": 159,
+      "section": "ES",
+      "section_name": "Language, Music, Culture, Media & Optics VIII",
+      "title": "Fresnel Zone Radio Clearance: Why Line-of-Sight Wi-Fi Still Drops Over Flat Fields",
+      "question": "If you can literally see the distant radio tower with binoculars, why must your beam stay meters above trees and rooftops in the middle?",
+      "hook": "r₁ = 17.32 · √(d_km / (4 · f_GHz)) swells wide at midpoint —",
+      "key_stat": "Across a 10 km microwave link at 5 GHz, the 1st Fresnel football balloons to 12.2 m radius at midpoint — requiring ≥7.3 m (60%!) clear sky ABOVE trees even with a razor-straight sightline!",
+      "blurb": "Exact midpoint 1st-Fresnel-zone radius and 60% clearance calculator for microwave backhaul, LoRa, and long-range Wi-Fi links.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1686,
+      "slug": "kubelka-munk-paint-pigment-ks-reflectance",
+      "chunk": 159,
+      "section": "ES",
+      "section_name": "Language, Music, Culture, Media & Optics VIII",
+      "title": "Kubelka–Munk Paint Color: Why Mixing Paint Follows K/S Ratios, Not RGB!",
+      "question": "If you double the black tint inside white wall paint, why doesn't brightness drop in half?",
+      "hook": "K / S = (1 − R)² / (2R) is nonlinear —",
+      "key_stat": "Under Kubelka–Munk (1931) pigment optics, white paint (R = 90%) has tiny K/S = 0.0056! Adding just 5% absorption (K/S = 0.056, 10× higher!) plunges wall reflectance straight down to 71.7% — explaining why one tiny drop of dark tint steals so much brightness!",
+      "blurb": "Exact Kubelka–Munk (1931) opaque-paint reflectance ↔ absorption/scattering (K/S) calculator used in industrial color matching.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "JP"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1687,
+      "slug": "plomp-levelt-sensory-dissonance-critical-bw",
+      "chunk": 159,
+      "section": "ES",
+      "section_name": "Language, Music, Culture, Media & Optics VIII",
+      "title": "Plomp–Levelt Dissonance Curve: Why Two Notes Clash Worst at 25% Critical Band",
+      "question": "If two pure tones sit 2 Hz apart they beat gently — if 200 Hz apart they sound sweet! At what exact spacing does harsh musical dissonance peak?",
+      "hook": "Roughness peaks cleanly at Δf / CB ≈ 0.25 —",
+      "key_stat": "Under Plomp & Levelt's (1965) classic psychoacoustic curve around 500 Hz (critical band ~115 Hz), dissonance hits maximum roughness at just +26.9 Hz (minor second clash!) — dropping smoothly back to consonance past +115 Hz!",
+      "blurb": "Interactive Plomp–Levelt (1965) sensory-dissonance calculator quantifying ear roughness across tone frequency separation.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "NL",
+        "US",
+        "EU"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1688,
+      "slug": "coleman-liau-character-readability-grade-idx",
+      "chunk": 159,
+      "section": "ES",
+      "section_name": "Language, Music, Culture, Media & Optics VIII",
+      "title": "Coleman–Liau Readability: Grading Any Text Without Counting a Single Syllable",
+      "question": "Why did Bell Labs replace slow syllable-counting formulas with exact character counts per 100 words?",
+      "hook": "CLI = 0.0588·L − 0.296·S − 15.8 —",
+      "key_stat": "Under exact Coleman–Liau (1975), a breezy children's paragraph (4.0 chars/word, 10 sentences/100w) lands at Grade 4.8 — while dense legal prose (6.0 chars/word, 3 sentences/100w) rockets straight to Grade 18.6 (post-grad!)",
+      "blurb": "Exact Coleman–Liau (1975) character-based readability grade-level calculator comparing fiction, news, science, and legal prose.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1689,
+      "slug": "bradford-law-journal-core-scattering-zone",
+      "chunk": 159,
+      "section": "ES",
+      "section_name": "Language, Music, Culture, Media & Optics VIII",
+      "title": "Bradford's Law of Scattering: Why 5 Core Journals Hold One-Third of Every Field",
+      "question": "If a scientific topic has 1,000 papers across hundreds of journals, how many journals hold the top third — vs. the scattered final third?",
+      "hook": "Zones grow geometrically as 1 : n : n² : n³ —",
+      "key_stat": "With core zone c = 5 journals and Bradford multiplier k = 5, 1/3 of all papers pack into just 5 core titles, the next 1/3 scatter across 25 titles, and the final 1/3 hide across 125 obscure journals!",
+      "blurb": "Exact Bradford's Law (1934) bibliometric scattering calculator quantifying core vs. peripheral journal counts.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1690,
+      "slug": "lotka-inverse-square-author-productivity-law",
+      "chunk": 159,
+      "section": "ES",
+      "section_name": "Language, Music, Culture, Media & Optics VIII",
+      "title": "Lotka's Inverse-Square Law: Why 60% of Researchers Only Ever Write 1 Paper",
+      "question": "In any scientific field, if 100 authors publish exactly 1 paper, how many publish 2, 5, or 10 papers?",
+      "hook": "Authors with n papers scale as 1 / n² —",
+      "key_stat": "Under Lotka's (1926) exact normalized law (6/π² = 60.8%!), 60.8% of scientists publish just 1 paper, 15.2% publish 2, 6.8% publish 3 — and barely 0.61% ever reach 10 papers!",
+      "blurb": "Exact Lotka's Law (1926) scientific productivity distribution calculator across exponent α and publication count n.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

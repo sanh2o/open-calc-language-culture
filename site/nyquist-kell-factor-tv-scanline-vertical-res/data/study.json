@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1683,
+    "slug": "nyquist-kell-factor-tv-scanline-vertical-res",
+    "title": "TV Kell Factor (0.70): Why 1080 Scanlines Only Show ~756 Lines of Crisp Detail",
+    "question": "If an HD screen packs 1,080 horizontal rows of pixels, why can't it cleanly display 1,080 alternating black-and-white stripes?",
+    "parent": "KnowledgeAtlas",
+    "section": "ES",
+    "section_name": "Language, Music, Culture, Media & Optics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "NTSC 480i",
+      "scanLines": 480,
+      "kell": 0.7
+    },
+    {
+      "name": "HD 720p",
+      "scanLines": 720,
+      "kell": 0.7
+    },
+    {
+      "name": "Full HD 1080p",
+      "scanLines": 1080,
+      "kell": 0.7
+    },
+    {
+      "name": "4K UHD (2160p)",
+      "scanLines": 2160,
+      "kell": 0.7
+    },
+    {
+      "name": "8K UHD (4320p)",
+      "scanLines": 4320,
+      "kell": 0.7
+    },
+    {
+      "name": "Modern OLED (0.85)",
+      "scanLines": 1080,
+      "kell": 0.85
+    }
+  ]
+}

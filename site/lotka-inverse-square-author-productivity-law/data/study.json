@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1690,
+    "slug": "lotka-inverse-square-author-productivity-law",
+    "title": "Lotka's Inverse-Square Law: Why 60% of Researchers Only Ever Write 1 Paper",
+    "question": "In any scientific field, if 100 authors publish exactly 1 paper, how many publish 2, 5, or 10 papers?",
+    "parent": "KnowledgeAtlas",
+    "section": "ES",
+    "section_name": "Language, Music, Culture, Media & Optics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 Paper (60.8%!)",
+      "papersN": 1,
+      "baseAuthors": 1000
+    },
+    {
+      "name": "2 Papers (15.2%)",
+      "papersN": 2,
+      "baseAuthors": 1000
+    },
+    {
+      "name": "3 Papers (6.8%)",
+      "papersN": 3,
+      "baseAuthors": 1000
+    },
+    {
+      "name": "5 Papers (2.4%)",
+      "papersN": 5,
+      "baseAuthors": 1000
+    },
+    {
+      "name": "10 Papers (0.6%)",
+      "papersN": 10,
+      "baseAuthors": 1000
+    },
+    {
+      "name": "20 Papers (0.15%)",
+      "papersN": 20,
+      "baseAuthors": 1000
+    }
+  ]
+}

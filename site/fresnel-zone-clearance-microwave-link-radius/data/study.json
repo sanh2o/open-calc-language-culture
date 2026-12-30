@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1685,
+    "slug": "fresnel-zone-clearance-microwave-link-radius",
+    "title": "Fresnel Zone Radio Clearance: Why Line-of-Sight Wi-Fi Still Drops Over Flat Fields",
+    "question": "If you can literally see the distant radio tower with binoculars, why must your beam stay meters above trees and rooftops in the middle?",
+    "parent": "KnowledgeAtlas",
+    "section": "ES",
+    "section_name": "Language, Music, Culture, Media & Optics VIII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 km Wi-Fi (2.4 GHz)",
+      "distKm": 1,
+      "freqGhz": 2.4
+    },
+    {
+      "name": "10 km Link (5 GHz)",
+      "distKm": 10,
+      "freqGhz": 5.0
+    },
+    {
+      "name": "10 km Sub-GHz (0.9)",
+      "distKm": 10,
+      "freqGhz": 0.9
+    },
+    {
+      "name": "10 km 60 GHz Link",
+      "distKm": 10,
+      "freqGhz": 60
+    },
+    {
+      "name": "40 km Tower (6 GHz)",
+      "distKm": 40,
+      "freqGhz": 6.0
+    },
+    {
+      "name": "20 km LoRa (0.43 GHz)",
+      "distKm": 20,
+      "freqGhz": 0.43
+    }
+  ]
+}

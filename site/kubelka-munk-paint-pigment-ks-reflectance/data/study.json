@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1686,
+    "slug": "kubelka-munk-paint-pigment-ks-reflectance",
+    "title": "Kubelka–Munk Paint Color: Why Mixing Paint Follows K/S Ratios, Not RGB!",
+    "question": "If you double the black tint inside white wall paint, why doesn't brightness drop in half?",
+    "parent": "KnowledgeAtlas",
+    "section": "ES",
+    "section_name": "Language, Music, Culture, Media & Optics VIII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "JP"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Pure White (K/S=0.005)",
+      "ksRatio": 0.005
+    },
+    {
+      "name": "Off-White (0.02)",
+      "ksRatio": 0.02
+    },
+    {
+      "name": "Light Tint (0.06)",
+      "ksRatio": 0.06
+    },
+    {
+      "name": "Mid Grey (0.25)",
+      "ksRatio": 0.25
+    },
+    {
+      "name": "Dark Paint (1.0)",
+      "ksRatio": 1.0
+    },
+    {
+      "name": "Charcoal (5.0)",
+      "ksRatio": 5.0
+    }
+  ]
+}

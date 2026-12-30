@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1684,
+    "slug": "mel-scale-speech-pitch-hertz-perceptual-map",
+    "title": "Mel Scale of Pitch: Why Human Ears Hear 1,000 Hz as Halfway to 4,000 Hz",
+    "question": "If you climb from 200 to 1,200 Hz (+1,000 Hz), why does it sound like a giant leap — yet 4,000 to 5,000 Hz (+1,000 Hz) sounds almost identical?",
+    "parent": "KnowledgeAtlas",
+    "section": "ES",
+    "section_name": "Language, Music, Culture, Media & Optics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Bass (200 Hz)",
+      "freqHz": 200
+    },
+    {
+      "name": "Middle C (261.6)",
+      "freqHz": 261.6
+    },
+    {
+      "name": "Ref (1,000 Hz)",
+      "freqHz": 1000
+    },
+    {
+      "name": "Soprano (2,000 Hz)",
+      "freqHz": 2000
+    },
+    {
+      "name": "2× Mel (3,423 Hz)",
+      "freqHz": 3423
+    },
+    {
+      "name": "Crisp Air (8,000 Hz)",
+      "freqHz": 8000
+    }
+  ]
+}

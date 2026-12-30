@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1689,
+    "slug": "bradford-law-journal-core-scattering-zone",
+    "title": "Bradford's Law of Scattering: Why 5 Core Journals Hold One-Third of Every Field",
+    "question": "If a scientific topic has 1,000 papers across hundreds of journals, how many journals hold the top third — vs. the scattered final third?",
+    "parent": "KnowledgeAtlas",
+    "section": "ES",
+    "section_name": "Language, Music, Culture, Media & Optics VIII",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tight Core (c=3, k=4)",
+      "coreN": 3,
+      "multK": 4
+    },
+    {
+      "name": "Classic (c=5, k=5)",
+      "coreN": 5,
+      "multK": 5
+    },
+    {
+      "name": "Broad Field (c=8, k=5)",
+      "coreN": 8,
+      "multK": 5
+    },
+    {
+      "name": "Interdisc (c=5, k=8)",
+      "coreN": 5,
+      "multK": 8
+    },
+    {
+      "name": "Narrow Niche (c=4, k=3)",
+      "coreN": 4,
+      "multK": 3
+    },
+    {
+      "name": "Mega Field (c=10, k=6)",
+      "coreN": 10,
+      "multK": 6
+    }
+  ]
+}

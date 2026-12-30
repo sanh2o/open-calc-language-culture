@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1682,
+    "slug": "eyring-high-absorption-studio-rt60-vs-sabine",
+    "title": "Eyring vs. Sabine Acoustics: Why Sabine Fails Inside Foam Recording Booths",
+    "question": "If you line 100% of a studio booth with acoustic foam (α = 1.0), why does Sabine's famous equation still predict 0.16 seconds of echo instead of zero?",
+    "parent": "KnowledgeAtlas",
+    "section": "ES",
+    "section_name": "Language, Music, Culture, Media & Optics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "DE"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Live Hall (α=0.10)",
+      "volM3": 100,
+      "surfM2": 140,
+      "alphaPct": 10
+    },
+    {
+      "name": "Living Room (α=0.25)",
+      "volM3": 100,
+      "surfM2": 140,
+      "alphaPct": 25
+    },
+    {
+      "name": "Office (α=0.45)",
+      "volM3": 100,
+      "surfM2": 140,
+      "alphaPct": 45
+    },
+    {
+      "name": "Studio (α=0.70)",
+      "volM3": 100,
+      "surfM2": 140,
+      "alphaPct": 70
+    },
+    {
+      "name": "Dead Booth (α=0.80)",
+      "volM3": 100,
+      "surfM2": 140,
+      "alphaPct": 80
+    },
+    {
+      "name": "Anechoic (α=0.98)",
+      "volM3": 100,
+      "surfM2": 140,
+      "alphaPct": 98
+    }
+  ]
+}

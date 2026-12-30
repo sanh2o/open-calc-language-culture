@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1681,
+    "slug": "meantone-vs-equal-temperament-major-third-cent",
+    "title": "Equal Temperament vs. Pure Harmony: Exact 13.7-Cent War Inside Every Piano",
+    "question": "If a pure major third is exact frequency ratio 5:4, why does every modern piano intentionally play it sharp and shimmering?",
+    "parent": "KnowledgeAtlas",
+    "section": "ES",
+    "section_name": "Language, Music, Culture, Media & Optics VIII",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Major Third (C4–E4)",
+      "semitones": 4,
+      "justNum": 5,
+      "justDen": 4,
+      "rootHz": 261.63
+    },
+    {
+      "name": "Perfect Fifth (C4–G4)",
+      "semitones": 7,
+      "justNum": 3,
+      "justDen": 2,
+      "rootHz": 261.63
+    },
+    {
+      "name": "Perfect Fourth (C4–F4)",
+      "semitones": 5,
+      "justNum": 4,
+      "justDen": 3,
+      "rootHz": 261.63
+    },
+    {
+      "name": "Minor Third (C4–Eb4)",
+      "semitones": 3,
+      "justNum": 6,
+      "justDen": 5,
+      "rootHz": 261.63
+    },
+    {
+      "name": "Major Sixth (C4–A4)",
+      "semitones": 9,
+      "justNum": 5,
+      "justDen": 3,
+      "rootHz": 261.63
+    },
+    {
+      "name": "High Third (C5–E5)",
+      "semitones": 4,
+      "justNum": 5,
+      "justDen": 4,
+      "rootHz": 523.25
+    }
+  ]
+}
