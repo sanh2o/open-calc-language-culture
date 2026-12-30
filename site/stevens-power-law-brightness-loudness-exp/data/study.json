@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1481,
+    "slug": "stevens-power-law-brightness-loudness-exp",
+    "title": "Stevens's Power Law: Why 10× Light Looks Only 2.1× Brighter While 2× Shock Feels 11× Worse",
+    "question": "If you crank a stimulus up 10× physically, why do human senses compress light and sound gently — yet explode electric shock violently?",
+    "parent": "ScienceLedger",
+    "section": "DY",
+    "section_name": "Language, Acoustics, Media & Cultural Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Brightness (a=0.33)",
+      "exponentA": 0.33,
+      "stimRatio": 10
+    },
+    {
+      "name": "Loudness (a=0.67)",
+      "exponentA": 0.67,
+      "stimRatio": 10
+    },
+    {
+      "name": "Length (a=1.00)",
+      "exponentA": 1.0,
+      "stimRatio": 10
+    },
+    {
+      "name": "Salt Taste (a=1.40)",
+      "exponentA": 1.4,
+      "stimRatio": 10
+    },
+    {
+      "name": "Warmth (a=1.60)",
+      "exponentA": 1.6,
+      "stimRatio": 10
+    },
+    {
+      "name": "Elec. Shock (a=3.5, 2×)",
+      "exponentA": 3.5,
+      "stimRatio": 2
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1487,
+    "slug": "optical-fiber-numerical-aperture-acceptance",
+    "title": "Fiber-Optic Acceptance Cone: How a Tiny 1% Glass Refractive Gap Traps Laser Light",
+    "question": "A telecom glass fiber wraps a core (n₁ = 1.460) in cladding just 1% less dense (n₂ = 1.445) — what exact cone angle traps photons forever by total internal reflection?",
+    "parent": "ScienceLedger",
+    "section": "DY",
+    "section_name": "Language, Acoustics, Media & Cultural Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Single-Mode (1.460/1.456)",
+      "nCore": 1.46,
+      "nClad": 1.456
+    },
+    {
+      "name": "Telecom MMF (1.460/1.445)",
+      "nCore": 1.46,
+      "nClad": 1.445
+    },
+    {
+      "name": "Medical Endoscope",
+      "nCore": 1.52,
+      "nClad": 1.49
+    },
+    {
+      "name": "Plastic POF (1.49/1.40)",
+      "nCore": 1.49,
+      "nClad": 1.4
+    },
+    {
+      "name": "High-NA Glass",
+      "nCore": 1.62,
+      "nClad": 1.48
+    },
+    {
+      "name": "Bare Glass in Air",
+      "nCore": 1.5,
+      "nClad": 1.0
+    }
+  ]
+}

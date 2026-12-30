@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1488,
+    "slug": "type-token-ratio-herdan-yule-k-lexical-rich",
+    "title": "Why Type–Token Ratio Lies About Book Vocabulary: Herdan's C Fix Across Length",
+    "question": "A 500-word tweet thread scores 0.65 Type–Token Ratio while War and Peace scores 0.04 — is the tweet really 16× 'more articulate,' or is length breaking the metric?",
+    "parent": "BharataBhashaAtlas",
+    "section": "DY",
+    "section_name": "Language, Acoustics, Media & Cultural Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Essay (500 words)",
+      "tokensN": 500,
+      "heapsK": 12,
+      "heapsBeta": 0.55
+    },
+    {
+      "name": "Article (2,000 w)",
+      "tokensN": 2000,
+      "heapsK": 12,
+      "heapsBeta": 0.55
+    },
+    {
+      "name": "Short Story (10k)",
+      "tokensN": 10000,
+      "heapsK": 12,
+      "heapsBeta": 0.55
+    },
+    {
+      "name": "Novel (100k w)",
+      "tokensN": 100000,
+      "heapsK": 12,
+      "heapsBeta": 0.55
+    },
+    {
+      "name": "Epic (500k w)",
+      "tokensN": 500000,
+      "heapsK": 12,
+      "heapsBeta": 0.55
+    },
+    {
+      "name": "Rich Novel (β=0.65)",
+      "tokensN": 100000,
+      "heapsK": 12,
+      "heapsBeta": 0.65
+    }
+  ]
+}

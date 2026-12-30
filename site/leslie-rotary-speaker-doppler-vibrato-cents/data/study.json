@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1490,
+    "slug": "leslie-rotary-speaker-doppler-vibrato-cents",
+    "title": "Leslie Rotary Speaker Physics: Turning a Spinning Horn Into Rich ±30-Cent Hammond Vibrato",
+    "question": "When a Hammond organ spins a 19 cm horn inside a Leslie wooden cabinet at 400 RPM, how many musical cents of Doppler pitch shift create that shimmering chorus?",
+    "parent": "ANS",
+    "section": "DY",
+    "section_name": "Language, Acoustics, Media & Cultural Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "JP"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Chorale Slow (48 RPM)",
+      "rpm": 48,
+      "radiusM": 0.19,
+      "baseHz": 440
+    },
+    {
+      "name": "Mid Ramp (180 RPM)",
+      "rpm": 180,
+      "radiusM": 0.19,
+      "baseHz": 440
+    },
+    {
+      "name": "Tremolo Fast (400 RPM)",
+      "rpm": 400,
+      "radiusM": 0.19,
+      "baseHz": 440
+    },
+    {
+      "name": "Overdrive (500 RPM)",
+      "rpm": 500,
+      "radiusM": 0.19,
+      "baseHz": 440
+    },
+    {
+      "name": "Compact Horn (0.12 m)",
+      "rpm": 400,
+      "radiusM": 0.12,
+      "baseHz": 440
+    },
+    {
+      "name": "Wide Drum (0.28 m)",
+      "rpm": 400,
+      "radiusM": 0.28,
+      "baseHz": 440
+    }
+  ]
+}

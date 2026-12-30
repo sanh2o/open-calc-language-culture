@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Tennis Tiebreak Upset Math: How Switching From 7 to 10 Points Squeezes the Underdog</title>
+<meta name="description" content="If the stronger tennis player wins 55% of individual tiebreak points, how much does switching from a 7-point tiebreak to a 10-point super-tiebreak boost their victory odds?">
+<meta property="og:title" content="Tennis Tiebreak Upset Math: How Switching From 7 to 10 Points Squeezes the Underdog">
+<meta property="og:description" content="If the stronger tennis player wins 55% of individual tiebreak points, how much does switching from a 7-point tiebreak to a 10-point super-tiebreak boost their victory odds?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1486 · Language, Acoustics, Media &amp; Cultural Math VI · KnowledgeAtlas · GLOBAL · US · GB · AU</div>
+  <h1>If the stronger tennis player wins 55% of individual tiebreak points, how much does switching from a 7-point tiebreak to a 10-point super-tiebreak boost their victory odds?</h1>
+  <p class="thesis" id="thesis">When the favorite holds a modest 55% point edge, exact Markov DP puts their 7-point tiebreak win odds at 65.4% (underdog upsets 34.6% of the time!). Stretch to a 10-point match tiebreak and the favorite jumps to 67.9% — and at 60% point win rate, a 10-pt breaker locks down 82.6%!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Exact win probability (%) for favorite across 7-pt vs. 10-pt win-by-2 tiebreaks</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Grand Slams moved final-set breakers from 7 to 10 points specifically to curb coin-flip variance while still preventing 70–68 marathons!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Point win %, target pts, selected win %, upset %, 7-pt %, and 10-pt %</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Notice how huge 55% really is in tennis: winning just 55 of 100 points wins 60.8% of 7-point breakers, 63.6% of 10-point breakers, and nearly 85% of best-of-5 Grand Slam matches! Small consistent edges compound ruthlessly inside nested scoring trees.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>Deuce exact formula:</strong> P(win from N−1, N−1) = p² / [p² + (1−p)²].</li><li><strong>Variance squeeze:</strong> longer breakers give stronger players fewer unlucky exits.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "Tiebreak Odds", "brandSub": "7-Pt vs 10-Pt DP", "repo": "https://github.com/sanh2o/open-calc-language-culture", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 1, "key": "win7Pct", "label": "55% Fav (7-pt)", "fmt": "n1", "suffix": "%", "cls": "warn"}, {"idx": 2, "key": "win10Pct", "label": "55% Fav (10-pt)", "fmt": "n1", "suffix": "%", "cls": "good"}, {"idx": 4, "key": "win10Pct", "label": "60% Fav (10-pt)", "fmt": "n1", "suffix": "%", "cls": "good"}, {"idx": 1, "key": "upsetPct", "label": "Underdog 7-pt", "fmt": "n1", "suffix": "%", "cls": "bad"}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "winSelPct";
+const chartFmt = "n1";
+const chartSuffix = "%";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["Matchup", "name", "str", false, ""], ["Pt Win %", "pointWinPct", "n0", true, "%"], ["Target", "targetPts", "n0", true, ""], ["Win %", "winSelPct", "n1", true, "%"], ["Upset %", "upsetPct", "n1", true, "%"], ["10-pt %", "win10Pct", "n1", true, "%"]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

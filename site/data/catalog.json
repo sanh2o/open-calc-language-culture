@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-language-culture",
   "theme": "Language, education & media",
-  "title": "Language, Education & Media Studies (130)",
-  "count": 130,
+  "title": "Language, Education & Media Studies (140)",
+  "count": 140,
   "studies": [
     {
       "num": 185,
@@ -3336,6 +3336,276 @@
       "tone": "indigo",
       "status": "published",
       "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1481,
+      "slug": "stevens-power-law-brightness-loudness-exp",
+      "chunk": 139,
+      "section": "DY",
+      "section_name": "Language, Acoustics, Media & Cultural Math VI",
+      "title": "Stevens's Power Law: Why 10× Light Looks Only 2.1× Brighter While 2× Shock Feels 11× Worse",
+      "question": "If you crank a stimulus up 10× physically, why do human senses compress light and sound gently — yet explode electric shock violently?",
+      "hook": "Perceived magnitude ψ = I^a compresses for a < 1 and explodes",
+      "key_stat": "Under S. S. Stevens's exact psychophysical power law ψ = I^a, multiplying physical intensity 10× makes light brightness (a = 0.33) look just 2.14× brighter and loudness (a = 0.67) feel 4.68× louder — yet electric shock (a = 3.5) explodes 3,162× more painful!",
+      "blurb": "Exact Stevens (1957) psychophysical power-law calculator comparing perceived sensation multiples across brightness, loudness, warmth, saltiness, and electric shock.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1482,
+      "slug": "book-index-zipf-hapax-legomena-rare-words",
+      "chunk": 139,
+      "section": "DY",
+      "section_name": "Language, Acoustics, Media & Cultural Math VI",
+      "title": "Zipf's Rare-Word Paradox: Why ~50% of Every Novel's Vocabulary Appears Just Once",
+      "question": "If you scan all unique words in a 100,000-word novel (Moby-Dick, Harry Potter, or legal statutes), why do roughly HALF of them show up only a single time?",
+      "hook": "Exact Zipf exponent s gives hapax fraction H(1) ≈ 1 / (1 + 1/s)",
+      "key_stat": "Under exact Zipf frequency scaling f(k) ∝ k^(−s), the share of unique words appearing EXACTLY once (hapax legomena) approaches 1 / [1 + (1/2)^s] ≈ 50% for classic s = 1.0 prose — explaining why spell-checkers, indexes, and LLM vocabularies never stop hitting rare words!",
+      "blurb": "Exact Zipf / Good–Turing hapax-legomena calculator estimating the fraction of unique vocabulary occurring exactly once, twice, or 1–3 times across Zipf exponent s.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1483,
+      "slug": "cinema-24fps-shutter-angle-motion-blur-deg",
+      "chunk": 139,
+      "section": "DY",
+      "section_name": "Language, Acoustics, Media & Cultural Math VI",
+      "title": "Cinema 180° Shutter Rule: Why 24 fps Looks Dreamy While 90° Action Stutters",
+      "question": "If a cinematographer pans across a 4K frame in 4 seconds, how many pixels of motion blur smear every frame under a 180° shutter vs. a crisp 45° action shutter?",
+      "hook": "Exposure time t = θ / (360 · fps) maps shutter angle directly to",
+      "key_stat": "During a brisk 4-second pan across a 3,840 px 4K screen (960 px/s), classic 24 fps with a 180° shutter (1/48 s) smears edges cleanly across 20.0 pixels — giving cinema's natural motion feel! Tighten to a 45° shutter (Saving Private Ryan, 1/192 s) and blur drops to 5.0 pixels, creating jagged strobing panic!",
+      "blurb": "Cinema camera shutter-angle calculator converting fps, shutter degrees, and pan speed into exposure time (ms), fraction of second, and 4K motion-blur smear (pixels).",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "FR"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1484,
+      "slug": "led-metamerism-color-rendering-spectral-gap",
+      "chunk": 139,
+      "section": "DY",
+      "section_name": "Language, Acoustics, Media & Cultural Math VI",
+      "title": "Why 80-CRI LEDs Make Skin & Tomatoes Look Dead: The Deep-Red R9 Blindspot",
+      "question": "If two bulbs both claim 'CRI 80' on the box, how can one hide an R9 deep-red score of ZERO — silently bleaching human faces and fresh food gray?",
+      "hook": "Standard CRI Ra averages only 8 pastel swatches (R1–R8) and",
+      "key_stat": "Standard CRI Ra averages ONLY pastel samples R1–R8 — completely ignoring saturated deep red R9! A cheap 80-CRI phosphor LED can score R9 = 5 (almost zero 660 nm red!), crashing its true 9-sample skin/food fidelity to 71.7 — while a 97-CRI cinema LED holds R9 = 92!",
+      "blurb": "Lighting color-fidelity calculator comparing headline CRI Ra against true 9-sample color rendering when deep-red R9 collapses in cheap LEDs.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "JP"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1485,
+      "slug": "bark-scale-psychoacoustic-critical-band-hz",
+      "chunk": 139,
+      "section": "DY",
+      "section_name": "Language, Acoustics, Media & Cultural Math VI",
+      "title": "Zwicker Bark Critical Bands: How Human Ears Slice 20 kHz Into Just 24 Audio Buckets",
+      "question": "Why does a 100 Hz critical masking band span only 100 Hz wide in bass yet stretch over 3,000 Hz wide in treble — letting MP3 & Opus delete 90% of audio bits?",
+      "hook": "Zwicker's formula Δf_c = 25 + 75·(1 + 1.4·(f/1000)²)^0.69 mirrors",
+      "key_stat": "Under Zwicker's exact psychoacoustic Bark equation, one critical auditory masking band measures just 101 Hz wide at 100 Hz bass — yet widens 17× to 1,706 Hz wide at 8,000 Hz treble! That's how MP3/Opus hide massive quantization noise right beneath loud tones inside each band!",
+      "blurb": "Exact Zwicker critical-bandwidth and Bark-scale calculator mapping sound frequency (Hz) to Bark number (0–24) and auditory masking bandwidth (Hz).",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1486,
+      "slug": "tennis-tiebreak-7-vs-10-point-upset-squeeze",
+      "chunk": 139,
+      "section": "DY",
+      "section_name": "Language, Acoustics, Media & Cultural Math VI",
+      "title": "Tennis Tiebreak Upset Math: How Switching From 7 to 10 Points Squeezes the Underdog",
+      "question": "If the stronger tennis player wins 55% of individual tiebreak points, how much does switching from a 7-point tiebreak to a 10-point super-tiebreak boost their victory odds?",
+      "hook": "Exact dynamic-programming win probability compounds tiny edges over",
+      "key_stat": "When the favorite holds a modest 55% point edge, exact Markov DP puts their 7-point tiebreak win odds at 65.4% (underdog upsets 34.6% of the time!). Stretch to a 10-point match tiebreak and the favorite jumps to 67.9% — and at 60% point win rate, a 10-pt breaker locks down 82.6%!",
+      "blurb": "Exact Markov dynamic-programming win-probability calculator comparing 7-point vs. 10-point win-by-2 tennis tiebreaks across single-point win probability.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "AU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1487,
+      "slug": "optical-fiber-numerical-aperture-acceptance",
+      "chunk": 139,
+      "section": "DY",
+      "section_name": "Language, Acoustics, Media & Cultural Math VI",
+      "title": "Fiber-Optic Acceptance Cone: How a Tiny 1% Glass Refractive Gap Traps Laser Light",
+      "question": "A telecom glass fiber wraps a core (n₁ = 1.460) in cladding just 1% less dense (n₂ = 1.445) — what exact cone angle traps photons forever by total internal reflection?",
+      "hook": "Numerical aperture NA = √(n₁² − n₂²) sets the exact maximum",
+      "key_stat": "Even a razor-thin 1.0% drop in glass index (1.460 core → 1.445 cladding) yields NA = 0.209 — trapping every laser ray entering within ±12.1°! High-NA plastic fibers (1.49 vs 1.40) widen the cone to ±30.6° for cheap LED coupling, at the cost of modal dispersion!",
+      "blurb": "Exact step-index optical-fiber Numerical Aperture (NA), acceptance half-angle (°), and total-internal-reflection critical angle calculator.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1488,
+      "slug": "type-token-ratio-herdan-yule-k-lexical-rich",
+      "chunk": 139,
+      "section": "DY",
+      "section_name": "Language, Acoustics, Media & Cultural Math VI",
+      "title": "Why Type–Token Ratio Lies About Book Vocabulary: Herdan's C Fix Across Length",
+      "question": "A 500-word tweet thread scores 0.65 Type–Token Ratio while War and Peace scores 0.04 — is the tweet really 16× 'more articulate,' or is length breaking the metric?",
+      "hook": "Under Heaps scaling V = K·N^β, raw TTR collapses as N^(β−1)",
+      "key_stat": "When vocabulary obeys Heaps's law (V = 12·N^0.55), raw Type–Token Ratio crashes 16× from 0.73 (500 words) to 0.044 (500,000-word novel!) — whereas Herdan's log-ratio C = ln(V)/ln(N) stays rock-steady around 0.89→0.74, exposing naive readability checks!",
+      "blurb": "Computational-linguistics lexical-diversity calculator comparing length-biased Type–Token Ratio (TTR) against Herdan's C and Guiraud's R across corpus length N.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1489,
+      "slug": "chess-tablebase-syzygy-endgame-piece-blowup",
+      "chunk": 139,
+      "section": "DY",
+      "section_name": "Language, Acoustics, Media & Cultural Math VI",
+      "title": "Chess Tablebase Explosion: Why 7 Pieces Take 18 TB & 8 Pieces Break Petabytes",
+      "question": "If all 5-piece chess endgames fit neatly in 1 GB, why do 7-piece Syzygy tablebases explode to 18 TB — and why is 8-piece barely reachable on earth?",
+      "hook": "Each added piece multiplies valid board placements by roughly ~45×",
+      "key_stat": "Adding one single piece on a 64-square chessboard multiplies compressed endgame tablebase size roughly 125× per piece! Syzygy tablebases exploded from 7 MB (4-piece) → 939 MB (5-piece) → 149 GB (6-piece) → 18.4 TB (7-piece) — pushing 8-piece projections past 1.5–2 PETABYTES!",
+      "blurb": "Combinatorial chess endgame tablebase scaling calculator projecting legal positions, compressed Syzygy storage (GB/TB/PB), and RAM wall from 3 to 9 pieces.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1490,
+      "slug": "leslie-rotary-speaker-doppler-vibrato-cents",
+      "chunk": 139,
+      "section": "DY",
+      "section_name": "Language, Acoustics, Media & Cultural Math VI",
+      "title": "Leslie Rotary Speaker Physics: Turning a Spinning Horn Into Rich ±30-Cent Hammond Vibrato",
+      "question": "When a Hammond organ spins a 19 cm horn inside a Leslie wooden cabinet at 400 RPM, how many musical cents of Doppler pitch shift create that shimmering chorus?",
+      "hook": "Tangential speed v = ω·r yields Doppler shift ±v/c converted",
+      "key_stat": "At classic Tremolo speed (400 RPM, radius 0.19 m), the Leslie horn mouth whips at 7.96 m/s — creating a ±2.32% Doppler frequency shift (±40.6 musical cents, nearly half a semitone!) while gentle Chorale (48 RPM) whispers just ±4.8 cents of lush analog shimmer!",
+      "blurb": "Exact rotating-horn Leslie speaker Doppler physics calculator computing tangential speed, pitch shift (%), and musical cents across RPM and horn radius.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "JP"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
       "tab_labels": [
         "Overview",
         "Calculator",

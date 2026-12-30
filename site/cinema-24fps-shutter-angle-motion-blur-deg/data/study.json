@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1483,
+    "slug": "cinema-24fps-shutter-angle-motion-blur-deg",
+    "title": "Cinema 180° Shutter Rule: Why 24 fps Looks Dreamy While 90° Action Stutters",
+    "question": "If a cinematographer pans across a 4K frame in 4 seconds, how many pixels of motion blur smear every frame under a 180° shutter vs. a crisp 45° action shutter?",
+    "parent": "StudioVisual",
+    "section": "DY",
+    "section_name": "Language, Acoustics, Media & Cultural Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "FR"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "24 fps · 180° Classic",
+      "fps": 24,
+      "shutterDeg": 180,
+      "panSec4k": 4
+    },
+    {
+      "name": "24 fps · 90° Action",
+      "fps": 24,
+      "shutterDeg": 90,
+      "panSec4k": 4
+    },
+    {
+      "name": "24 fps · 45° Strobe",
+      "fps": 24,
+      "shutterDeg": 45,
+      "panSec4k": 4
+    },
+    {
+      "name": "24 fps · 360° Dreamy",
+      "fps": 24,
+      "shutterDeg": 360,
+      "panSec4k": 4
+    },
+    {
+      "name": "48 fps · 180° HFR",
+      "fps": 48,
+      "shutterDeg": 180,
+      "panSec4k": 4
+    },
+    {
+      "name": "60 fps · 180° Sport",
+      "fps": 60,
+      "shutterDeg": 180,
+      "panSec4k": 4
+    }
+  ]
+}

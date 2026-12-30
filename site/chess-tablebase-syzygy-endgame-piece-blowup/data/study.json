@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1489,
+    "slug": "chess-tablebase-syzygy-endgame-piece-blowup",
+    "title": "Chess Tablebase Explosion: Why 7 Pieces Take 18 TB & 8 Pieces Break Petabytes",
+    "question": "If all 5-piece chess endgames fit neatly in 1 GB, why do 7-piece Syzygy tablebases explode to 18 TB — and why is 8-piece barely reachable on earth?",
+    "parent": "KnowledgeAtlas",
+    "section": "DY",
+    "section_name": "Language, Acoustics, Media & Cultural Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "4-Piece (0.007 GB)",
+      "pieces": 4,
+      "branchFactor": 50
+    },
+    {
+      "name": "5-Piece (~1 GB)",
+      "pieces": 5,
+      "branchFactor": 50
+    },
+    {
+      "name": "6-Piece (~150 GB)",
+      "pieces": 6,
+      "branchFactor": 50
+    },
+    {
+      "name": "7-Piece (~18 TB)",
+      "pieces": 7,
+      "branchFactor": 50
+    },
+    {
+      "name": "8-Piece (~1.5 PB)",
+      "pieces": 8,
+      "branchFactor": 50
+    },
+    {
+      "name": "9-Piece (Astronom.)",
+      "pieces": 9,
+      "branchFactor": 50
+    }
+  ]
+}

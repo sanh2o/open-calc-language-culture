@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1486,
+    "slug": "tennis-tiebreak-7-vs-10-point-upset-squeeze",
+    "title": "Tennis Tiebreak Upset Math: How Switching From 7 to 10 Points Squeezes the Underdog",
+    "question": "If the stronger tennis player wins 55% of individual tiebreak points, how much does switching from a 7-point tiebreak to a 10-point super-tiebreak boost their victory odds?",
+    "parent": "KnowledgeAtlas",
+    "section": "DY",
+    "section_name": "Language, Acoustics, Media & Cultural Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "AU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dead Even (50%)",
+      "pointWinPct": 50,
+      "targetPts": 7
+    },
+    {
+      "name": "Slight Edge 7-pt",
+      "pointWinPct": 55,
+      "targetPts": 7
+    },
+    {
+      "name": "Slight Edge 10-pt",
+      "pointWinPct": 55,
+      "targetPts": 10
+    },
+    {
+      "name": "Clear Fav 7-pt (60%)",
+      "pointWinPct": 60,
+      "targetPts": 7
+    },
+    {
+      "name": "Clear Fav 10-pt (60%)",
+      "pointWinPct": 60,
+      "targetPts": 10
+    },
+    {
+      "name": "Dominant 10-pt (65%)",
+      "pointWinPct": 65,
+      "targetPts": 10
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1485,
+    "slug": "bark-scale-psychoacoustic-critical-band-hz",
+    "title": "Zwicker Bark Critical Bands: How Human Ears Slice 20 kHz Into Just 24 Audio Buckets",
+    "question": "Why does a 100 Hz critical masking band span only 100 Hz wide in bass yet stretch over 3,000 Hz wide in treble — letting MP3 & Opus delete 90% of audio bits?",
+    "parent": "ANS",
+    "section": "DY",
+    "section_name": "Language, Acoustics, Media & Cultural Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Bass (100 Hz)",
+      "freqHz": 100
+    },
+    {
+      "name": "Low Mid (500 Hz)",
+      "freqHz": 500
+    },
+    {
+      "name": "Mid Voice (1 kHz)",
+      "freqHz": 1000
+    },
+    {
+      "name": "Presence (3 kHz)",
+      "freqHz": 3000
+    },
+    {
+      "name": "Treble (8 kHz)",
+      "freqHz": 8000
+    },
+    {
+      "name": "Air Band (14 kHz)",
+      "freqHz": 14000
+    }
+  ]
+}

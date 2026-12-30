@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1484,
+    "slug": "led-metamerism-color-rendering-spectral-gap",
+    "title": "Why 80-CRI LEDs Make Skin & Tomatoes Look Dead: The Deep-Red R9 Blindspot",
+    "question": "If two bulbs both claim 'CRI 80' on the box, how can one hide an R9 deep-red score of ZERO — silently bleaching human faces and fresh food gray?",
+    "parent": "StudioVisual",
+    "section": "DY",
+    "section_name": "Language, Acoustics, Media & Cultural Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "JP"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Budget LED (80 / R9=5)",
+      "criRa": 80,
+      "r9Red": 5
+    },
+    {
+      "name": "Office Tube (82 / R9=18)",
+      "criRa": 82,
+      "r9Red": 18
+    },
+    {
+      "name": "Good Home (90 / R9=50)",
+      "criRa": 90,
+      "r9Red": 50
+    },
+    {
+      "name": "Gallery LED (95 / R9=80)",
+      "criRa": 95,
+      "r9Red": 80
+    },
+    {
+      "name": "Cinema Panel (97 / R9=92)",
+      "criRa": 97,
+      "r9Red": 92
+    },
+    {
+      "name": "Halogen Bulb (100 / 100)",
+      "criRa": 100,
+      "r9Red": 100
+    }
+  ]
+}
