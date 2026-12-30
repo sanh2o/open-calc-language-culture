@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-language-culture",
   "theme": "Language, education & media",
-  "title": "Language, Education & Media Studies (160)",
-  "count": 160,
+  "title": "Language, Education & Media Studies (170)",
+  "count": 170,
   "studies": [
     {
       "num": 185,
@@ -4136,6 +4136,276 @@
       "hook": "Authors with n papers scale as 1 / n² —",
       "key_stat": "Under Lotka's (1926) exact normalized law (6/π² = 60.8%!), 60.8% of scientists publish just 1 paper, 15.2% publish 2, 6.8% publish 3 — and barely 0.61% ever reach 10 papers!",
       "blurb": "Exact Lotka's Law (1926) scientific productivity distribution calculator across exponent α and publication count n.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1781,
+      "slug": "gunning-fog-complex-word-readability-grade",
+      "chunk": 169,
+      "section": "FC",
+      "section_name": "Language, Music, Media, Education & Culture Math IX",
+      "title": "Gunning Fog Index: Exact Grade Level Penalty of 3-Syllable Jargon",
+      "question": "If you swap plain short words for 3-syllable corporate buzzwords inside a 20-word sentence, how many school grades does reading difficulty jump?",
+      "hook": "Fog = 0.4 · (words/sentence + % complex words) —",
+      "key_stat": "Under Robert Gunning's (1952) exact Fog Index, a 15-word sentence with 5% complex words lands at easy Grade 8.0 — stuffing in 25% jargon in a 25-word sentence vaults it straight to Grade 20.0 (post-grad!)",
+      "blurb": "Exact Gunning Fog readability grade calculator quantifying sentence-length and polysyllable jargon penalties.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1782,
+      "slug": "smog-readability-polysyllable-health-grade",
+      "chunk": 169,
+      "section": "FC",
+      "section_name": "Language, Music, Media, Education & Culture Math IX",
+      "title": "SMOG Health Readability: Exact Grade From Just Polysyllables in 30 Sentences",
+      "question": "Why do US hospitals and CDC leaflets grade patient pamphlets using McLaughlin's square-root SMOG formula?",
+      "hook": "SMOG = 1.043 · √(30 · poly / sent) + 3.1291 —",
+      "key_stat": "Under exact SMOG (1969), 4 polysyllables across 30 sentences hits Grade 5.2 — jumping to 100 hard medical words skyrockets reading level straight to Grade 13.6 (college!)",
+      "blurb": "Exact McLaughlin (1969) SMOG readability grade calculator designed for patient consent forms and public-health leaflets.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1783,
+      "slug": "automated-readability-index-ari-char-grade",
+      "chunk": 169,
+      "section": "FC",
+      "section_name": "Language, Music, Media, Education & Culture Math IX",
+      "title": "Automated Readability Index (ARI): Grading Text Straight From Raw Keystrokes",
+      "question": "Why did the US Air Force invent a readability grade score using raw letters and spaces instead of syllable dictionaries?",
+      "hook": "ARI = 4.71·(chars/word) + 0.5·(words/sent) − 21.43 —",
+      "key_stat": "Under exact ARI (1967), crisp children's prose (3.8 chars/w, 10 words/s) scores Grade 1.5 — dense legal contracts (5.8 chars/w, 30 words/s) slam straight to Grade 20.9!",
+      "blurb": "Exact Senter & Smith (1967) Automated Readability Index calculator converting character/word and word/sentence ratios into US grade levels.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1784,
+      "slug": "bleu-n-gram-brevity-penalty-translation-pct",
+      "chunk": 169,
+      "section": "FC",
+      "section_name": "Language, Music, Media, Education & Culture Math IX",
+      "title": "BLEU Translation Score: How the Brevity Penalty Kills Short-Answer Cheating",
+      "question": "If a translator outputs a tiny 10-word summary for a 20-word sentence with 100% precision, what exact BLEU score does it get?",
+      "hook": "BP = exp(1 − ref / cand) crushes short outputs —",
+      "key_stat": "Even with 80% geometric n-gram precision, outputting only half the reference length (c = 10 vs r = 20) triggers BP = exp(−1.0) = 0.368 — slashing BLEU straight from 80.0 down to 29.4!",
+      "blurb": "Exact Papineni (2002) BLEU brevity-penalty and n-gram geometric-precision translation metric calculator.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1785,
+      "slug": "llm-perplexity-cross-entropy-bits-branching",
+      "chunk": 169,
+      "section": "FC",
+      "section_name": "Language, Music, Media, Education & Culture Math IX",
+      "title": "LLM Perplexity: Exact Effective Word Choices From Cross-Entropy Loss",
+      "question": "When an AI engineer says 'training loss dropped from 3.0 → 2.0 nats', how dramatically did the model narrow its next-word guesses?",
+      "hook": "PPL = exp(loss_nats) = 2^(bits/token) —",
+      "key_stat": "Dropping cross-entropy loss from 4.0 → 2.0 nats isn't '2× better' — perplexity crashes 7.4× from 54.6 plausible next words straight down to just 7.4 guesses (and loss 1.0 hits 2.72!)",
+      "blurb": "Exact language-model cross-entropy loss ↔ perplexity ↔ bits-per-token calculator illustrating exponential branching shrink.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1786,
+      "slug": "syntonic-comma-81-80-choral-pitch-drift-ct",
+      "chunk": 169,
+      "section": "FC",
+      "section_name": "Language, Music, Media, Education & Culture Math IX",
+      "title": "Syntonic Comma (81:80): Why Unaccompanied Choirs Drift Flat!",
+      "question": "If an a cappella choir sings pure intervals (C → F → D → G → C), why do they finish exact 21.5 cents flatter every single time?",
+      "hook": "1200 · log₂(81 / 80) = 21.51 cents per loop —",
+      "key_stat": "Four pure 3:2 fifths minus two octaves land at 81/64 — beating a pure 5:4 major third (80/64) by exact ratio 81:80 (21.51 cents)! After 5 chord loops, an unanchored choir drifts over a FULL semitone (108¢) flat!",
+      "blurb": "Exact syntonic-comma (81:80) pitch-drift calculator showing cumulative cents droop across unaccompanied choral cycles.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1787,
+      "slug": "glasberg-moore-erb-auditory-filter-bw-hz",
+      "chunk": 169,
+      "section": "FC",
+      "section_name": "Language, Music, Media, Education & Culture Math IX",
+      "title": "Human Ear Bandwidth (ERB): Why Cochlear Filters Widen 10× in the Treble",
+      "question": "How wide is a single listening 'channel' inside your inner ear at bass 200 Hz vs. sizzling treble 8,000 Hz?",
+      "hook": "ERB = 24.7 · (4.37 · f_kHz + 1) Hz —",
+      "key_stat": "Under Glasberg & Moore's (1990) exact cochlear filter law, at 200 Hz your ear isolates a crisp 46.3 Hz band — yet at 8,000 Hz one auditory filter stretches all the way to 888 Hz wide (19× broader!)",
+      "blurb": "Exact Glasberg–Moore (1990) Equivalent Rectangular Bandwidth (ERB) auditory-filter calculator used in MP3, AAC, and cochlear implants.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1788,
+      "slug": "audio-quantization-snr-602db-bit-dither",
+      "chunk": 169,
+      "section": "FC",
+      "section_name": "Language, Music, Media, Education & Culture Math IX",
+      "title": "Digital Audio Bit Depth: Exact 6.02 dB Noise-Floor Rule (16-Bit vs. 24-Bit)",
+      "question": "Why does CD-quality 16-bit audio easily clear 98 dB dynamic range — and what does adding 8 extra bits in 24-bit studio recording actually buy?",
+      "hook": "SNR = 6.02 · N + 1.76 dB adds exact +6 dB per bit —",
+      "key_stat": "Every single added audio bit drops quantization hiss by exact 6.02 dB! Classic 8-bit game consoles hiss at 49.9 dB, 16-bit CD hits 98.1 dB (65,536 steps!), and 24-bit studio masters reach 146.3 dB!",
+      "blurb": "Exact digital audio quantization SNR (6.02N + 1.76 dB) and discrete step-count calculator from 4-bit to 32-bit PCM.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1789,
+      "slug": "weber-fraction-jnd-sensory-noticeable-pct",
+      "chunk": 169,
+      "section": "FC",
+      "section_name": "Language, Music, Media, Education & Culture Math IX",
+      "title": "Weber's Law (JND): Why +1 Gram Feels Huge in a Feather, Zero in a Brick",
+      "question": "If you can barely notice adding 20 g to a 1,000 g dumbbell, how much extra weight must you add to a 5,000 g kettlebell before your hand notices?",
+      "hook": "Exact just-noticeable step ΔI = k · I —",
+      "key_stat": "Under Weber's classic lifted-weight fraction k = 2.0%, adding 20 g triggers perception on a 1,000 g weight — yet on a 5,000 g weight you must add a full 100 g! Taste demands a huge 20% jump!",
+      "blurb": "Exact Weber (1834) just-noticeable-difference (JND) psychophysics calculator spanning brightness, weight, sound, and taste.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1790,
+      "slug": "journal-impact-factor-skew-median-citations",
+      "chunk": 169,
+      "section": "FC",
+      "section_name": "Language, Music, Media, Education & Culture Math IX",
+      "title": "Journal Impact Factor Mirage: How 1 Viral Paper Masks 99 Quiet Articles",
+      "question": "If 99 papers inside a journal get 2 citations each and 1 viral review gets 1,802, what fake 'average' does the Impact Factor advertise?",
+      "hook": "Mean explodes while median stays dead flat at 2 —",
+      "key_stat": "Among 100 papers where 99 earn 2 citations and just 1 blockbuster hits 1,802, the Impact Factor proudly reads 20.0 — 10× higher than the typical paper's median of 2.0!",
+      "blurb": "Exact mean-vs-median citation-skew calculator exposing how single viral reviews distort academic Journal Impact Factors.",
       "parent": "KnowledgeAtlas",
       "places": [
         "GLOBAL",

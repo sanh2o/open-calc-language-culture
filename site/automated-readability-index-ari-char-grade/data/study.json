@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1783,
+    "slug": "automated-readability-index-ari-char-grade",
+    "title": "Automated Readability Index (ARI): Grading Text Straight From Raw Keystrokes",
+    "question": "Why did the US Air Force invent a readability grade score using raw letters and spaces instead of syllable dictionaries?",
+    "parent": "KnowledgeAtlas",
+    "section": "FC",
+    "section_name": "Language, Music, Media, Education & Culture Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Kids Book (3.8, 10w)",
+      "charsPerWord": 3.8,
+      "wordsPerSent": 10
+    },
+    {
+      "name": "Easy Web (4.3, 12w)",
+      "charsPerWord": 4.3,
+      "wordsPerSent": 12
+    },
+    {
+      "name": "Novel (4.6, 15w)",
+      "charsPerWord": 4.6,
+      "wordsPerSent": 15
+    },
+    {
+      "name": "News (4.9, 20w)",
+      "charsPerWord": 4.9,
+      "wordsPerSent": 20
+    },
+    {
+      "name": "Tech Manual (5.3, 24w)",
+      "charsPerWord": 5.3,
+      "wordsPerSent": 24
+    },
+    {
+      "name": "Legal Clause (5.8, 30w)",
+      "charsPerWord": 5.8,
+      "wordsPerSent": 30
+    }
+  ]
+}

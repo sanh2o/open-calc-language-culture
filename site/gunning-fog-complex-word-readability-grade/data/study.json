@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1781,
+    "slug": "gunning-fog-complex-word-readability-grade",
+    "title": "Gunning Fog Index: Exact Grade Level Penalty of 3-Syllable Jargon",
+    "question": "If you swap plain short words for 3-syllable corporate buzzwords inside a 20-word sentence, how many school grades does reading difficulty jump?",
+    "parent": "KnowledgeAtlas",
+    "section": "FC",
+    "section_name": "Language, Music, Media, Education & Culture Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tabloid News (12w, 5%)",
+      "avgWords": 12,
+      "complexPct": 5
+    },
+    {
+      "name": "Clear Blog (15w, 5%)",
+      "avgWords": 15,
+      "complexPct": 5
+    },
+    {
+      "name": "Quality Paper (18w, 12%)",
+      "avgWords": 18,
+      "complexPct": 12
+    },
+    {
+      "name": "Corp Memo (22w, 18%)",
+      "avgWords": 22,
+      "complexPct": 18
+    },
+    {
+      "name": "Academic (25w, 25%)",
+      "avgWords": 25,
+      "complexPct": 25
+    },
+    {
+      "name": "Dense Statute (35w, 30%)",
+      "avgWords": 35,
+      "complexPct": 30
+    }
+  ]
+}

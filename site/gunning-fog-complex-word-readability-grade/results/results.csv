@@ -1,0 +1,7 @@
+name,avgWords,complexPct,fogGrade,sentContrib,jargonContrib
+"Tabloid News (12w, 5%)",12,5,6.800000000000001,4.800000000000001,2
+"Clear Blog (15w, 5%)",15,5,8,6,2
+"Quality Paper (18w, 12%)",18,12,12,7.2,4.800000000000001
+"Corp Memo (22w, 18%)",22,18,16,8.8,7.2
+"Academic (25w, 25%)",25,25,20,10,10
+"Dense Statute (35w, 30%)",35,30,26,14,12

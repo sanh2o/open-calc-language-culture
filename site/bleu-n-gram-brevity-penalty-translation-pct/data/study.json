@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1784,
+    "slug": "bleu-n-gram-brevity-penalty-translation-pct",
+    "title": "BLEU Translation Score: How the Brevity Penalty Kills Short-Answer Cheating",
+    "question": "If a translator outputs a tiny 10-word summary for a 20-word sentence with 100% precision, what exact BLEU score does it get?",
+    "parent": "KnowledgeAtlas",
+    "section": "FC",
+    "section_name": "Language, Music, Media, Education & Culture Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Full Match (20/20)",
+      "candLen": 20,
+      "refLen": 20,
+      "precPct": 80
+    },
+    {
+      "name": "Verbose (30/20)",
+      "candLen": 30,
+      "refLen": 20,
+      "precPct": 80
+    },
+    {
+      "name": "Slightly Short (16/20)",
+      "candLen": 16,
+      "refLen": 20,
+      "precPct": 80
+    },
+    {
+      "name": "Half Length (10/20)",
+      "candLen": 10,
+      "refLen": 20,
+      "precPct": 80
+    },
+    {
+      "name": "Tiny Cheat (5/20, 100%)",
+      "candLen": 5,
+      "refLen": 20,
+      "precPct": 100
+    },
+    {
+      "name": "Typical NMT (20/20, 40%)",
+      "candLen": 20,
+      "refLen": 20,
+      "precPct": 40
+    }
+  ]
+}

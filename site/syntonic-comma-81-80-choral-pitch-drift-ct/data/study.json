@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1786,
+    "slug": "syntonic-comma-81-80-choral-pitch-drift-ct",
+    "title": "Syntonic Comma (81:80): Why Unaccompanied Choirs Drift Flat!",
+    "question": "If an a cappella choir sings pure intervals (C → F → D → G → C), why do they finish exact 21.5 cents flatter every single time?",
+    "parent": "KnowledgeAtlas",
+    "section": "FC",
+    "section_name": "Language, Music, Media, Education & Culture Math IX",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 Loop (21.5¢)",
+      "loops": 1,
+      "startHz": 261.63
+    },
+    {
+      "name": "2 Loops (43.0¢)",
+      "loops": 2,
+      "startHz": 261.63
+    },
+    {
+      "name": "3 Loops (64.5¢)",
+      "loops": 3,
+      "startHz": 261.63
+    },
+    {
+      "name": "5 Loops (>1 Semi!)",
+      "loops": 5,
+      "startHz": 261.63
+    },
+    {
+      "name": "8 Loops (172¢)",
+      "loops": 8,
+      "startHz": 261.63
+    },
+    {
+      "name": "12 Loops (258¢)",
+      "loops": 12,
+      "startHz": 261.63
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1787,
+    "slug": "glasberg-moore-erb-auditory-filter-bw-hz",
+    "title": "Human Ear Bandwidth (ERB): Why Cochlear Filters Widen 10× in the Treble",
+    "question": "How wide is a single listening 'channel' inside your inner ear at bass 200 Hz vs. sizzling treble 8,000 Hz?",
+    "parent": "KnowledgeAtlas",
+    "section": "FC",
+    "section_name": "Language, Music, Media, Education & Culture Math IX",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sub-Bass (100 Hz)",
+      "freqHz": 100
+    },
+    {
+      "name": "Bass (200 Hz)",
+      "freqHz": 200
+    },
+    {
+      "name": "Voice Mid (1,000 Hz)",
+      "freqHz": 1000
+    },
+    {
+      "name": "Presence (3,000 Hz)",
+      "freqHz": 3000
+    },
+    {
+      "name": "Treble (8,000 Hz)",
+      "freqHz": 8000
+    },
+    {
+      "name": "Air (16,000 Hz)",
+      "freqHz": 16000
+    }
+  ]
+}

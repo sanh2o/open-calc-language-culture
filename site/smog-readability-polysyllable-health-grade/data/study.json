@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1782,
+    "slug": "smog-readability-polysyllable-health-grade",
+    "title": "SMOG Health Readability: Exact Grade From Just Polysyllables in 30 Sentences",
+    "question": "Why do US hospitals and CDC leaflets grade patient pamphlets using McLaughlin's square-root SMOG formula?",
+    "parent": "KnowledgeAtlas",
+    "section": "FC",
+    "section_name": "Language, Music, Media, Education & Culture Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Plain Flyer (4 / 30)",
+      "polyCount": 4,
+      "sentCount": 30
+    },
+    {
+      "name": "Health Target (16/30)",
+      "polyCount": 16,
+      "sentCount": 30
+    },
+    {
+      "name": "News Brief (36 / 30)",
+      "polyCount": 36,
+      "sentCount": 30
+    },
+    {
+      "name": "Consent Form (64/30)",
+      "polyCount": 64,
+      "sentCount": 30
+    },
+    {
+      "name": "Drug Insert (100/30)",
+      "polyCount": 100,
+      "sentCount": 30
+    },
+    {
+      "name": "Legal Trial (144/30)",
+      "polyCount": 144,
+      "sentCount": 30
+    }
+  ]
+}

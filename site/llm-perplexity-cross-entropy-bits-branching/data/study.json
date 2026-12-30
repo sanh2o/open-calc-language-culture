@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1785,
+    "slug": "llm-perplexity-cross-entropy-bits-branching",
+    "title": "LLM Perplexity: Exact Effective Word Choices From Cross-Entropy Loss",
+    "question": "When an AI engineer says 'training loss dropped from 3.0 → 2.0 nats', how dramatically did the model narrow its next-word guesses?",
+    "parent": "KnowledgeAtlas",
+    "section": "FC",
+    "section_name": "Language, Music, Media, Education & Culture Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Near Random (6.0 nats)",
+      "lossNats": 6.0
+    },
+    {
+      "name": "Weak Model (4.0 nats)",
+      "lossNats": 4.0
+    },
+    {
+      "name": "Good Model (2.5 nats)",
+      "lossNats": 2.5
+    },
+    {
+      "name": "Strong LLM (2.0 nats)",
+      "lossNats": 2.0
+    },
+    {
+      "name": "Frontier (1.5 nats)",
+      "lossNats": 1.5
+    },
+    {
+      "name": "Memorized (0.2 nats)",
+      "lossNats": 0.2
+    }
+  ]
+}

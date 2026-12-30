@@ -1,0 +1,7 @@
+name,baseVal,weberPct,jndStep,nextDetect,ratio
+"Line Length (k=3%)",100,3,3,103,1.03
+"Weight 1 kg (k=2%)",1000,2,20,1020,1.02
+"Weight 5 kg (k=2%)",5000,2,100,5100,1.02
+"Loudness (k=10%)",100,10,10,110,1.1
+"Brightness (k=8%)",100,8,8,108,1.08
+"Salt Taste (k=20%)",100,20,20,120,1.2

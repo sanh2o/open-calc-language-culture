@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1788,
+    "slug": "audio-quantization-snr-602db-bit-dither",
+    "title": "Digital Audio Bit Depth: Exact 6.02 dB Noise-Floor Rule (16-Bit vs. 24-Bit)",
+    "question": "Why does CD-quality 16-bit audio easily clear 98 dB dynamic range — and what does adding 8 extra bits in 24-bit studio recording actually buy?",
+    "parent": "KnowledgeAtlas",
+    "section": "FC",
+    "section_name": "Language, Music, Media, Education & Culture Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Retro 4-bit (16 lvl)",
+      "bits": 4
+    },
+    {
+      "name": "NES / 8-bit",
+      "bits": 8
+    },
+    {
+      "name": "Voice 12-bit",
+      "bits": 12
+    },
+    {
+      "name": "Audio CD 16-bit",
+      "bits": 16
+    },
+    {
+      "name": "Studio 24-bit",
+      "bits": 24
+    },
+    {
+      "name": "Float/32-bit",
+      "bits": 32
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1789,
+    "slug": "weber-fraction-jnd-sensory-noticeable-pct",
+    "title": "Weber's Law (JND): Why +1 Gram Feels Huge in a Feather, Zero in a Brick",
+    "question": "If you can barely notice adding 20 g to a 1,000 g dumbbell, how much extra weight must you add to a 5,000 g kettlebell before your hand notices?",
+    "parent": "KnowledgeAtlas",
+    "section": "FC",
+    "section_name": "Language, Music, Media, Education & Culture Math IX",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Line Length (k=3%)",
+      "baseVal": 100,
+      "weberPct": 3.0
+    },
+    {
+      "name": "Weight 1 kg (k=2%)",
+      "baseVal": 1000,
+      "weberPct": 2.0
+    },
+    {
+      "name": "Weight 5 kg (k=2%)",
+      "baseVal": 5000,
+      "weberPct": 2.0
+    },
+    {
+      "name": "Loudness (k=10%)",
+      "baseVal": 100,
+      "weberPct": 10.0
+    },
+    {
+      "name": "Brightness (k=8%)",
+      "baseVal": 100,
+      "weberPct": 8.0
+    },
+    {
+      "name": "Salt Taste (k=20%)",
+      "baseVal": 100,
+      "weberPct": 20.0
+    }
+  ]
+}

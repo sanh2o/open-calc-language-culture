@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1790,
+    "slug": "journal-impact-factor-skew-median-citations",
+    "title": "Journal Impact Factor Mirage: How 1 Viral Paper Masks 99 Quiet Articles",
+    "question": "If 99 papers inside a journal get 2 citations each and 1 viral review gets 1,802, what fake 'average' does the Impact Factor advertise?",
+    "parent": "KnowledgeAtlas",
+    "section": "FC",
+    "section_name": "Language, Music, Media, Education & Culture Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Even Journal (0 viral)",
+      "baseCites": 2,
+      "viralCites": 2,
+      "totalPapers": 100
+    },
+    {
+      "name": "Mild Hit (100 cites)",
+      "baseCites": 2,
+      "viralCites": 100,
+      "totalPapers": 100
+    },
+    {
+      "name": "Big Hit (500 cites)",
+      "baseCites": 2,
+      "viralCites": 500,
+      "totalPapers": 100
+    },
+    {
+      "name": "Mega Review (1,802)",
+      "baseCites": 2,
+      "viralCites": 1802,
+      "totalPapers": 100
+    },
+    {
+      "name": "Small Issue (20 ppr)",
+      "baseCites": 2,
+      "viralCites": 400,
+      "totalPapers": 20
+    },
+    {
+      "name": "Giant Journal (500)",
+      "baseCites": 2,
+      "viralCites": 1802,
+      "totalPapers": 500
+    }
+  ]
+}
