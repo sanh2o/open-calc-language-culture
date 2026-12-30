@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1587,
+    "slug": "menzerath-altmann-word-clause-length-law",
+    "title": "Menzerath–Altmann Law: Why Longer Words Always Pack Shorter Syllables Across Languages",
+    "question": "Why does a 1-syllable English word average more letters than each syllable inside a giant 6-syllable word?",
+    "parent": "KnowledgeAtlas",
+    "section": "EI",
+    "section_name": "Language, Acoustics, Media & Cultural Math VII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1-Syllable Word",
+      "partsX": 1,
+      "bExp": 0.28
+    },
+    {
+      "name": "2-Syllable Word",
+      "partsX": 2,
+      "bExp": 0.28
+    },
+    {
+      "name": "3-Syllable Word",
+      "partsX": 3,
+      "bExp": 0.28
+    },
+    {
+      "name": "5-Syllable Word",
+      "partsX": 5,
+      "bExp": 0.28
+    },
+    {
+      "name": "8-Syllable Word",
+      "partsX": 8,
+      "bExp": 0.28
+    },
+    {
+      "name": "Strong Comp (b=0.45)",
+      "partsX": 5,
+      "bExp": 0.45
+    }
+  ]
+}

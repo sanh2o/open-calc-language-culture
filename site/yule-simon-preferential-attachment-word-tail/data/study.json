@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1588,
+    "slug": "yule-simon-preferential-attachment-word-tail",
+    "title": "Yule–Simon Rich-Get-Richer Law: How Tiny 10% Novelty Creates Zipfian Power Tails",
+    "question": "If a language or website invents a brand-new word 10% of the time and repeats an old one 90%, what exact power-law exponent emerges?",
+    "parent": "KnowledgeAtlas",
+    "section": "EI",
+    "section_name": "Language, Acoustics, Media & Cultural Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Rarely New (p=1%)",
+      "newProbPct": 1
+    },
+    {
+      "name": "Tight Vocab (p=5%)",
+      "newProbPct": 5
+    },
+    {
+      "name": "Natural Text (p=10%)",
+      "newProbPct": 10
+    },
+    {
+      "name": "Rich Prose (p=20%)",
+      "newProbPct": 20
+    },
+    {
+      "name": "Technical (p=35%)",
+      "newProbPct": 35
+    },
+    {
+      "name": "Coin-Flip (p=50%)",
+      "newProbPct": 50
+    }
+  ]
+}

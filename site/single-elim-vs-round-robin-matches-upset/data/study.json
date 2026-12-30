@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1590,
+    "slug": "single-elim-vs-round-robin-matches-upset",
+    "title": "Single-Elimination vs. Round-Robin: Why 64 Teams Need 63 Matches — or 2,016!",
+    "question": "If a tournament grows from 8 teams to 64 teams, why does single-elimination barely budge while round-robin explodes into a scheduling nightmare?",
+    "parent": "KnowledgeAtlas",
+    "section": "EI",
+    "section_name": "Language, Acoustics, Media & Cultural Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Mini (4 Teams)",
+      "teams": 4
+    },
+    {
+      "name": "Quarterfinal (8)",
+      "teams": 8
+    },
+    {
+      "name": "World Cup Grp (16)",
+      "teams": 16
+    },
+    {
+      "name": "Pro Bracket (32)",
+      "teams": 32
+    },
+    {
+      "name": "March Madness (64)",
+      "teams": 64
+    },
+    {
+      "name": "Tennis Draw (128)",
+      "teams": 128
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1586,
+    "slug": "kruithof-kelvin-lux-lighting-comfort-band",
+    "title": "Kruithof Lighting Curve: Why Dim Cool-White LEDs Feel Spooky While Bright Warm Ones Feel Stuffy",
+    "question": "Why does a 5,000 K daylight bulb feel crisp in a sunny office yet eerily hospital-cold in a dim living room?",
+    "parent": "KnowledgeAtlas",
+    "section": "EI",
+    "section_name": "Language, Acoustics, Media & Cultural Math VII",
+    "places": [
+      "GLOBAL",
+      "NL",
+      "DE",
+      "US"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Candle Diner (50 lx)",
+      "lux": 50,
+      "kelvin": 2400
+    },
+    {
+      "name": "Spooky Dim LED",
+      "lux": 50,
+      "kelvin": 5000
+    },
+    {
+      "name": "Cozy Home (150 lx)",
+      "lux": 150,
+      "kelvin": 3000
+    },
+    {
+      "name": "Office Sweet (400 lx)",
+      "lux": 400,
+      "kelvin": 4200
+    },
+    {
+      "name": "Stuffy Bright (1000 lx)",
+      "lux": 1000,
+      "kelvin": 2400
+    },
+    {
+      "name": "Daylight Desk (1000)",
+      "lux": 1000,
+      "kelvin": 5500
+    }
+  ]
+}

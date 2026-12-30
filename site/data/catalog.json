@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-language-culture",
   "theme": "Language, education & media",
-  "title": "Language, Education & Media Studies (140)",
-  "count": 140,
+  "title": "Language, Education & Media Studies (150)",
+  "count": 150,
   "studies": [
     {
       "num": 185,
@@ -3604,6 +3604,276 @@
         "JP"
       ],
       "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1581,
+      "slug": "swadesh-glottochronology-lexicon-decay-yr",
+      "chunk": 149,
+      "section": "EI",
+      "section_name": "Language, Acoustics, Media & Cultural Math VII",
+      "title": "Swadesh Glottochronology: Dating When Two Sister Languages Split From Shared Words",
+      "question": "If English and German share ~60% of their core everyday vocabulary (water, mother, sun), how many years ago did they split?",
+      "hook": "Exact independent decay t = ln(C) / (2 · ln(r)) —",
+      "key_stat": "Using Morris Swadesh's classic retention rate r = 0.81 per millennium, two sister languages sharing 60% cognates diverged ~1,211 years ago — while dropping to 15% cognates stretches deep back to ~4,501 years!",
+      "blurb": "Classic Swadesh (1955) glottochronology calculator estimating language divergence millennia from shared basic-vocabulary cognates.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "DE",
+        "GB"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1582,
+      "slug": "schroeder-room-crossover-frequency-acoustics",
+      "chunk": 149,
+      "section": "EI",
+      "section_name": "Language, Acoustics, Media & Cultural Math VII",
+      "title": "Schroeder Crossover Frequency: Where Your Bedroom Stops Being Boomy Modes and Becomes Echo",
+      "question": "Why does a tiny home studio suffer wild muddy bass peaks below 250 Hz while a giant cathedral turns smooth above 30 Hz?",
+      "hook": "Exact Schroeder (1954) boundary: f_s = 2,000 · √(RT₆₀ / V) —",
+      "key_stat": "A small 50 m³ bedroom (RT₆₀ = 0.5 s) has Schroeder frequency 200 Hz — meaning EVERY bass note from 20–200 Hz rings as distinct standing waves! A 15,000 m³ concert hall (RT₆₀ = 1.8 s) drops f_s to just 21.9 Hz!",
+      "blurb": "Exact Schroeder (1954) room-acoustics crossover frequency calculator separating modal bass from diffuse statistical sound.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "JP"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1583,
+      "slug": "abbe-number-achromatic-lens-dispersion-gap",
+      "chunk": 149,
+      "section": "EI",
+      "section_name": "Language, Acoustics, Media & Cultural Math VII",
+      "title": "Abbe Number & Achromat Lenses: Why Cheap Glass Splits White Edges Into Purple Fringes",
+      "question": "How do camera makers cancel chromatic rainbow fringing by gluing crown glass and flint glass together?",
+      "hook": "Abbe number V_d = (n_d − 1) / (n_F − n_C) measures optical dispersion —",
+      "key_stat": "Low-dispersion crown glass (BK7, V_d = 64.2) bends light strongly per unit rainbow split, while dense flint (SF11, V_d = 25.8) spreads colors 2.5× wider — letting a paired doublet cancel blue/red focal drift identically!",
+      "blurb": "Exact Abbe-number optical dispersion and achromatic-doublet focal-power balancer for crown and flint lens glass.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "JP",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1584,
+      "slug": "hawkeye-tennis-line-call-sigma-challenge",
+      "chunk": 149,
+      "section": "EI",
+      "section_name": "Language, Acoustics, Media & Cultural Math VII",
+      "title": "Hawk-Eye Line Calls: Exact Gaussian Odds That a 'Close Out' Ball Actually Touched the Line",
+      "question": "If Hawk-Eye tracks a tennis ball with σ = 2.6 mm error and calls a shot '4 mm OUT', what is the real chance it clipped the chalk?",
+      "hook": "Normal CDF Φ((margin) / σ) quantifies challenge reversals —",
+      "key_stat": "At Wimbledon's classic σ = 2.6 mm camera uncertainty, a ball called 1 mm OUT still has a 35.0% chance of truly being IN — while at 6 mm OUT, true-in odds plummet to just 1.0%!",
+      "blurb": "Exact Gaussian measurement-uncertainty calculator computing reversal probability for Hawk-Eye tennis and cricket line calls.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "AU"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1585,
+      "slug": "weyl-asymptotic-eigenmode-density-concert",
+      "chunk": 149,
+      "section": "EI",
+      "section_name": "Language, Acoustics, Media & Cultural Math VII",
+      "title": "Weyl's Acoustic Law: Counting How Many Sound Resonances Live Inside Any Concert Hall",
+      "question": "If you double the width, length, and height of a concert hall, how many times MORE distinct musical resonances fill the room below 500 Hz?",
+      "hook": "Exact 3D Weyl mode count N(f) = (4π·V / 3)·(f/c)³ —",
+      "key_stat": "Because resonant mode count climbs as f³ × Volume, a 50 m³ bedroom holds only ~81 distinct modes below 250 Hz (sparse & boomy!) — whereas a 15,000 m³ symphony hall packs ~24,330 modes into that exact same bass band!",
+      "blurb": "Exact 3D Weyl asymptotic room-eigenmode count calculator illustrating why huge halls sound luxuriously smooth in the bass.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "GB"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1586,
+      "slug": "kruithof-kelvin-lux-lighting-comfort-band",
+      "chunk": 149,
+      "section": "EI",
+      "section_name": "Language, Acoustics, Media & Cultural Math VII",
+      "title": "Kruithof Lighting Curve: Why Dim Cool-White LEDs Feel Spooky While Bright Warm Ones Feel Stuffy",
+      "question": "Why does a 5,000 K daylight bulb feel crisp in a sunny office yet eerily hospital-cold in a dim living room?",
+      "hook": "Human comfort links brightness (lux) directly to color temp (Kelvin) —",
+      "key_stat": "Along Kruithof's pleasant-zone centerline (approx 2,400 K @ 50 lux → 4,000 K @ 300 lux → 5,500 K @ 1,000 lux), dropping an office 5,000 K LED down to 50 lux lands >2,600 K too cold — triggering that unmistakable 'morgue lighting' discomfort!",
+      "blurb": "Kruithof (1941) color-temperature vs. illuminance comfort-band calculator mapping Kelvin deviation across lighting scenes.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "NL",
+        "DE",
+        "US"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1587,
+      "slug": "menzerath-altmann-word-clause-length-law",
+      "chunk": 149,
+      "section": "EI",
+      "section_name": "Language, Acoustics, Media & Cultural Math VII",
+      "title": "Menzerath–Altmann Law: Why Longer Words Always Pack Shorter Syllables Across Languages",
+      "question": "Why does a 1-syllable English word average more letters than each syllable inside a giant 6-syllable word?",
+      "hook": "Exact linguistic compression law y(x) = a · x^(−b) · e^(−cx) —",
+      "key_stat": "Under Menzerath–Altmann (a = 3.2, b = 0.28, c = 0.01), a 1-syllable word averages 3.17 letters/syllable — yet a 6-syllable monster trims down to 1.83 letters/syllable (−42%), balancing mouth/memory load!",
+      "blurb": "Exact Menzerath–Altmann (1980) quantitative-linguistics law showing constituent compression inside longer words and sentences.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "GB",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1588,
+      "slug": "yule-simon-preferential-attachment-word-tail",
+      "chunk": 149,
+      "section": "EI",
+      "section_name": "Language, Acoustics, Media & Cultural Math VII",
+      "title": "Yule–Simon Rich-Get-Richer Law: How Tiny 10% Novelty Creates Zipfian Power Tails",
+      "question": "If a language or website invents a brand-new word 10% of the time and repeats an old one 90%, what exact power-law exponent emerges?",
+      "hook": "Exact Simon (1955) tail exponent α = 1 + 1 / (1 − p) —",
+      "key_stat": "At p = 0.10 new-word invention rate, preferential attachment automatically produces tail exponent α = 2.11 — matching classic Zipf/Pareto city sizes, scientific citations, and natural vocabulary tails!",
+      "blurb": "Exact Yule–Simon (1925/1955) generative preferential-attachment model linking innovation probability p to power-law exponent α and hapax share.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1589,
+      "slug": "michelson-contrast-optical-mtf-cascade-pct",
+      "chunk": 149,
+      "section": "EI",
+      "section_name": "Language, Acoustics, Media & Cultural Math VII",
+      "title": "Optical MTF Cascade: Why 5 '90% Sharp' Lens Elements Produce Only 59% Contrast",
+      "question": "If every single piece of glass inside a cinema lens keeps 90% contrast, why does the final image lose 41% of its crispness?",
+      "hook": "Modulation Transfer Function (MTF) multiplies across every stage —",
+      "key_stat": "Cascading N identical stages at 90% MTF drops contrast as 0.90^N: 3 elements keep 72.9%, 5 elements drop to 59.0%, and 10 elements slump all the way down to 34.9% — barely crisp!",
+      "blurb": "Multiplicative optical MTF contrast-cascade calculator across camera lenses, sensors, and display stages.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "DE",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1590,
+      "slug": "single-elim-vs-round-robin-matches-upset",
+      "chunk": 149,
+      "section": "EI",
+      "section_name": "Language, Acoustics, Media & Cultural Math VII",
+      "title": "Single-Elimination vs. Round-Robin: Why 64 Teams Need 63 Matches — or 2,016!",
+      "question": "If a tournament grows from 8 teams to 64 teams, why does single-elimination barely budge while round-robin explodes into a scheduling nightmare?",
+      "hook": "Linear (N−1) vs. quadratic N·(N−1)/2 —",
+      "key_stat": "Doubling a league from 8 → 64 teams (8× larger) multiplies single-elimination matches 9× (7 → 63 games) — yet explodes round-robin matches 72× from 28 straight to 2,016 games!",
+      "blurb": "Exact combinatorial tournament-scheduling calculator comparing single-elimination, double-elimination, and full round-robin match counts.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "plum",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

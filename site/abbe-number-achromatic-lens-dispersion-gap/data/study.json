@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1583,
+    "slug": "abbe-number-achromatic-lens-dispersion-gap",
+    "title": "Abbe Number & Achromat Lenses: Why Cheap Glass Splits White Edges Into Purple Fringes",
+    "question": "How do camera makers cancel chromatic rainbow fringing by gluing crown glass and flint glass together?",
+    "parent": "KnowledgeAtlas",
+    "section": "EI",
+    "section_name": "Language, Acoustics, Media & Cultural Math VII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "US"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "BK7 + SF11 (Classic)",
+      "vCrown": 64.2,
+      "vFlint": 25.8,
+      "focalMm": 100
+    },
+    {
+      "name": "ED Fluorite (95/36)",
+      "vCrown": 95.0,
+      "vFlint": 36.0,
+      "focalMm": 100
+    },
+    {
+      "name": "Weak Gap (58/42)",
+      "vCrown": 58.0,
+      "vFlint": 42.0,
+      "focalMm": 100
+    },
+    {
+      "name": "Polycarb Eyeglass",
+      "vCrown": 58.0,
+      "vFlint": 30.0,
+      "focalMm": 100
+    },
+    {
+      "name": "Telephoto (300 mm)",
+      "vCrown": 64.2,
+      "vFlint": 25.8,
+      "focalMm": 300
+    },
+    {
+      "name": "Wide Cine (35 mm)",
+      "vCrown": 64.2,
+      "vFlint": 25.8,
+      "focalMm": 35
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1584,
+    "slug": "hawkeye-tennis-line-call-sigma-challenge",
+    "title": "Hawk-Eye Line Calls: Exact Gaussian Odds That a 'Close Out' Ball Actually Touched the Line",
+    "question": "If Hawk-Eye tracks a tennis ball with σ = 2.6 mm error and calls a shot '4 mm OUT', what is the real chance it clipped the chalk?",
+    "parent": "KnowledgeAtlas",
+    "section": "EI",
+    "section_name": "Language, Acoustics, Media & Cultural Math VII",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "AU"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dead On Line (0 mm)",
+      "callOutMm": 0,
+      "sigmaMm": 2.6
+    },
+    {
+      "name": "Hairline (1 mm out)",
+      "callOutMm": 1,
+      "sigmaMm": 2.6
+    },
+    {
+      "name": "Close (2.6 mm = 1σ)",
+      "callOutMm": 2.6,
+      "sigmaMm": 2.6
+    },
+    {
+      "name": "Clear (5 mm out)",
+      "callOutMm": 5,
+      "sigmaMm": 2.6
+    },
+    {
+      "name": "Obvious (8 mm out)",
+      "callOutMm": 8,
+      "sigmaMm": 2.6
+    },
+    {
+      "name": "Clay Bounce (σ=4 mm)",
+      "callOutMm": 3,
+      "sigmaMm": 4.0
+    }
+  ]
+}

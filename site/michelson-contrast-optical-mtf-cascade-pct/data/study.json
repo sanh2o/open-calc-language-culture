@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1589,
+    "slug": "michelson-contrast-optical-mtf-cascade-pct",
+    "title": "Optical MTF Cascade: Why 5 '90% Sharp' Lens Elements Produce Only 59% Contrast",
+    "question": "If every single piece of glass inside a cinema lens keeps 90% contrast, why does the final image lose 41% of its crispness?",
+    "parent": "KnowledgeAtlas",
+    "section": "EI",
+    "section_name": "Language, Acoustics, Media & Cultural Math VII",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "DE",
+      "US"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Simple Prime (3×90%)",
+      "stageMtfPct": 90,
+      "stages": 3
+    },
+    {
+      "name": "Mid Lens (5×90%)",
+      "stageMtfPct": 90,
+      "stages": 5
+    },
+    {
+      "name": "Pro Zoom (10×90%)",
+      "stageMtfPct": 90,
+      "stages": 10
+    },
+    {
+      "name": "Zeiss Glass (10×95%)",
+      "stageMtfPct": 95,
+      "stages": 10
+    },
+    {
+      "name": "Weak Glass (5×75%)",
+      "stageMtfPct": 75,
+      "stages": 5
+    },
+    {
+      "name": "Sensor+Lens (2×80%)",
+      "stageMtfPct": 80,
+      "stages": 2
+    }
+  ]
+}

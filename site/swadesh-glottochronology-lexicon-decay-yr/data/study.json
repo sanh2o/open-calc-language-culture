@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1581,
+    "slug": "swadesh-glottochronology-lexicon-decay-yr",
+    "title": "Swadesh Glottochronology: Dating When Two Sister Languages Split From Shared Words",
+    "question": "If English and German share ~60% of their core everyday vocabulary (water, mother, sun), how many years ago did they split?",
+    "parent": "KnowledgeAtlas",
+    "section": "EI",
+    "section_name": "Language, Acoustics, Media & Cultural Math VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "DE",
+      "GB"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Close Dialects (85%)",
+      "cognatePct": 85,
+      "retPerKyr": 0.81
+    },
+    {
+      "name": "Sister Pair (60%)",
+      "cognatePct": 60,
+      "retPerKyr": 0.81
+    },
+    {
+      "name": "Old Cousins (40%)",
+      "cognatePct": 40,
+      "retPerKyr": 0.81
+    },
+    {
+      "name": "Deep Branch (20%)",
+      "cognatePct": 20,
+      "retPerKyr": 0.81
+    },
+    {
+      "name": "Ancient Root (10%)",
+      "cognatePct": 10,
+      "retPerKyr": 0.81
+    },
+    {
+      "name": "Conservative (r=0.86)",
+      "cognatePct": 60,
+      "retPerKyr": 0.86
+    }
+  ]
+}

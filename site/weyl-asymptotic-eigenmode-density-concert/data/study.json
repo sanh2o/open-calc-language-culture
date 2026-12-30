@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1585,
+    "slug": "weyl-asymptotic-eigenmode-density-concert",
+    "title": "Weyl's Acoustic Law: Counting How Many Sound Resonances Live Inside Any Concert Hall",
+    "question": "If you double the width, length, and height of a concert hall, how many times MORE distinct musical resonances fill the room below 500 Hz?",
+    "parent": "KnowledgeAtlas",
+    "section": "EI",
+    "section_name": "Language, Acoustics, Media & Cultural Math VII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "GB"
+    ],
+    "hub": "open-calc-language-culture",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Bedroom (100 Hz)",
+      "volM3": 50,
+      "freqHz": 100
+    },
+    {
+      "name": "Bedroom (250 Hz)",
+      "volM3": 50,
+      "freqHz": 250
+    },
+    {
+      "name": "Bedroom (1,000 Hz)",
+      "volM3": 50,
+      "freqHz": 1000
+    },
+    {
+      "name": "Studio (200 m³, 250)",
+      "volM3": 200,
+      "freqHz": 250
+    },
+    {
+      "name": "Hall (2,000 m³, 250)",
+      "volM3": 2000,
+      "freqHz": 250
+    },
+    {
+      "name": "Symphony (15k, 250)",
+      "volM3": 15000,
+      "freqHz": 250
+    }
+  ]
+}
